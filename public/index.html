@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a19">
+  <title>Drillion</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/game.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Drillion home">DRILLION</a>
+      <button class="restart-button" id="restart-button" type="button">Restart dive</button>
+    </header>
+
+    <main>
+      <section class="game-layout" aria-label="Trivia game">
+        <div class="question-card">
+          <div class="round-row">
+            <span class="round-label" id="round-label">ROUND 1 OF 7</span>
+            <span class="score-label">DEPTH <strong id="depth-value">0 m</strong></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Rounds completed"
+               aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <p class="prompt-kicker">YOUR NEXT QUESTION</p>
+          <h1 id="question-text">Loading question…</h1>
+
+          <form id="answer-form">
+            <label for="answer-input">Your answer</label>
+            <div class="answer-row">
+              <input id="answer-input" name="answer" type="text" autocomplete="off"
+                     maxlength="100" placeholder="Type an answer" required>
+              <button class="submit-button" id="submit-button" type="submit">Submit</button>
+            </div>
+          </form>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </div>
+
+        <aside class="depth-card" aria-label="Drilling depth visualization">
+          <div class="depth-heading">
+            <span class="small-label">DRILLING DEPTH</span>
+            <strong><span id="depth-number">0</span> <small>m</small></strong>
+          </div>
+          <div class="mine-shaft" aria-hidden="true">
+            <div class="shaft-wall shaft-wall-left"></div>
+            <div class="shaft-wall shaft-wall-right"></div>
+            <span class="rock rock-one"></span>
+            <span class="rock rock-two"></span>
+            <span class="rock rock-three"></span>
+            <div class="drill-track">
+              <div class="drill" id="drill"><span></span></div>
+            </div>
+            <div class="shaft-floor"></div>
+          </div>
+          <p class="depth-caption">Each rare answer takes you farther down.</p>
+        </aside>
+      </section>
+
+      <section class="history-card" aria-labelledby="history-heading">
+        <div class="history-heading-row">
+          <div>
+            <p class="prompt-kicker">YOUR DIVE</p>
+            <h2 id="history-heading">Answer history</h2>
+          </div>
+          <span class="history-count" id="history-count">0 / 7</span>
+        </div>
+        <ol class="history-list" id="history-list">
+          <li class="history-empty">Your correct answers will appear here.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>DRILLION <span>·</span> FIND THE DEEP CUT</footer>
+  </div>
+</body>
+</html>

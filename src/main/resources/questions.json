@@ -1,0 +1,99 @@
+{
+  "startingQuestionId": 1,
+  "questions": [
+    {
+      "id": 1,
+      "text": "Name a country.",
+      "answers": [
+        { "text": "Japan", "rarityScore": 15, "nextQuestionId": 2 },
+        { "text": "United States", "rarityScore": 10, "nextQuestionId": 8 },
+        { "text": "Canada", "rarityScore": 20, "nextQuestionId": 8 },
+        { "text": "Brazil", "rarityScore": 30, "nextQuestionId": 8 },
+        { "text": "Tuvalu", "rarityScore": 85, "nextQuestionId": 8 }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "Name a Japanese car manufacturer.",
+      "answers": [
+        { "text": "Toyota", "rarityScore": 10, "nextQuestionId": 3 },
+        { "text": "Honda", "rarityScore": 15, "nextQuestionId": 3 },
+        { "text": "Nissan", "rarityScore": 25, "nextQuestionId": 3 },
+        { "text": "Subaru", "rarityScore": 45, "nextQuestionId": 3 },
+        { "text": "Mitsuoka", "rarityScore": 85, "nextQuestionId": 3 }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "Name a constellation.",
+      "answers": [
+        { "text": "Ursa Major", "rarityScore": 15, "nextQuestionId": 4 },
+        { "text": "Cassiopeia", "rarityScore": 25, "nextQuestionId": 4 },
+        { "text": "Orion", "rarityScore": 30, "nextQuestionId": 4 },
+        { "text": "Lyra", "rarityScore": 40, "nextQuestionId": 4 },
+        { "text": "Apus", "rarityScore": 85, "nextQuestionId": 4 },
+        { "text": "Reticulum", "rarityScore": 90, "nextQuestionId": 4 }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "Name a figure from Greek mythology.",
+      "answers": [
+        { "text": "Zeus", "rarityScore": 15, "nextQuestionId": 5 },
+        { "text": "Athena", "rarityScore": 20, "nextQuestionId": 5 },
+        { "text": "Persephone", "rarityScore": 45, "nextQuestionId": 5 },
+        { "text": "Icarus", "rarityScore": 55, "nextQuestionId": 5 },
+        { "text": "Atalanta", "rarityScore": 70, "nextQuestionId": 5 },
+        { "text": "Bellerophon", "rarityScore": 85, "nextQuestionId": 5 }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "Name a pioneering aviator.",
+      "answers": [
+        { "text": "Amelia Earhart", "rarityScore": 15, "nextQuestionId": 6 },
+        { "text": "Orville Wright", "rarityScore": 25, "nextQuestionId": 6 },
+        { "text": "Charles Lindbergh", "rarityScore": 30, "nextQuestionId": 6 },
+        { "text": "Harriet Quimby", "rarityScore": 70, "nextQuestionId": 6 },
+        { "text": "Bessie Coleman", "rarityScore": 85, "nextQuestionId": 6 },
+        { "text": "Raymonde de Laroche", "rarityScore": 90, "nextQuestionId": 6 }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "Name a musician born in Texas.",
+      "answers": [
+        { "text": "Beyonce", "rarityScore": 15, "nextQuestionId": 7 },
+        { "text": "Willie Nelson", "rarityScore": 20, "nextQuestionId": 7 },
+        { "text": "Selena Quintanilla", "rarityScore": 25, "nextQuestionId": 7 },
+        { "text": "Janis Joplin", "rarityScore": 35, "nextQuestionId": 7 },
+        { "text": "Buddy Holly", "rarityScore": 45, "nextQuestionId": 7 },
+        { "text": "Scott Joplin", "rarityScore": 90, "nextQuestionId": 7 }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "Name a ragtime composition.",
+      "answers": [
+        { "text": "Maple Leaf Rag", "rarityScore": 15, "nextQuestionId": -1 },
+        { "text": "Alexander's Ragtime Band", "rarityScore": 30, "nextQuestionId": -1 },
+        { "text": "The Entertainer", "rarityScore": 40, "nextQuestionId": -1 },
+        { "text": "Pine Apple Rag", "rarityScore": 55, "nextQuestionId": -1 },
+        { "text": "Solace", "rarityScore": 70, "nextQuestionId": -1 },
+        { "text": "Elite Syncopations", "rarityScore": 85, "nextQuestionId": -1 }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "Name a car manufacturer headquartered outside Japan.",
+      "answers": [
+        { "text": "Ford", "rarityScore": 15, "nextQuestionId": 3 },
+        { "text": "Volkswagen", "rarityScore": 20, "nextQuestionId": 3 },
+        { "text": "Hyundai", "rarityScore": 25, "nextQuestionId": 3 },
+        { "text": "Ferrari", "rarityScore": 45, "nextQuestionId": 3 },
+        { "text": "Tata Motors", "rarityScore": 70, "nextQuestionId": 3 },
+        { "text": "Koenigsegg", "rarityScore": 85, "nextQuestionId": 3 }
+      ]
+    }
+  ]
+}
