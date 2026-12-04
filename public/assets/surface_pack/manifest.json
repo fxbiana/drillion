@@ -1,0 +1,687 @@
+[
+  {
+    "file": "alternatives/barrel_alt.png",
+    "width": 652,
+    "height": 816
+  },
+  {
+    "file": "alternatives/crate_alt.png",
+    "width": 620,
+    "height": 553
+  },
+  {
+    "file": "alternatives/fence_alt.png",
+    "width": 1265,
+    "height": 535
+  },
+  {
+    "file": "alternatives/headframe_alt.png",
+    "width": 1122,
+    "height": 1187
+  },
+  {
+    "file": "alternatives/main_shaft_sign_alt.png",
+    "width": 922,
+    "height": 825
+  },
+  {
+    "file": "alternatives/mining_camp_alt.png",
+    "width": 1570,
+    "height": 905
+  },
+  {
+    "file": "backgrounds/clouds/cloud_far_01.png",
+    "width": 73,
+    "height": 37
+  },
+  {
+    "file": "backgrounds/clouds/cloud_far_02.png",
+    "width": 72,
+    "height": 37
+  },
+  {
+    "file": "backgrounds/clouds/cloud_far_03.png",
+    "width": 73,
+    "height": 37
+  },
+  {
+    "file": "backgrounds/clouds/cloud_far_04.png",
+    "width": 73,
+    "height": 37
+  },
+  {
+    "file": "backgrounds/clouds/cloud_near_01.png",
+    "width": 75,
+    "height": 34
+  },
+  {
+    "file": "backgrounds/clouds/cloud_near_02.png",
+    "width": 76,
+    "height": 34
+  },
+  {
+    "file": "backgrounds/clouds/cloud_near_03.png",
+    "width": 75,
+    "height": 34
+  },
+  {
+    "file": "backgrounds/clouds/cloud_near_04.png",
+    "width": 75,
+    "height": 34
+  },
+  {
+    "file": "backgrounds/forest_far.png",
+    "width": 299,
+    "height": 33
+  },
+  {
+    "file": "backgrounds/forest_mid.png",
+    "width": 311,
+    "height": 47
+  },
+  {
+    "file": "backgrounds/mountains_far.png",
+    "width": 313,
+    "height": 31
+  },
+  {
+    "file": "backgrounds/mountains_near.png",
+    "width": 313,
+    "height": 37
+  },
+  {
+    "file": "backgrounds/sky.png",
+    "width": 324,
+    "height": 85
+  },
+  {
+    "file": "backgrounds/sun/sun_01.png",
+    "width": 63,
+    "height": 62
+  },
+  {
+    "file": "backgrounds/sun/sun_02.png",
+    "width": 63,
+    "height": 62
+  },
+  {
+    "file": "backgrounds/sun/sun_03.png",
+    "width": 63,
+    "height": 62
+  },
+  {
+    "file": "backgrounds/sun/sun_04.png",
+    "width": 63,
+    "height": 62
+  },
+  {
+    "file": "drill/cables.png",
+    "width": 56,
+    "height": 193
+  },
+  {
+    "file": "drill/cables_extended.png",
+    "width": 52,
+    "height": 196
+  },
+  {
+    "file": "drill/drill_idle.png",
+    "width": 81,
+    "height": 183
+  },
+  {
+    "file": "drill/frames/drill_01.png",
+    "width": 92,
+    "height": 194
+  },
+  {
+    "file": "drill/frames/drill_02.png",
+    "width": 91,
+    "height": 194
+  },
+  {
+    "file": "drill/frames/drill_03.png",
+    "width": 92,
+    "height": 194
+  },
+  {
+    "file": "drill/frames/drill_04.png",
+    "width": 92,
+    "height": 194
+  },
+  {
+    "file": "effects/dust/dust_01.png",
+    "width": 41,
+    "height": 50
+  },
+  {
+    "file": "effects/dust/dust_02.png",
+    "width": 41,
+    "height": 50
+  },
+  {
+    "file": "effects/dust/dust_03.png",
+    "width": 42,
+    "height": 50
+  },
+  {
+    "file": "effects/dust/dust_04.png",
+    "width": 41,
+    "height": 50
+  },
+  {
+    "file": "effects/falling_rocks/falling_rocks_01.png",
+    "width": 44,
+    "height": 52
+  },
+  {
+    "file": "effects/falling_rocks/falling_rocks_02.png",
+    "width": 44,
+    "height": 52
+  },
+  {
+    "file": "effects/falling_rocks/falling_rocks_03.png",
+    "width": 45,
+    "height": 52
+  },
+  {
+    "file": "effects/falling_rocks/falling_rocks_04.png",
+    "width": 44,
+    "height": 52
+  },
+  {
+    "file": "effects/lantern_glow/glow_01.png",
+    "width": 65,
+    "height": 64
+  },
+  {
+    "file": "effects/lantern_glow/glow_02.png",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "file": "effects/lantern_glow/glow_03.png",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "file": "effects/lantern_glow/glow_04.png",
+    "width": 65,
+    "height": 64
+  },
+  {
+    "file": "effects/leaves/leaves_01.png",
+    "width": 39,
+    "height": 52
+  },
+  {
+    "file": "effects/leaves/leaves_02.png",
+    "width": 39,
+    "height": 52
+  },
+  {
+    "file": "effects/leaves/leaves_03.png",
+    "width": 38,
+    "height": 52
+  },
+  {
+    "file": "effects/leaves/leaves_04.png",
+    "width": 39,
+    "height": 52
+  },
+  {
+    "file": "effects/particles/particles_01.png",
+    "width": 29,
+    "height": 49
+  },
+  {
+    "file": "effects/particles/particles_02.png",
+    "width": 30,
+    "height": 49
+  },
+  {
+    "file": "effects/particles/particles_03.png",
+    "width": 30,
+    "height": 49
+  },
+  {
+    "file": "effects/particles/particles_04.png",
+    "width": 29,
+    "height": 49
+  },
+  {
+    "file": "effects/smoke/smoke_01.png",
+    "width": 47,
+    "height": 68
+  },
+  {
+    "file": "effects/smoke/smoke_02.png",
+    "width": 47,
+    "height": 68
+  },
+  {
+    "file": "effects/smoke/smoke_03.png",
+    "width": 48,
+    "height": 68
+  },
+  {
+    "file": "effects/smoke/smoke_04.png",
+    "width": 47,
+    "height": 68
+  },
+  {
+    "file": "effects/smoke/smoke_05.png",
+    "width": 47,
+    "height": 68
+  },
+  {
+    "file": "effects/smoke/smoke_06.png",
+    "width": 47,
+    "height": 68
+  },
+  {
+    "file": "effects/sparks/sparks_01.png",
+    "width": 26,
+    "height": 51
+  },
+  {
+    "file": "effects/sparks/sparks_02.png",
+    "width": 27,
+    "height": 51
+  },
+  {
+    "file": "effects/sparks/sparks_03.png",
+    "width": 26,
+    "height": 51
+  },
+  {
+    "file": "effects/sparks/sparks_04.png",
+    "width": 26,
+    "height": 51
+  },
+  {
+    "file": "effects/star/shooting_star_01.png",
+    "width": 47,
+    "height": 39
+  },
+  {
+    "file": "effects/star/shooting_star_02.png",
+    "width": 48,
+    "height": 39
+  },
+  {
+    "file": "effects/star/shooting_star_03.png",
+    "width": 47,
+    "height": 39
+  },
+  {
+    "file": "effects/star/shooting_star_04.png",
+    "width": 47,
+    "height": 39
+  },
+  {
+    "file": "props/cart_dump/cart_dump_01.png",
+    "width": 88,
+    "height": 62
+  },
+  {
+    "file": "props/cart_dump/cart_dump_02.png",
+    "width": 88,
+    "height": 62
+  },
+  {
+    "file": "props/cart_dump/cart_dump_03.png",
+    "width": 87,
+    "height": 62
+  },
+  {
+    "file": "props/cart_dump/cart_dump_04.png",
+    "width": 88,
+    "height": 62
+  },
+  {
+    "file": "props/cart_roll/cart_roll_01.png",
+    "width": 78,
+    "height": 51
+  },
+  {
+    "file": "props/cart_roll/cart_roll_02.png",
+    "width": 78,
+    "height": 51
+  },
+  {
+    "file": "props/cart_roll/cart_roll_03.png",
+    "width": 78,
+    "height": 51
+  },
+  {
+    "file": "props/cart_roll/cart_roll_04.png",
+    "width": 78,
+    "height": 51
+  },
+  {
+    "file": "props/dynamite.png",
+    "width": 63,
+    "height": 61
+  },
+  {
+    "file": "props/gold_pile.png",
+    "width": 684,
+    "height": 381
+  },
+  {
+    "file": "props/helmet.png",
+    "width": 71,
+    "height": 54
+  },
+  {
+    "file": "props/minecart_empty.png",
+    "width": 974,
+    "height": 633
+  },
+  {
+    "file": "props/minecart_full.png",
+    "width": 773,
+    "height": 615
+  },
+  {
+    "file": "props/pickaxes.png",
+    "width": 75,
+    "height": 58
+  },
+  {
+    "file": "props/shovel.png",
+    "width": 70,
+    "height": 63
+  },
+  {
+    "file": "props/stone_pile.png",
+    "width": 102,
+    "height": 56
+  },
+  {
+    "file": "structures/barrel.png",
+    "width": 606,
+    "height": 684
+  },
+  {
+    "file": "structures/cabin.png",
+    "width": 971,
+    "height": 601
+  },
+  {
+    "file": "structures/crate.png",
+    "width": 703,
+    "height": 695
+  },
+  {
+    "file": "structures/crates.png",
+    "width": 59,
+    "height": 50
+  },
+  {
+    "file": "structures/fence.png",
+    "width": 1045,
+    "height": 400
+  },
+  {
+    "file": "structures/flag/flag_01.png",
+    "width": 53,
+    "height": 60
+  },
+  {
+    "file": "structures/flag/flag_02.png",
+    "width": 53,
+    "height": 60
+  },
+  {
+    "file": "structures/flag/flag_03.png",
+    "width": 53,
+    "height": 60
+  },
+  {
+    "file": "structures/headframe.png",
+    "width": 907,
+    "height": 1184
+  },
+  {
+    "file": "structures/lantern/lantern_01.png",
+    "width": 57,
+    "height": 60
+  },
+  {
+    "file": "structures/lantern/lantern_02.png",
+    "width": 58,
+    "height": 60
+  },
+  {
+    "file": "structures/lantern/lantern_03.png",
+    "width": 58,
+    "height": 60
+  },
+  {
+    "file": "structures/lantern/lantern_04.png",
+    "width": 57,
+    "height": 60
+  },
+  {
+    "file": "structures/lantern.png",
+    "width": 478,
+    "height": 955
+  },
+  {
+    "file": "structures/main_shaft_sign.png",
+    "width": 954,
+    "height": 741
+  },
+  {
+    "file": "structures/pulley/pulley_01.png",
+    "width": 60,
+    "height": 40
+  },
+  {
+    "file": "structures/pulley/pulley_02.png",
+    "width": 61,
+    "height": 40
+  },
+  {
+    "file": "structures/pulley/pulley_03.png",
+    "width": 61,
+    "height": 40
+  },
+  {
+    "file": "structures/pulley/pulley_04.png",
+    "width": 60,
+    "height": 40
+  },
+  {
+    "file": "structures/pulley/pulley_05.png",
+    "width": 60,
+    "height": 40
+  },
+  {
+    "file": "structures/pulley/pulley_06.png",
+    "width": 61,
+    "height": 40
+  },
+  {
+    "file": "structures/pulley/pulley_07.png",
+    "width": 61,
+    "height": 40
+  },
+  {
+    "file": "structures/pulley/pulley_08.png",
+    "width": 60,
+    "height": 40
+  },
+  {
+    "file": "structures/windows/window_01.png",
+    "width": 51,
+    "height": 46
+  },
+  {
+    "file": "structures/windows/window_02.png",
+    "width": 51,
+    "height": 46
+  },
+  {
+    "file": "structures/windows/window_03.png",
+    "width": 51,
+    "height": 46
+  },
+  {
+    "file": "structures/windows/window_04.png",
+    "width": 51,
+    "height": 46
+  },
+  {
+    "file": "terrain/cavern.png",
+    "width": 80,
+    "height": 73
+  },
+  {
+    "file": "terrain/cracked.png",
+    "width": 76,
+    "height": 72
+  },
+  {
+    "file": "terrain/dirt.png",
+    "width": 80,
+    "height": 72
+  },
+  {
+    "file": "terrain/grass_top.png",
+    "width": 83,
+    "height": 72
+  },
+  {
+    "file": "terrain/lava_rock.png",
+    "width": 77,
+    "height": 72
+  },
+  {
+    "file": "terrain/ledge.png",
+    "width": 111,
+    "height": 78
+  },
+  {
+    "file": "terrain/platform.png",
+    "width": 133,
+    "height": 54
+  },
+  {
+    "file": "terrain/platform_end.png",
+    "width": 78,
+    "height": 71
+  },
+  {
+    "file": "terrain/rock.png",
+    "width": 77,
+    "height": 72
+  },
+  {
+    "file": "terrain/rock_pile.png",
+    "width": 101,
+    "height": 58
+  },
+  {
+    "file": "terrain/stalactites.png",
+    "width": 113,
+    "height": 72
+  },
+  {
+    "file": "terrain/stalagmites.png",
+    "width": 84,
+    "height": 75
+  },
+  {
+    "file": "terrain/support.png",
+    "width": 32,
+    "height": 84
+  },
+  {
+    "file": "terrain/support_cross.png",
+    "width": 78,
+    "height": 77
+  },
+  {
+    "file": "vegetation/bush/bush_01.png",
+    "width": 62,
+    "height": 37
+  },
+  {
+    "file": "vegetation/bush/bush_02.png",
+    "width": 61,
+    "height": 37
+  },
+  {
+    "file": "vegetation/bush/bush_03.png",
+    "width": 62,
+    "height": 37
+  },
+  {
+    "file": "vegetation/grass/grass_01.png",
+    "width": 45,
+    "height": 35
+  },
+  {
+    "file": "vegetation/grass/grass_02.png",
+    "width": 46,
+    "height": 35
+  },
+  {
+    "file": "vegetation/grass/grass_03.png",
+    "width": 45,
+    "height": 35
+  },
+  {
+    "file": "vegetation/grass/grass_04.png",
+    "width": 45,
+    "height": 35
+  },
+  {
+    "file": "vegetation/grass_alt/grass_alt_01.png",
+    "width": 58,
+    "height": 33
+  },
+  {
+    "file": "vegetation/grass_alt/grass_alt_02.png",
+    "width": 58,
+    "height": 33
+  },
+  {
+    "file": "vegetation/grass_alt/grass_alt_03.png",
+    "width": 57,
+    "height": 33
+  },
+  {
+    "file": "vegetation/grass_alt/grass_alt_04.png",
+    "width": 58,
+    "height": 33
+  },
+  {
+    "file": "vegetation/rocks_grass.png",
+    "width": 105,
+    "height": 38
+  },
+  {
+    "file": "vegetation/tree/tree_01.png",
+    "width": 78,
+    "height": 98
+  },
+  {
+    "file": "vegetation/tree/tree_02.png",
+    "width": 78,
+    "height": 98
+  },
+  {
+    "file": "vegetation/tree/tree_03.png",
+    "width": 78,
+    "height": 98
+  },
+  {
+    "file": "vegetation/tree/tree_04.png",
+    "width": 78,
+    "height": 98
+  }
+]

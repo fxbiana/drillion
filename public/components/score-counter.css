@@ -1,0 +1,5 @@
+.score-counter__value { color: var(--rust); font-size: 25px; font-variant-numeric: tabular-nums; line-height: 1; text-shadow: 0 0 12px color-mix(in srgb, var(--rust) 54%, transparent); white-space: nowrap; }
+.score-counter__value.is-impact { animation: score-impact var(--duration-score-impact) ease-in-out both; }
+@keyframes score-impact { 0% { color: var(--rust); transform: scale(1) rotate(0); } 35% { color: var(--gold); text-shadow: 0 0 26px color-mix(in srgb, var(--gold) 90%, transparent); transform: scale(1.4) rotate(-2deg); } 100% { color: var(--rust); transform: scale(1) rotate(0); } }
+@media (min-width: 700px) { .score-counter__value { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) { .score-counter__value.is-impact { animation: none; color: var(--rust); transform: none; } }

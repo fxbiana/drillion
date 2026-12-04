@@ -1,0 +1,3 @@
+.depth-counter__reading { display: flex; align-items: baseline; gap: 3px; color: var(--gold); font-size: 25px; font-variant-numeric: tabular-nums; line-height: 1; text-shadow: 0 0 12px color-mix(in srgb, var(--gold) 55%, transparent); white-space: nowrap; }
+.depth-counter__unit { color: var(--gold); font-size: 14px; }
+@media (min-width: 700px) { .depth-counter__reading { font-size: 32px; } .depth-counter__unit { font-size: 16px; } }

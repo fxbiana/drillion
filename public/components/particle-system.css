@@ -1,0 +1,7 @@
+.particle-layer { position: absolute; z-index: 13; inset: 0; overflow: hidden; pointer-events: none; }
+.mining-particle { position: absolute; width: var(--particle-size, 4px); height: var(--particle-size, 4px); background: var(--particle-color, var(--sandstone)); box-shadow: 0 0 7px color-mix(in srgb, var(--particle-color, var(--sandstone)) 70%, transparent); animation: mining-particle-flight var(--particle-duration, 700ms) ease-out forwards; }
+@keyframes mining-particle-flight {
+  from { opacity: .92; transform: translate3d(0, 0, 0) rotate(0); }
+  to { opacity: 0; transform: translate3d(var(--particle-x, 30px), var(--particle-y, -60px), 0) rotate(var(--particle-rotation, 120deg)); }
+}
+@media (prefers-reduced-motion: reduce) { .mining-particle { animation-duration: 1ms !important; } }

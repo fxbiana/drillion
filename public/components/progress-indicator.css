@@ -1,0 +1,51 @@
+.progress-indicator {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 7px;
+}
+
+.progress-indicator__squares {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress-indicator__square {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  background: var(--mid-rock);
+  transition: background-color 400ms ease, transform 400ms ease;
+}
+
+.progress-indicator__square.is-completed { background: var(--gold); }
+.progress-indicator__square.is-current {
+  background: var(--rust);
+  animation: progress-current-pulse var(--duration-progress-pulse) ease-in-out infinite;
+}
+.progress-indicator__square.is-upcoming { background: var(--mid-rock); }
+
+.progress-indicator__prompt {
+  margin: 4px 0 0;
+  color: var(--parchment);
+  font-size: 11px;
+  letter-spacing: .22em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@keyframes progress-current-pulse {
+  0%, 100% { transform: scale(1.05); }
+  50% { transform: scale(1.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-indicator__square { transition: none; }
+  .progress-indicator__square.is-current { animation: none; transform: none; }
+}

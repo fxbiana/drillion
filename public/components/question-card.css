@@ -1,0 +1,20 @@
+.question-card {
+  position: absolute;
+  z-index: 5;
+  left: 12px;
+  right: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+  border: 1px solid var(--mid-rock);
+  clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
+  padding: 16px 18px 14px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--deep-rock) 96%, transparent), color-mix(in srgb, var(--bedrock) 94%, transparent));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent), 0 12px 36px color-mix(in srgb, var(--bedrock) 72%, transparent), inset 0 0 26px color-mix(in srgb, var(--surface-dirt) 12%, transparent);
+}
+.question-card__round { margin: 0; color: var(--gold); font-size: 14px; letter-spacing: .32em; }
+.question-card__prompt { margin: 6px 0 8px; color: var(--parchment); font-size: clamp(28px, 8vw, 40px); font-weight: 400; line-height: 1.02; text-shadow: 0 0 16px color-mix(in srgb, var(--parchment) 24%, transparent), 2px 0 color-mix(in srgb, var(--rust) 20%, transparent), -2px 0 color-mix(in srgb, var(--gold) 18%, transparent); }
+.question-card__hint { margin: 0; color: var(--sandstone); font-size: 13px; letter-spacing: .14em; }
+
+@media (max-width: 420px) {
+  .question-card { left: 10px; right: 10px; padding: 14px; }
+}

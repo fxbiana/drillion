@@ -3,79 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171a19">
+  <meta name="theme-color" content="#120B08">
   <title>Drillion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <script src="/game.js" defer></script>
+  <link rel="stylesheet" href="/components/game-hud.css">
+  <link rel="stylesheet" href="/components/depth-counter.css">
+  <link rel="stylesheet" href="/components/progress-indicator.css">
+  <link rel="stylesheet" href="/components/score-counter.css">
+  <link rel="stylesheet" href="/components/game-viewport.css">
+  <link rel="stylesheet" href="/components/mining-world.css">
+  <link rel="stylesheet" href="/components/question-card.css">
+  <link rel="stylesheet" href="/components/answer-dock.css">
+  <link rel="stylesheet" href="/components/rarity-feedback.css">
+  <link rel="stylesheet" href="/components/drill-sprite.css">
+  <link rel="stylesheet" href="/components/particle-system.css">
+  <script type="module" src="/game.js"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="wordmark" href="/" aria-label="Drillion home">DRILLION</a>
-      <button class="restart-button" id="restart-button" type="button">Restart dive</button>
+  <div class="game-viewport" id="game-viewport" data-phase="INTRO">
+    <header class="game-header" aria-label="Drillion controls">
+      <a class="game-header__wordmark" href="/" aria-label="Drillion home">DRILLION</a>
+      <div class="game-header__actions">
+        <button class="game-header__button" id="history-toggle" type="button"
+                aria-expanded="false" aria-controls="answer-history">LOG</button>
+        <button class="game-header__button" id="restart-button" type="button">RESTART</button>
+      </div>
     </header>
 
-    <main>
-      <section class="game-layout" aria-label="Trivia game">
-        <div class="question-card">
-          <div class="round-row">
-            <span class="round-label" id="round-label">ROUND 1 OF 7</span>
-            <span class="score-label">DEPTH <strong id="depth-value">0 m</strong></span>
-          </div>
-          <div class="progress-track" role="progressbar" aria-label="Rounds completed"
-               aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progress-bar">
-            <div class="progress-fill" id="progress-fill"></div>
-          </div>
-
-          <p class="prompt-kicker">YOUR NEXT QUESTION</p>
-          <h1 id="question-text">Loading question…</h1>
-
-          <form id="answer-form">
-            <label for="answer-input">Your answer</label>
-            <div class="answer-row">
-              <input id="answer-input" name="answer" type="text" autocomplete="off"
-                     maxlength="100" placeholder="Type an answer" required>
-              <button class="submit-button" id="submit-button" type="submit">Submit</button>
-            </div>
-          </form>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
+    <section class="game-hud" id="game-hud" aria-label="Game status" aria-hidden="true">
+      <div class="game-hud__panel game-hud__depth" aria-label="Drilling depth">
+        <span class="game-hud__panel-label">DEPTH</span>
+        <div class="depth-counter__reading">
+          <span id="hud-depth-value">0</span><span class="depth-counter__unit">m</span>
         </div>
+      </div>
+      <div class="progress-indicator" aria-label="Round progress">
+        <ol class="progress-indicator__squares" id="hud-progress-squares"></ol>
+        <p class="progress-indicator__prompt" id="hud-prompt-label">ROUND 1 OF 7</p>
+      </div>
+      <div class="game-hud__panel game-hud__score" aria-label="Total score">
+        <span class="game-hud__panel-label">SCORE</span>
+        <span class="score-counter__value" id="hud-score-value">0</span>
+      </div>
+    </section>
 
-        <aside class="depth-card" aria-label="Drilling depth visualization">
-          <div class="depth-heading">
-            <span class="small-label">DRILLING DEPTH</span>
-            <strong><span id="depth-number">0</span> <small>m</small></strong>
+    <div class="world-window" id="world-window">
+      <div class="mining-world" id="mining-world">
+        <img class="mining-world__background" src="/assets/background.png" alt="" aria-hidden="true">
+        <section class="surface-environment" id="surface-environment" aria-label="Drillion mining camp">
+          <div class="surface-sky" aria-hidden="true">
+            <img class="surface-sky__backdrop" src="/assets/surface_pack/backgrounds/sky.png" alt="">
+            <img class="surface-sun" src="/assets/surface_pack/backgrounds/sun/sun_01.png" alt="">
+            <img class="surface-cloud surface-cloud--far" src="/assets/surface_pack/backgrounds/clouds/cloud_far_01.png" alt="">
+            <img class="surface-cloud surface-cloud--near" src="/assets/surface_pack/backgrounds/clouds/cloud_near_02.png" alt="">
+            <img class="surface-mountains surface-mountains--far" src="/assets/surface_pack/backgrounds/mountains_far.png" alt="">
+            <img class="surface-mountains surface-mountains--near" src="/assets/surface_pack/backgrounds/mountains_near.png" alt="">
+            <img class="surface-forest surface-forest--far" src="/assets/surface_pack/backgrounds/forest_far.png" alt="">
+            <img class="surface-forest surface-forest--near" src="/assets/surface_pack/backgrounds/forest_mid.png" alt="">
           </div>
-          <div class="mine-shaft" aria-hidden="true">
-            <div class="shaft-wall shaft-wall-left"></div>
-            <div class="shaft-wall shaft-wall-right"></div>
-            <span class="rock rock-one"></span>
-            <span class="rock rock-two"></span>
-            <span class="rock rock-three"></span>
-            <div class="drill-track">
-              <div class="drill" id="drill"><span></span></div>
-            </div>
-            <div class="shaft-floor"></div>
+          <div class="surface-camp" aria-hidden="true">
+            <img class="surface-tree" src="/assets/surface_pack/vegetation/tree/tree_01.png" alt="">
+            <img class="surface-headframe" src="/assets/surface_pack/structures/headframe.png" alt="">
+            <img class="surface-cabin" src="/assets/surface_pack/structures/cabin.png" alt="">
+            <img class="surface-prop surface-prop--crates" src="/assets/surface_pack/structures/crates.png" alt="">
+            <img class="surface-prop surface-prop--barrel" src="/assets/surface_pack/structures/barrel.png" alt="">
+            <img class="surface-sign" src="/assets/surface_pack/structures/main_shaft_sign.png" alt="">
+            <span class="surface-smoke" aria-hidden="true"></span>
+            <span class="surface-window-light" aria-hidden="true"></span>
           </div>
-          <p class="depth-caption">Each rare answer takes you farther down.</p>
-        </aside>
-      </section>
-
-      <section class="history-card" aria-labelledby="history-heading">
-        <div class="history-heading-row">
-          <div>
-            <p class="prompt-kicker">YOUR DIVE</p>
-            <h2 id="history-heading">Answer history</h2>
+          <div class="surface-ground surface-ground--left" aria-hidden="true"></div>
+          <div class="surface-ground surface-ground--right" aria-hidden="true"></div>
+          <div class="surface-shaft" aria-hidden="true">
+            <span class="surface-shaft__beam"></span>
+            <span class="surface-shaft__cable"></span>
+            <img src="/assets/surface_pack/drill/drill_idle.png" alt="">
+            <img class="surface-lantern surface-lantern--left" src="/assets/surface_pack/structures/lantern.png" alt="">
+            <img class="surface-lantern surface-lantern--right" src="/assets/surface_pack/structures/lantern.png" alt="">
+            <span class="surface-shaft__glow surface-shaft__glow--left"></span>
+            <span class="surface-shaft__glow surface-shaft__glow--right"></span>
           </div>
-          <span class="history-count" id="history-count">0 / 7</span>
+          <div class="surface-underground" aria-hidden="true">
+            <img class="surface-ledge surface-ledge--left" src="/assets/surface_pack/terrain/platform.png" alt="">
+            <img class="surface-ledge surface-ledge--right" src="/assets/surface_pack/terrain/platform.png" alt="">
+            <img class="surface-gold" src="/assets/surface_pack/props/gold_pile.png" alt="">
+            <img class="surface-cart" src="/assets/surface_pack/props/minecart_full.png" alt="">
+            <img class="surface-support surface-support--left" src="/assets/surface_pack/terrain/support.png" alt="">
+            <img class="surface-support surface-support--right" src="/assets/surface_pack/terrain/support.png" alt="">
+            <img class="surface-crossbeam surface-crossbeam--left" src="/assets/surface_pack/terrain/support_cross.png" alt="">
+            <img class="surface-crossbeam surface-crossbeam--right" src="/assets/surface_pack/terrain/support_cross.png" alt="">
+            <img class="surface-ledge surface-ledge--left" src="/assets/surface_pack/terrain/ledge.png" alt="">
+            <img class="surface-ledge surface-ledge--right" src="/assets/surface_pack/terrain/ledge.png" alt="">
+            <img class="surface-rock" src="/assets/surface_pack/terrain/rock_pile.png" alt="">
+          </div>
+          <div class="surface-title" aria-hidden="true">
+            <p>THE UNDERGROUND TRIVIA EXPEDITION</p>
+            <h1>DRILLION</h1>
+            <span>ANSWER TRIVIA · DRILL DEEPER · STRIKE KNOWLEDGE</span>
+          </div>
+          <div class="surface-status" aria-hidden="true"><span>DEPTH <b>0000 m</b></span><span>SURFACE · 1 OF 7</span><span>SCORE <b>000000</b></span></div>
+        </section>
+        <div class="mining-world__terrain" aria-hidden="true">
+          <div class="mining-world__strata mining-world__strata--one"></div>
+          <div class="mining-world__strata mining-world__strata--two"></div>
+          <div class="mining-world__ore mining-world__ore--left"></div>
+          <div class="mining-world__ore mining-world__ore--right"></div>
+          <div class="mining-world__darkness" id="world-darkness"></div>
         </div>
-        <ol class="history-list" id="history-list">
-          <li class="history-empty">Your correct answers will appear here.</li>
-        </ol>
-      </section>
-    </main>
+        <div class="mining-world__thresholds" id="threshold-markers" aria-hidden="true"></div>
+        <article class="question-card" id="question-card" aria-live="polite" hidden>
+          <p class="question-card__round" id="question-round">ROUND 1 OF 7</p>
+          <h1 class="question-card__prompt" id="question-text"></h1>
+          <p class="question-card__hint">FIND THE DEEP CUT</p>
+        </article>
+        <div class="answer-chip" id="answer-chip" hidden></div>
+        <section class="rarity-banner" id="rarity-banner" aria-live="polite" hidden>
+          <p class="rarity-banner__tier" id="rarity-tier"></p>
+          <h2 class="rarity-banner__answer" id="rarity-answer"></h2>
+          <p class="rarity-banner__stats" id="rarity-stats"></p>
+          <p class="rarity-banner__description" id="rarity-description"></p>
+        </section>
+      </div>
+    </div>
 
-    <footer>DRILLION <span>·</span> FIND THE DEEP CUT</footer>
+    <div class="drill-sprite" id="drill-sprite" aria-hidden="true">
+      <span class="drill-sprite__body"></span>
+      <span class="drill-sprite__bit"></span>
+    </div>
+    <div class="particle-layer" id="particle-layer" aria-hidden="true"></div>
+
+    <div class="intro-panel" id="intro-panel" aria-live="polite">
+      <button class="intro-panel__button" id="start-dive-button" type="button">▶ START DRILLING ◀</button>
+      <p class="intro-panel__eyebrow">CLASSIC GOLD RUSH</p>
+    </div>
+
+    <div class="screen-feedback" id="screen-feedback" role="status" aria-live="polite"></div>
+
+    <form class="answer-dock" id="answer-form" autocomplete="off">
+      <div class="answer-dock__inner">
+        <label class="answer-dock__label" for="answer-input">
+          YOUR ANSWER <span class="answer-dock__timer" id="answer-timer">25</span>
+        </label>
+        <div class="answer-dock__row">
+          <input class="answer-dock__input" id="answer-input" name="answer" type="text"
+                 maxlength="100" placeholder="Type an answer" required disabled>
+          <button class="answer-dock__submit" id="submit-button" type="submit" disabled>DRILL</button>
+        </div>
+        <p class="answer-dock__message" id="feedback" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="next-round" id="next-round" hidden>
+      <button class="next-round__button" id="next-round-button" type="button">NEXT ROUND</button>
+    </div>
+
+    <aside class="history-panel" id="answer-history" tabindex="-1" hidden aria-label="Answer history">
+      <h2>DIVE LOG</h2>
+      <ol class="history-panel__list" id="history-list"></ol>
+    </aside>
+
+    <section class="complete-panel" id="complete-panel" aria-live="polite" hidden>
+      <p class="complete-panel__eyebrow">DIVE COMPLETE</p>
+      <h1>YOU REACHED THE BOTTOM</h1>
+      <p class="complete-panel__score" id="complete-score"></p>
+      <button class="next-round__button" id="play-again-button" type="button">DRILL AGAIN</button>
+    </section>
   </div>
 </body>
 </html>

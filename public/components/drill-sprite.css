@@ -1,0 +1,20 @@
+.drill-sprite {
+  position: absolute;
+  z-index: 10;
+  top: 52%;
+  left: 50%;
+  width: 30px;
+  height: 54px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.8);
+  transition: opacity 500ms ease, transform 350ms var(--ease-spring);
+  pointer-events: none;
+}
+.drill-sprite.is-visible { opacity: 1; transform: translate(-50%, var(--drill-drop, 0px)) scale(1); }
+.drill-sprite.is-drilling .drill-sprite__body { animation: drill-vibrate 90ms steps(2, end) infinite; }
+.drill-sprite__body { position: absolute; top: 0; left: 8px; width: 14px; height: 36px; border: 2px solid var(--gold); background: linear-gradient(90deg, var(--surface-dirt), var(--mid-rock)); box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 38%, transparent); }
+.drill-sprite__body::before { position: absolute; top: 8px; left: -8px; width: 26px; height: 5px; background: var(--parchment); content: ""; }
+.drill-sprite__bit { position: absolute; bottom: 0; left: 4px; width: 22px; height: 18px; background: var(--gold); clip-path: polygon(0 0, 100% 0, 70% 45%, 50% 100%, 30% 45%); filter: drop-shadow(0 0 8px var(--gold)); }
+.drill-sprite.is-gold .drill-sprite__bit { background: var(--parchment); }
+@keyframes drill-vibrate { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1px); } }
+@media (prefers-reduced-motion: reduce) { .drill-sprite.is-drilling .drill-sprite__body { animation: none; } }

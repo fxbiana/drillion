@@ -1,0 +1,51 @@
+.answer-chip {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  padding: 8px 16px 6px;
+  color: var(--rarity-color, var(--gold));
+  background: color-mix(in srgb, var(--deep-rock) 95%, transparent);
+  box-shadow: 0 0 0 3px var(--rarity-color, var(--gold)), 0 0 26px color-mix(in srgb, var(--rarity-color, var(--gold)) 68%, transparent);
+  text-shadow: 0 0 10px var(--rarity-color, var(--gold));
+  font-size: 24px;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.answer-chip::after { content: "▼"; margin-left: 9px; font-size: 18px; opacity: .8; }
+.answer-chip.is-gold { animation: gold-celebration 1s ease-in-out infinite; }
+@keyframes gold-celebration {
+  0%, 100% { box-shadow: 0 0 0 3px var(--gold), 0 0 26px color-mix(in srgb, var(--gold) 55%, transparent); }
+  50% { box-shadow: 0 0 0 3px var(--parchment), 0 0 60px color-mix(in srgb, var(--gold) 90%, transparent); }
+}
+
+.rarity-banner {
+  position: absolute;
+  z-index: 7;
+  left: 10px;
+  right: 10px;
+  max-width: 580px;
+  margin: -70px auto 0;
+  padding: 13px 16px 16px;
+  border: 1px solid color-mix(in srgb, var(--rarity-color, var(--gold)) 58%, var(--mid-rock));
+  clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--deep-rock) 97%, transparent), color-mix(in srgb, var(--bedrock) 96%, transparent));
+  box-shadow: 0 0 24px color-mix(in srgb, var(--rarity-color, var(--gold)) 24%, transparent), inset 0 1px 0 color-mix(in srgb, var(--parchment) 14%, transparent);
+  text-align: center;
+}
+.rarity-banner__tier { margin: 0; color: var(--rarity-color, var(--gold)); font-size: clamp(28px, 8.5vw, 44px); line-height: 1; letter-spacing: .12em; text-shadow: 0 0 18px color-mix(in srgb, var(--rarity-color, var(--gold)) 58%, transparent); }
+.rarity-banner__answer { margin: 5px 0 0; color: var(--parchment); font-size: 20px; font-weight: 400; letter-spacing: .08em; }
+.rarity-banner__stats { margin: 5px 0 0; color: var(--parchment); font-size: 22px; }
+.rarity-banner__stats strong { color: var(--rarity-color, var(--gold)); font-weight: 400; }
+.rarity-banner__description { margin: 4px 0 0; color: var(--sandstone); font-size: 14px; letter-spacing: .08em; }
+
+.next-round { position: absolute; z-index: 26; right: 0; bottom: 0; left: 0; display: flex; justify-content: center; padding: 10px 12px calc(16px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bedrock) 94%, transparent) 30%); }
+.next-round.is-entering { animation: next-round-rise var(--duration-next-enter) var(--ease-spring) both; }
+@keyframes next-round-rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.next-round__button { border: 0; clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)); padding: 12px 30px 10px; color: var(--parchment); background: var(--deep-rock); box-shadow: 0 0 0 3px var(--bedrock), 0 0 0 6px var(--gold), 0 5px 0 6px var(--mid-rock), 0 0 22px color-mix(in srgb, var(--gold) 32%, transparent); font-size: 22px; letter-spacing: .14em; }
+.next-round__button:hover { box-shadow: 0 0 0 3px var(--bedrock), 0 0 0 6px var(--rust), 0 5px 0 6px var(--mid-rock), 0 0 28px color-mix(in srgb, var(--rust) 52%, transparent); }
+.next-round__button:active { transform: translateY(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-chip.is-gold, .next-round.is-entering { animation: none; }
+}
