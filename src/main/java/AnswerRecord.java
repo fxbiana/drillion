@@ -15,7 +15,7 @@
  * {@code questionId}, earning {@code pointsEarned} points.
  *
  * <p>RI: {@code questionId} is positive; {@code answerText} is non-null and
- * nonblank; and {@code 1 <= pointsEarned <= 100}.
+ * nonblank; and {@code 0 <= pointsEarned <= 100}.
  *
  * <p>Representation exposure: All fields are private and final, and all
  * field values are immutable.
@@ -37,10 +37,10 @@ public final class AnswerRecord {
      * @param questionId positive ID of the question answered
      * @param answerText nonblank canonical accepted answer text; surrounding
      *                   whitespace is removed
-     * @param pointsEarned rarity points earned, from 1 through 100 inclusive
+     * @param pointsEarned rarity points earned, from 0 through 100 inclusive
      * @throws IllegalArgumentException if the question ID is not positive, the
      *                                  answer text is null or blank, or the
-     *                                  points are outside 1 through 100
+     *                                  points are outside 0 through 100
      */
     public AnswerRecord(int questionId, String answerText, int pointsEarned) {
         if (questionId <= 0) {
@@ -49,8 +49,8 @@ public final class AnswerRecord {
         if (answerText == null || answerText.trim().isEmpty()) {
             throw new IllegalArgumentException("answerText must not be null or blank");
         }
-        if (pointsEarned < 1 || pointsEarned > 100) {
-            throw new IllegalArgumentException("pointsEarned must be between 1 and 100");
+        if (pointsEarned < 0 || pointsEarned > 100) {
+            throw new IllegalArgumentException("pointsEarned must be between 0 and 100");
         }
 
         this.questionId = questionId;
@@ -80,7 +80,7 @@ public final class AnswerRecord {
     /**
      * Returns the rarity points earned for the answer.
      *
-     * @return a score from 1 through 100 inclusive
+     * @return a score from 0 through 100 inclusive
      */
     public int getPointsEarned() {
         return pointsEarned;
@@ -90,6 +90,6 @@ public final class AnswerRecord {
     private void checkRep() {
         assert questionId > 0;
         assert answerText != null && !answerText.trim().isEmpty();
-        assert pointsEarned >= 1 && pointsEarned <= 100;
+        assert pointsEarned >= 0 && pointsEarned <= 100;
     }
 }

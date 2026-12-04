@@ -68,7 +68,7 @@ export class GameFlowController {
       + state.roundsCompleted * Math.round(window.innerHeight * .42);
     const targetY = firstEntry
       ? Math.max(190, restoreY + 190)
-      : this.viewport.cameraY + this.viewport.world.roundTravelDistance();
+      : this.viewport.cameraY + this.viewport.roundTravelDistance();
 
     this.transition("DESCENDING");
     const moved = await this.viewport.moveCameraTo(

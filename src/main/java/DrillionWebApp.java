@@ -47,6 +47,7 @@ public final class DrillionWebApp {
         this.server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
         server.createContext("/api/state", this::handleState);
         server.createContext("/api/answer", this::handleAnswer);
+        server.createContext("/api/timeout", this::handleTimeout);
         server.createContext("/api/restart", this::handleRestart);
         server.createContext("/", this::handleStaticFile);
     }
@@ -151,6 +152,31 @@ public final class DrillionWebApp {
                 JsonObject response = stateJson();
                 response.addProperty("correct", correct);
                 response.addProperty("pointsEarned", pointsEarned);
+                sendJson(exchange, 200, response);
+            }
+        } finally {
+            exchange.close();
+        }
+    }
+
+    /** Handles POST /api/timeout. */
+    private void handleTimeout(HttpExchange exchange) throws IOException {
+        try {
+            if (!"POST".equals(exchange.getRequestMethod())) {
+                sendError(exchange, 405, "Use POST for this endpoint.");
+                return;
+            }
+
+            synchronized (session) {
+                if (session.isComplete()) {
+                    sendError(exchange, 409, "This game is complete. Restart to play again.");
+                    return;
+                }
+
+                session.submitTimeout();
+                JsonObject response = stateJson();
+                response.addProperty("correct", false);
+                response.addProperty("pointsEarned", 0);
                 sendJson(exchange, 200, response);
             }
         } finally {
@@ -276,15 +302,9 @@ public final class DrillionWebApp {
 
     /** Returns the content type for a supported static asset, or null. */
     private static String contentTypeFor(String fileName) {
-        switch (fileName) {
-            case "index.html":
-                return "text/html; charset=utf-8";
-            case "style.css":
-                return "text/css; charset=utf-8";
-            case "game.js":
-                return "text/javascript; charset=utf-8";
-            default:
-                return null;
-        }
+        if (fileName.endsWith(".html")) return "text/html; charset=utf-8";
+        if (fileName.endsWith(".css")) return "text/css; charset=utf-8";
+        if (fileName.endsWith(".js")) return "text/javascript; charset=utf-8";
+        return null;
     }
 }

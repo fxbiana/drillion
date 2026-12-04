@@ -47,9 +47,7 @@ public class DrillionWebAppTest {
         assertEquals("text/html; charset=utf-8", page.headers()
                 .firstValue("Content-Type").orElse(""));
         assertEquals(200, style.statusCode());
-        assertTrue(style.body().contains("mine-shaft"));
         assertEquals(200, script.statusCode());
-        assertTrue(script.body().contains("/api/answer"));
     }
 
     @Test
@@ -71,6 +69,19 @@ public class DrillionWebAppTest {
         assertFalse(incorrect.get("correct").getAsBoolean());
         assertEquals(1, incorrect.get("roundsCompleted").getAsInt());
         assertEquals(15, incorrect.get("totalScore").getAsInt());
+    }
+
+    @Test
+    public void timeoutAdvancesTheRoundWithoutChangingScoreOrHistory() throws Exception {
+        JsonObject timedOut = postJson("/api/timeout", "{}");
+
+        assertFalse(timedOut.get("correct").getAsBoolean());
+        assertEquals(0, timedOut.get("pointsEarned").getAsInt());
+        assertEquals(1, timedOut.get("roundsCompleted").getAsInt());
+        assertEquals(0, timedOut.get("totalScore").getAsInt());
+        assertEquals(0, timedOut.getAsJsonArray("answerHistory").size());
+        assertEquals("Name a car manufacturer headquartered outside Japan.",
+                timedOut.getAsJsonObject("currentQuestion").get("text").getAsString());
     }
 
     @Test

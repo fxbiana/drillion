@@ -13,7 +13,8 @@ export class DrillSprite {
   stop() { this.root.classList.remove("is-drilling"); }
 
   setProgress(progress) {
-    this.root.style.setProperty("--drill-drop", `${Math.round(progress * 42)}px`);
+    const clampedProgress = Math.max(0, Math.min(1, progress));
+    this.root.style.setProperty("--drill-drop", `${Math.round(clampedProgress * 96)}px`);
   }
 
   reset() {

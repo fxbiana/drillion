@@ -26,8 +26,9 @@ public class GameSessionTest {
                 () -> new AnswerRecord(0, "Answer", 10));
         assertThrows(IllegalArgumentException.class,
                 () -> new AnswerRecord(1, "  ", 10));
+        new AnswerRecord(1, "Answer", 0);
         assertThrows(IllegalArgumentException.class,
-                () -> new AnswerRecord(1, "Answer", 0));
+                () -> new AnswerRecord(1, "Answer", -1));
         assertThrows(IllegalArgumentException.class,
                 () -> new AnswerRecord(1, "Answer", 101));
     }
@@ -41,6 +42,17 @@ public class GameSessionTest {
         assertEquals(0, session.getTotalScore());
         assertTrue(session.getAnswerHistory().isEmpty());
         assertFalse(session.isComplete());
+    }
+
+    @Test
+    public void timeoutAdvancesWithoutPointsOrHistory() {
+        GameSession session = new GameSession(makeBank());
+
+        assertTrue(session.submitTimeout());
+        assertEquals(2, session.getCurrentQuestion().getId());
+        assertEquals(1, session.getRoundsCompleted());
+        assertEquals(0, session.getTotalScore());
+        assertTrue(session.getAnswerHistory().isEmpty());
     }
 
     @Test

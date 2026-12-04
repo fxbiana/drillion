@@ -37,7 +37,7 @@ export class ScoreCounter {
         this.animationFrameId = null;
         this.displayedScore = totalScore;
         this.renderValue(totalScore);
-        if (pointsEarned >= HIGHEST_RARITY_SCORE) this.playImpact();
+        if (isHighestRarity(pointsEarned)) this.playImpact();
       }
     };
     this.animationFrameId = requestAnimationFrame(animateFrame);

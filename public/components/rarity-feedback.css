@@ -1,6 +1,6 @@
 .answer-chip {
   position: absolute;
-  z-index: 8;
+  z-index: 12;
   left: 50%;
   padding: 8px 16px 6px;
   color: var(--rarity-color, var(--gold));
@@ -21,11 +21,11 @@
 
 .rarity-banner {
   position: absolute;
-  z-index: 7;
+  z-index: 12;
   left: 10px;
   right: 10px;
   max-width: 580px;
-  margin: -70px auto 0;
+  margin: 0 auto;
   padding: 13px 16px 16px;
   border: 1px solid color-mix(in srgb, var(--rarity-color, var(--gold)) 58%, var(--mid-rock));
   clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));

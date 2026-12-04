@@ -11,7 +11,7 @@
 .game-header {
   position: absolute;
   z-index: 20;
-  top: 70px;
+  top: 0;
   left: 0;
   right: 0;
   display: flex;
@@ -55,7 +55,7 @@
 .intro-panel {
   position: absolute;
   z-index: 14;
-  top: 91%;
+  top: 86%;
   left: 50%;
   width: min(90%, 620px);
   text-align: center;
@@ -66,7 +66,7 @@
   transition: opacity 350ms ease, transform 350ms ease;
 }
 .intro-panel.is-hidden { opacity: 0; transform: translate(-50%, -42%); pointer-events: none; }
-.intro-panel h1 { display:none; }
+ .intro-panel h1 { display:block; margin:0 0 4px; color:var(--parchment); font-size:48px; line-height:.9; font-weight:400; letter-spacing:.08em; }
 .intro-panel p { margin: 0; color: var(--sandstone); font-size: 18px; letter-spacing: .12em; }
 .intro-panel .intro-panel__eyebrow { color: var(--parchment); font-size: 13px; letter-spacing: .25em; }
 .intro-panel__button {
@@ -77,8 +77,8 @@
   color: var(--parchment);
   background: var(--rust);
   box-shadow: 0 5px 0 color-mix(in srgb, var(--bedrock) 84%, transparent), 0 0 18px color-mix(in srgb, var(--rust) 26%, transparent);
-  font-size: 22px;
-  letter-spacing: .16em;
+  font-size: 18px;
+  letter-spacing: .12em;
   transition: transform 120ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 .intro-panel__button:hover,
@@ -150,14 +150,4 @@
 .game-viewport[data-phase="INTRO"] .game-header { display:none; }
 .game-viewport[data-phase="INTRO"] .game-hud { opacity:0; pointer-events:none; }
 .game-viewport[data-phase="INTRO"] .drill-sprite { display:none; }
-.game-viewport[data-phase="DESCENDING"] .surface-environment { animation:surface-descend 1.8s ease-in both; }
 .game-viewport[data-phase="DESCENDING"] .intro-panel { transition-delay:0ms; }
-@keyframes surface-descend { to { filter:brightness(.45); } }
-@media (max-width:600px) {
-  .surface-title { top:17%; width:94%; }
-  .surface-title span { max-width:90%; margin-inline:auto; }
-  .surface-depth-label { left:2%; }
-  .surface-tag { right:1%; max-width:28%; }
-  .surface-status { left:2%; right:2%; }
-  .surface-status span { padding:2px 4px; }
-}

@@ -10,9 +10,10 @@ export class QuestionCard {
   }
 
   setQuestion(question, roundNumber, worldY) {
+    this.cancelMotion();
     this.animationToken += 1;
     this.root.hidden = false;
-    this.root.style.top = `${worldY}px`;
+    void worldY;
     this.roundElement.textContent = `ROUND ${roundNumber} OF 7`;
     this.promptElement.textContent = question.text;
   }

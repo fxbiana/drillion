@@ -14,7 +14,6 @@
   <link rel="stylesheet" href="/components/progress-indicator.css">
   <link rel="stylesheet" href="/components/score-counter.css">
   <link rel="stylesheet" href="/components/game-viewport.css">
-  <link rel="stylesheet" href="/components/mining-world.css">
   <link rel="stylesheet" href="/components/question-card.css">
   <link rel="stylesheet" href="/components/answer-dock.css">
   <link rel="stylesheet" href="/components/rarity-feedback.css">
@@ -50,83 +49,20 @@
       </div>
     </section>
 
-    <div class="world-window" id="world-window">
-      <div class="mining-world" id="mining-world">
-        <img class="mining-world__background" src="/assets/background.png" alt="" aria-hidden="true">
-        <section class="surface-environment" id="surface-environment" aria-label="Drillion mining camp">
-          <div class="surface-sky" aria-hidden="true">
-            <img class="surface-sky__backdrop" src="/assets/surface_pack/backgrounds/sky.png" alt="">
-            <img class="surface-sun" src="/assets/surface_pack/backgrounds/sun/sun_01.png" alt="">
-            <img class="surface-cloud surface-cloud--far" src="/assets/surface_pack/backgrounds/clouds/cloud_far_01.png" alt="">
-            <img class="surface-cloud surface-cloud--near" src="/assets/surface_pack/backgrounds/clouds/cloud_near_02.png" alt="">
-            <img class="surface-mountains surface-mountains--far" src="/assets/surface_pack/backgrounds/mountains_far.png" alt="">
-            <img class="surface-mountains surface-mountains--near" src="/assets/surface_pack/backgrounds/mountains_near.png" alt="">
-            <img class="surface-forest surface-forest--far" src="/assets/surface_pack/backgrounds/forest_far.png" alt="">
-            <img class="surface-forest surface-forest--near" src="/assets/surface_pack/backgrounds/forest_mid.png" alt="">
-          </div>
-          <div class="surface-camp" aria-hidden="true">
-            <img class="surface-tree" src="/assets/surface_pack/vegetation/tree/tree_01.png" alt="">
-            <img class="surface-headframe" src="/assets/surface_pack/structures/headframe.png" alt="">
-            <img class="surface-cabin" src="/assets/surface_pack/structures/cabin.png" alt="">
-            <img class="surface-prop surface-prop--crates" src="/assets/surface_pack/structures/crates.png" alt="">
-            <img class="surface-prop surface-prop--barrel" src="/assets/surface_pack/structures/barrel.png" alt="">
-            <img class="surface-sign" src="/assets/surface_pack/structures/main_shaft_sign.png" alt="">
-            <span class="surface-smoke" aria-hidden="true"></span>
-            <span class="surface-window-light" aria-hidden="true"></span>
-          </div>
-          <div class="surface-ground surface-ground--left" aria-hidden="true"></div>
-          <div class="surface-ground surface-ground--right" aria-hidden="true"></div>
-          <div class="surface-shaft" aria-hidden="true">
-            <span class="surface-shaft__beam"></span>
-            <span class="surface-shaft__cable"></span>
-            <img src="/assets/surface_pack/drill/drill_idle.png" alt="">
-            <img class="surface-lantern surface-lantern--left" src="/assets/surface_pack/structures/lantern.png" alt="">
-            <img class="surface-lantern surface-lantern--right" src="/assets/surface_pack/structures/lantern.png" alt="">
-            <span class="surface-shaft__glow surface-shaft__glow--left"></span>
-            <span class="surface-shaft__glow surface-shaft__glow--right"></span>
-          </div>
-          <div class="surface-underground" aria-hidden="true">
-            <img class="surface-ledge surface-ledge--left" src="/assets/surface_pack/terrain/platform.png" alt="">
-            <img class="surface-ledge surface-ledge--right" src="/assets/surface_pack/terrain/platform.png" alt="">
-            <img class="surface-gold" src="/assets/surface_pack/props/gold_pile.png" alt="">
-            <img class="surface-cart" src="/assets/surface_pack/props/minecart_full.png" alt="">
-            <img class="surface-support surface-support--left" src="/assets/surface_pack/terrain/support.png" alt="">
-            <img class="surface-support surface-support--right" src="/assets/surface_pack/terrain/support.png" alt="">
-            <img class="surface-crossbeam surface-crossbeam--left" src="/assets/surface_pack/terrain/support_cross.png" alt="">
-            <img class="surface-crossbeam surface-crossbeam--right" src="/assets/surface_pack/terrain/support_cross.png" alt="">
-            <img class="surface-ledge surface-ledge--left" src="/assets/surface_pack/terrain/ledge.png" alt="">
-            <img class="surface-ledge surface-ledge--right" src="/assets/surface_pack/terrain/ledge.png" alt="">
-            <img class="surface-rock" src="/assets/surface_pack/terrain/rock_pile.png" alt="">
-          </div>
-          <div class="surface-title" aria-hidden="true">
-            <p>THE UNDERGROUND TRIVIA EXPEDITION</p>
-            <h1>DRILLION</h1>
-            <span>ANSWER TRIVIA · DRILL DEEPER · STRIKE KNOWLEDGE</span>
-          </div>
-          <div class="surface-status" aria-hidden="true"><span>DEPTH <b>0000 m</b></span><span>SURFACE · 1 OF 7</span><span>SCORE <b>000000</b></span></div>
-        </section>
-        <div class="mining-world__terrain" aria-hidden="true">
-          <div class="mining-world__strata mining-world__strata--one"></div>
-          <div class="mining-world__strata mining-world__strata--two"></div>
-          <div class="mining-world__ore mining-world__ore--left"></div>
-          <div class="mining-world__ore mining-world__ore--right"></div>
-          <div class="mining-world__darkness" id="world-darkness"></div>
-        </div>
-        <div class="mining-world__thresholds" id="threshold-markers" aria-hidden="true"></div>
-        <article class="question-card" id="question-card" aria-live="polite" hidden>
-          <p class="question-card__round" id="question-round">ROUND 1 OF 7</p>
-          <h1 class="question-card__prompt" id="question-text"></h1>
-          <p class="question-card__hint">FIND THE DEEP CUT</p>
-        </article>
-        <div class="answer-chip" id="answer-chip" hidden></div>
-        <section class="rarity-banner" id="rarity-banner" aria-live="polite" hidden>
-          <p class="rarity-banner__tier" id="rarity-tier"></p>
-          <h2 class="rarity-banner__answer" id="rarity-answer"></h2>
-          <p class="rarity-banner__stats" id="rarity-stats"></p>
-          <p class="rarity-banner__description" id="rarity-description"></p>
-        </section>
-      </div>
-    </div>
+    <div class="world-window" id="world-window" aria-hidden="true"></div>
+    <article class="question-card" id="question-card" aria-live="polite" hidden>
+      <p class="question-card__round" id="question-round">ROUND 1 OF 7</p>
+      <h1 class="question-card__prompt" id="question-text"></h1>
+      <p class="question-card__hint">FIND THE DEEP CUT</p>
+    </article>
+    <div class="answer-chip" id="answer-chip" hidden></div>
+    <section class="rarity-banner" id="rarity-banner" aria-live="polite" hidden>
+      <p class="rarity-banner__tier" id="rarity-tier"></p>
+      <h2 class="rarity-banner__answer" id="rarity-answer"></h2>
+      <p class="rarity-banner__stats" id="rarity-stats"></p>
+      <p class="rarity-banner__description" id="rarity-description"></p>
+    </section>
+    <div id="threshold-markers" aria-hidden="true"></div>
 
     <div class="drill-sprite" id="drill-sprite" aria-hidden="true">
       <span class="drill-sprite__body"></span>
@@ -135,6 +71,8 @@
     <div class="particle-layer" id="particle-layer" aria-hidden="true"></div>
 
     <div class="intro-panel" id="intro-panel" aria-live="polite">
+      <h1>DRILLION</h1>
+      <p>THE UNDERGROUND TRIVIA EXPEDITION</p>
       <button class="intro-panel__button" id="start-dive-button" type="button">▶ START DRILLING ◀</button>
       <p class="intro-panel__eyebrow">CLASSIC GOLD RUSH</p>
     </div>

@@ -2,7 +2,6 @@ import { AnswerDock } from "./answer-dock.js";
 import { CameraController } from "./camera-controller.js";
 import { DrillSprite } from "./drill-sprite.js";
 import { GameHUD } from "./game-hud.js";
-import { MiningWorld } from "./mining-world.js";
 import { ParticleSystem } from "./particle-system.js";
 import { QuestionCard } from "./question-card.js";
 import { RarityFeedback } from "./rarity-feedback.js";
@@ -11,8 +10,7 @@ import { RarityFeedback } from "./rarity-feedback.js";
 export class GameViewport {
   constructor(root) {
     this.root = root;
-    this.worldElement = root.querySelector("#mining-world");
-    this.world = new MiningWorld(this.worldElement, root.querySelector("#world-darkness"));
+    this.worldElement = root.querySelector("#world-window");
     this.camera = new CameraController(this.worldElement);
     this.question = new QuestionCard(
       root.querySelector("#question-card"),
@@ -58,7 +56,9 @@ export class GameViewport {
   }
 
   get cameraY() { return this.camera.position; }
-  get questionAnchor() { return this.world.questionAnchor(); }
+  get questionAnchor() { return Math.round(window.innerHeight * .28); }
+  roundTravelDistance() { return Math.round(window.innerHeight * .42); }
+  feedbackAnchor() { return Math.round(window.innerHeight * .44); }
 
   onAnswer(handler) { return this.answerDock.onSubmit(handler); }
   onNextRound(handler) { return this.rarityFeedback.onNext(handler); }
@@ -93,14 +93,14 @@ export class GameViewport {
     { updateScore = true } = {}
   ) {
     this.hud.update(state, answerResult, { depthMeters, updateScore });
-    this.world.setDarkness(depthMeters);
+    void depthMeters;
     this.renderHistory(state.answerHistory);
   }
 
   updateDescent(startDepth, endDepth, progress) {
     const depth = Math.round(startDepth + (endDepth - startDepth) * progress);
     this.hud.depth.update(depth);
-    this.world.setDarkness(depth);
+    void depth;
     this.drill.setProgress(progress);
     this.rarityFeedback.markPassed(this.cameraY + Math.round(window.innerHeight * .52));
   }
@@ -113,12 +113,31 @@ export class GameViewport {
   async animateQuestionOut() { await this.question.animateOut(); }
 
   moveCameraTo(worldY, duration, onProgress) {
-    return this.camera.moveTo(worldY, duration, onProgress);
+    void worldY;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || duration <= 0) {
+      if (onProgress) onProgress(1, 0);
+      return Promise.resolve(true);
+    }
+
+    const startedAt = performance.now();
+    return new Promise((resolve) => {
+      const step = (now) => {
+        const progress = Math.min((now - startedAt) / duration, 1);
+        if (onProgress) onProgress(progress, progress);
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          resolve(true);
+        }
+      };
+      requestAnimationFrame(step);
+    });
   }
 
   beginDrilling(answerText, pointsEarned, intensity) {
     const viewportHeight = window.innerHeight;
-    const chipWorldY = this.cameraY + Math.round(viewportHeight * .36);
+    const chipWorldY = this.cameraY + Math.round(viewportHeight * .28);
     const drillWorldY = this.cameraY + Math.round(viewportHeight * .52);
     const effects = this.rarityFeedback.prepare(answerText, pointsEarned, chipWorldY, drillWorldY);
     this.drill.show(effects.highestRarity);
@@ -141,7 +160,7 @@ export class GameViewport {
       answerText,
       pointsEarned,
       metersDrilled,
-      worldY: this.cameraY + this.world.feedbackAnchor()
+      worldY: this.cameraY + this.feedbackAnchor()
     });
   }
 
@@ -186,7 +205,7 @@ export class GameViewport {
     this.drill.reset();
     this.particles.stop();
     this.particles.clear();
-    this.world.setDarkness(0);
+    void 0;
     this.camera.setPosition(0);
     this.historyPanel.hidden = true;
     this.historyToggle.setAttribute("aria-expanded", "false");

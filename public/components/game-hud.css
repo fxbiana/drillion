@@ -28,9 +28,8 @@
   flex-direction: column;
   justify-content: center;
   border: 1px solid var(--mid-rock);
-  clip-path: polygon(0 5px, 5px 5px, 5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px));
   padding: 4px 7px;
-  background: linear-gradient(180deg, var(--deep-rock), color-mix(in srgb, var(--bedrock) 92%, var(--deep-rock)));
+  background: var(--deep-rock);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--parchment) 18%, transparent),
     0 0 0 2px color-mix(in srgb, var(--bedrock) 94%, transparent),

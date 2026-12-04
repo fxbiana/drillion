@@ -10,6 +10,7 @@
   transition: opacity 500ms ease, transform 350ms var(--ease-spring);
   pointer-events: none;
 }
+.drill-sprite.is-drilling { transition: opacity 500ms ease, transform 80ms linear; }
 .drill-sprite.is-visible { opacity: 1; transform: translate(-50%, var(--drill-drop, 0px)) scale(1); }
 .drill-sprite.is-drilling .drill-sprite__body { animation: drill-vibrate 90ms steps(2, end) infinite; }
 .drill-sprite__body { position: absolute; top: 0; left: 8px; width: 14px; height: 36px; border: 2px solid var(--gold); background: linear-gradient(90deg, var(--surface-dirt), var(--mid-rock)); box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 38%, transparent); }

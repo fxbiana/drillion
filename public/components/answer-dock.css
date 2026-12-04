@@ -5,7 +5,7 @@
   bottom: 0;
   left: 0;
   padding: 10px 12px calc(14px + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bedrock) 0%, transparent), color-mix(in srgb, var(--bedrock) 96%, transparent) 28%);
+  background: color-mix(in srgb, var(--bedrock) 96%, transparent);
   opacity: 0;
   transform: translateY(120%);
   transition: transform var(--duration-dock-enter) var(--ease-spring), opacity 350ms ease;
@@ -17,10 +17,10 @@
 .answer-dock__timer { color: var(--gold); font-size: 18px; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
 .answer-dock__timer.is-urgent { color: var(--rust); text-shadow: 0 0 10px color-mix(in srgb, var(--rust) 55%, transparent); }
 .answer-dock__row { display: flex; gap: 9px; }
-.answer-dock__input { min-width: 0; flex: 1; border: 1px solid var(--mid-rock); clip-path: polygon(0 5px, 5px 5px, 5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px)); padding: 10px 13px; color: var(--parchment); background: var(--deep-rock); font-size: 22px; }
+ .answer-dock__input { min-width: 0; flex: 1; border: 1px solid var(--mid-rock); border-radius: 0; padding: 10px 13px; color: var(--parchment); background: var(--deep-rock); font-size: 22px; }
 .answer-dock__input::placeholder { color: var(--sandstone); opacity: .7; }
 .answer-dock__input:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 24%, transparent); }
-.answer-dock__submit { min-width: 88px; border: 0; clip-path: polygon(0 5px, 5px 5px, 5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px)); padding: 0 15px; color: var(--parchment); background: var(--rust); box-shadow: 0 4px 0 color-mix(in srgb, var(--bedrock) 80%, transparent); font-size: 21px; letter-spacing: .12em; }
+ .answer-dock__submit { min-width: 88px; border: 0; border-radius: 0; padding: 0 15px; color: var(--parchment); background: var(--rust); box-shadow: 0 4px 0 color-mix(in srgb, var(--bedrock) 80%, transparent); font-size: 21px; letter-spacing: .12em; }
 .answer-dock__submit:active { transform: translateY(2px); }
 .answer-dock__message { min-height: 1em; margin: 1px 0 0; color: var(--gold); font-size: 14px; letter-spacing: .08em; }
 

@@ -14,14 +14,14 @@ import java.util.List;
  *   <li>{@code questionBank} is the immutable bank used for this game.</li>
  *   <li>{@code currentQuestionId} identifies the question currently shown,
  *       or the last question after the game is complete.</li>
- *   <li>{@code roundsCompleted} is the number of correct answers so far.</li>
+ *   <li>{@code roundsCompleted} is the number of rounds progressed.</li>
  *   <li>{@code totalScore} is the sum of the rarity points earned.</li>
  *   <li>{@code answerHistory} records successful answers in order.</li>
  * </ul>
  *
  * <p>AF: The fields represent the player's progress through one game using
- * {@code questionBank}. The history contains exactly one record for each
- * completed round.
+ * {@code questionBank}. The history contains one record for each correct answer;
+ * timed-out rounds are counted in progress but have no history record.
  *
  * <p>RI: {@code questionBank} is non-null; the current question ID exists in
  * the bank; {@code 0 <= roundsCompleted <= QuestionBank.GAME_LENGTH}; the
@@ -78,7 +78,7 @@ public final class GameSession {
     }
 
     /**
-     * Returns how many correct answers have been submitted.
+     * Returns how many rounds have progressed.
      *
      * @return a number from 0 through 7
      */
@@ -105,7 +105,7 @@ public final class GameSession {
     }
 
     /**
-     * Reports whether seven correct answers have been submitted.
+     * Reports whether seven rounds have been progressed.
      *
      * @return true if the game is complete, false otherwise
      */
@@ -168,6 +168,50 @@ public final class GameSession {
     }
 
     /**
+     * Advances one round after the answer timer expires.
+     *
+     * <p>The timeout uses the lexicographically first accepted answer as a
+     * deterministic fallback for question progression. It earns no points and
+     * adds no answer-history record.
+     *
+     * @return true if the timeout advances the session, false if already complete
+     * @throws IllegalStateException if the timeout occurs after the game is complete
+     */
+    public boolean submitTimeout() {
+        if (isComplete()) {
+            throw new IllegalStateException("game is already complete");
+        }
+
+        QuestionNode currentQuestion = getCurrentQuestion();
+        String fallbackAnswer = currentQuestion.getAcceptedAnswers().stream()
+                .min(String::compareTo)
+                .orElseThrow(() -> new IllegalStateException(
+                        "the current question must have an accepted answer"));
+        int fallbackNextQuestionId = currentQuestion
+                .getAnswer(fallbackAnswer)
+                .getNextQuestionId();
+
+        int nextRoundsCompleted = roundsCompleted + 1;
+        if (nextRoundsCompleted == QuestionBank.GAME_LENGTH
+                && fallbackNextQuestionId != AnswerNode.NO_NEXT_QUESTION) {
+            throw new IllegalStateException(
+                    "the final timeout must lead to NO_NEXT_QUESTION");
+        }
+        if (nextRoundsCompleted < QuestionBank.GAME_LENGTH
+                && fallbackNextQuestionId == AnswerNode.NO_NEXT_QUESTION) {
+            throw new IllegalStateException(
+                    "a nonfinal timeout must lead to another question");
+        }
+
+        roundsCompleted = nextRoundsCompleted;
+        if (fallbackNextQuestionId != AnswerNode.NO_NEXT_QUESTION) {
+            currentQuestionId = fallbackNextQuestionId;
+        }
+        checkRep();
+        return true;
+    }
+
+    /**
      * Restarts the session at the bank's starting question with no score or
      * answer history.
      */
@@ -186,7 +230,7 @@ public final class GameSession {
         assert roundsCompleted >= 0
                 && roundsCompleted <= QuestionBank.GAME_LENGTH;
         assert answerHistory != null;
-        assert answerHistory.size() == roundsCompleted;
+        assert answerHistory.size() <= roundsCompleted;
         int calculatedScore = 0;
         for (AnswerRecord record : answerHistory) {
             assert record != null;
