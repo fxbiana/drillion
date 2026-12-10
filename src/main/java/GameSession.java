@@ -1,36 +1,22 @@
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * A mutable session representing one player's progress through a game.
+ * A mutable run with a current question, score, and ordered submission history.
  *
- * <p>Abstract state: the current question, number of correct answers, total
- * rarity score, ordered history of correct answers, and whether the game is
- * complete.
- *
- * <p>Representation:
- * <ul>
- *   <li>{@code questionBank} is the immutable bank used for this game.</li>
- *   <li>{@code currentQuestionId} identifies the question currently shown,
- *       or the last question after the game is complete.</li>
- *   <li>{@code roundsCompleted} is the number of rounds progressed.</li>
- *   <li>{@code totalScore} is the sum of the rarity points earned.</li>
- *   <li>{@code answerHistory} records successful answers in order.</li>
- * </ul>
- *
- * <p>AF: The fields represent the player's progress through one game using
- * {@code questionBank}. The history contains one record for each correct answer;
- * timed-out rounds are counted in progress but have no history record.
- *
- * <p>RI: {@code questionBank} is non-null; the current question ID exists in
- * the bank; {@code 0 <= roundsCompleted <= QuestionBank.GAME_LENGTH}; the
- * history size equals {@code roundsCompleted}; {@code totalScore} equals the
- * sum of points in the history; and a session is complete exactly when seven
- * rounds have been completed.
- *
- * <p>Representation exposure: The bank is immutable. The history list is
- * private and final, and callers receive an unmodifiable defensive copy.
+ * <p>AF: The bank and current ID identify the current question, shownQuestions
+ * tracks the prompts already shown, answerHistory contains correct answers and
+ * skips, and roundsCompleted counts correct answers. totalScore is the total
+ * depth. usedFallback controls the current announcement and exhausted marks
+ * a run that ran out of questions before seven correct answers.
+ * RI: The current ID is shown and belongs to the bank, history has at most one
+ * entry per question, and the score and correct count agree with the history.
+ * Representation exposure: The bank is immutable and returned history is a
+ * defensive copy containing immutable records.
  */
 public final class GameSession {
 
@@ -48,9 +34,12 @@ public final class GameSession {
 
     /** Correct answers in the order they were submitted. */
     private final List<AnswerRecord> answerHistory;
+    private final Set<Integer> shownQuestions = new HashSet<>();
+    private boolean usedFallback;
+    private boolean exhausted;
 
     /**
-     * Creates a new session at the bank's starting question.
+     * Creates a new session with a random generic opening question.
      *
      * @param questionBank immutable bank containing the game questions
      * @throws IllegalArgumentException if {@code questionBank} is null
@@ -60,11 +49,8 @@ public final class GameSession {
             throw new IllegalArgumentException("questionBank must not be null");
         }
         this.questionBank = questionBank;
-        this.currentQuestionId = questionBank.getStartingQuestionId();
-        this.roundsCompleted = 0;
-        this.totalScore = 0;
         this.answerHistory = new ArrayList<>();
-        checkRep();
+        restart();
     }
 
     /**
@@ -78,7 +64,7 @@ public final class GameSession {
     }
 
     /**
-     * Returns how many rounds have progressed.
+     * Returns how many questions were answered correctly.
      *
      * @return a number from 0 through 7
      */
@@ -96,7 +82,7 @@ public final class GameSession {
     }
 
     /**
-     * Returns the successful answers in submission order.
+     * Returns correct answers and skips in play order.
      *
      * @return an unmodifiable defensive copy of the answer history
      */
@@ -105,121 +91,112 @@ public final class GameSession {
     }
 
     /**
-     * Reports whether seven rounds have been progressed.
+     * Reports whether play has ended.
      *
      * @return true if the game is complete, false otherwise
      */
     public boolean isComplete() {
-        return roundsCompleted == QuestionBank.GAME_LENGTH;
+        return roundsCompleted == QuestionBank.GAME_LENGTH || exhausted;
     }
 
     /**
-     * Submits an answer for the current question.
+     * Records an accepted answer and advances the run. An unaccepted answer
+     * leaves the session unchanged. The seventh correct answer finishes the run.
      *
-     * <p>A correct answer earns its rarity score, adds a history record, and
-     * advances to its next question. An incorrect, null, or blank answer
-     * returns false and does not change the session. Answer matching ignores
-     * capitalization and surrounding whitespace. Submitting after the game
-     * is complete is an error.
-     *
-     * @param answer submitted answer text
-     * @return true if the answer is accepted; false if it is not accepted
-     * @throws IllegalStateException if the game is already complete
+     * @param answer submitted text
+     * @return whether the answer was accepted
+     * @throws IllegalStateException if the run has ended
      */
     public boolean submitAnswer(String answer) {
-        if (isComplete()) {
-            throw new IllegalStateException("game is already complete");
-        }
-
-        QuestionNode currentQuestion = getCurrentQuestion();
-        if (!currentQuestion.accepts(answer)) {
+        requireActive();
+        QuestionNode question = getCurrentQuestion();
+        if (!question.accepts(answer)) {
             return false;
         }
-
-        AnswerNode acceptedAnswer = currentQuestion.getAnswer(answer);
-        int nextRoundsCompleted = roundsCompleted + 1;
-        int nextQuestionId = acceptedAnswer.getNextQuestionId();
-
-        // Keep session state unchanged if the bank's graph violates its
-        // seven-round guarantee.
-        if (nextRoundsCompleted == QuestionBank.GAME_LENGTH
-                && nextQuestionId != AnswerNode.NO_NEXT_QUESTION) {
-            throw new IllegalStateException(
-                    "the final answer must lead to NO_NEXT_QUESTION");
+        AnswerNode accepted = question.getAnswer(answer);
+        answerHistory.add(new AnswerRecord(currentQuestionId, accepted.getAnswerText(),
+                accepted.getRarityScore()));
+        totalScore += accepted.getRarityScore();
+        roundsCompleted++;
+        if (!isComplete()) {
+            Set<Integer> matches = questionBank.getMatchingQuestionIds(accepted.getAnswerText());
+            usedFallback = !selectUnseen(matches);
+            if (usedFallback) {
+                exhausted = !selectUnseen(questionBank.getFallbackQuestionIds());
+            }
         }
-        if (nextRoundsCompleted < QuestionBank.GAME_LENGTH
-                && nextQuestionId == AnswerNode.NO_NEXT_QUESTION) {
-            throw new IllegalStateException(
-                    "a nonfinal answer must lead to another question");
-        }
-
-        answerHistory.add(new AnswerRecord(
-                currentQuestionId,
-                acceptedAnswer.getAnswerText(),
-                acceptedAnswer.getRarityScore()));
-        totalScore += acceptedAnswer.getRarityScore();
-        roundsCompleted = nextRoundsCompleted;
-        if (nextQuestionId != AnswerNode.NO_NEXT_QUESTION) {
-            currentQuestionId = nextQuestionId;
-        }
-
         checkRep();
         return true;
     }
 
     /**
-     * Advances one round after the answer timer expires.
+     * Records a zero-point skip and advances to a random unseen generic question.
      *
-     * <p>The timeout uses the lexicographically first accepted answer as a
-     * deterministic fallback for question progression. It earns no points and
-     * adds no answer-history record.
-     *
-     * @return true if the timeout advances the session, false if already complete
-     * @throws IllegalStateException if the timeout occurs after the game is complete
+     * @return true after recording the skip
+     * @throws IllegalStateException if the run has ended
      */
     public boolean submitTimeout() {
-        if (isComplete()) {
-            throw new IllegalStateException("game is already complete");
-        }
-
-        QuestionNode currentQuestion = getCurrentQuestion();
-        String fallbackAnswer = currentQuestion.getAcceptedAnswers().stream()
-                .min(String::compareTo)
-                .orElseThrow(() -> new IllegalStateException(
-                        "the current question must have an accepted answer"));
-        int fallbackNextQuestionId = currentQuestion
-                .getAnswer(fallbackAnswer)
-                .getNextQuestionId();
-
-        int nextRoundsCompleted = roundsCompleted + 1;
-        if (nextRoundsCompleted == QuestionBank.GAME_LENGTH
-                && fallbackNextQuestionId != AnswerNode.NO_NEXT_QUESTION) {
-            throw new IllegalStateException(
-                    "the final timeout must lead to NO_NEXT_QUESTION");
-        }
-        if (nextRoundsCompleted < QuestionBank.GAME_LENGTH
-                && fallbackNextQuestionId == AnswerNode.NO_NEXT_QUESTION) {
-            throw new IllegalStateException(
-                    "a nonfinal timeout must lead to another question");
-        }
-
-        roundsCompleted = nextRoundsCompleted;
-        if (fallbackNextQuestionId != AnswerNode.NO_NEXT_QUESTION) {
-            currentQuestionId = fallbackNextQuestionId;
-        }
+        requireActive();
+        answerHistory.add(new AnswerRecord(currentQuestionId, "Skipped", 0));
+        usedFallback = false;
+        exhausted = !selectUnseen(questionBank.getFallbackQuestionIds());
         checkRep();
         return true;
     }
 
     /**
-     * Restarts the session at the bank's starting question with no score or
-     * answer history.
+     * Returns the current prompt with the fallback announcement where applicable.
+     *
+     * @return display text for the current question
+     */
+    public String getCurrentPrompt() {
+        return (usedFallback && !isComplete() ? "No vein was found. " : "")
+                + getCurrentQuestion().getText();
+    }
+
+    /**
+     * Reports whether play ended because all questions were used.
+     *
+     * @return true if there is no eligible unseen question and the run has fewer than seven correct answers
+     */
+    public boolean isExhausted() {
+        return exhausted;
+    }
+
+    /** Uniformly selects an unseen ID from the supplied candidates. */
+    private boolean selectUnseen(Set<Integer> candidates) {
+        List<Integer> unseen = new ArrayList<>();
+        for (int id : candidates) {
+            if (!shownQuestions.contains(id)) {
+                unseen.add(id);
+            }
+        }
+        if (unseen.isEmpty()) {
+            return false;
+        }
+        currentQuestionId = unseen.get(ThreadLocalRandom.current().nextInt(unseen.size()));
+        shownQuestions.add(currentQuestionId);
+        return true;
+    }
+
+    private void requireActive() {
+        if (isComplete()) {
+            throw new IllegalStateException("game has already ended");
+        }
+    }
+
+    /**
+     * Restarts with a random generic opening question and clears the score
+     * and answer history.
      */
     public void restart() {
-        currentQuestionId = questionBank.getStartingQuestionId();
         roundsCompleted = 0;
         totalScore = 0;
         answerHistory.clear();
+        shownQuestions.clear();
+        selectUnseen(questionBank.getFallbackQuestionIds());
+        usedFallback = false;
+        exhausted = false;
         checkRep();
     }
 
@@ -230,12 +207,20 @@ public final class GameSession {
         assert roundsCompleted >= 0
                 && roundsCompleted <= QuestionBank.GAME_LENGTH;
         assert answerHistory != null;
-        assert answerHistory.size() <= roundsCompleted;
+        assert shownQuestions.contains(currentQuestionId);
+        int correctAnswers = 0;
+        Set<Integer> loggedQuestions = new HashSet<>();
         int calculatedScore = 0;
         for (AnswerRecord record : answerHistory) {
             assert record != null;
+            assert shownQuestions.contains(record.getQuestionId());
+            assert loggedQuestions.add(record.getQuestionId());
             calculatedScore += record.getPointsEarned();
+            if (record.getPointsEarned() > 0) {
+                correctAnswers++;
+            }
         }
         assert totalScore == calculatedScore;
+        assert roundsCompleted == correctAnswers;
     }
 }

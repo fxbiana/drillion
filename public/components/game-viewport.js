@@ -135,11 +135,11 @@ export class GameViewport {
     });
   }
 
-  beginDrilling(answerText, pointsEarned, intensity) {
+  beginDrilling(answerText, pointsEarned, intensity, metersPerPoint) {
     const viewportHeight = window.innerHeight;
     const chipWorldY = this.cameraY + Math.round(viewportHeight * .28);
     const drillWorldY = this.cameraY + Math.round(viewportHeight * .52);
-    const effects = this.rarityFeedback.prepare(answerText, pointsEarned, chipWorldY, drillWorldY);
+    const effects = this.rarityFeedback.prepare(answerText, pointsEarned, chipWorldY, drillWorldY, metersPerPoint);
     this.drill.show(effects.highestRarity);
     this.drill.start();
     this.particles.start(intensity, effects.highestRarity);
@@ -155,7 +155,9 @@ export class GameViewport {
   async finishDrilling({ answerText, pointsEarned, metersDrilled, highestRarity }) {
     this.drill.stop();
     this.particles.stop();
-    this.particles.burst(highestRarity ? 24 : 7 + Math.round(pointsEarned / 10));
+    if (pointsEarned > 0) {
+      this.particles.burst(highestRarity ? 24 : 7 + Math.round(pointsEarned / 10));
+    }
     await this.rarityFeedback.revealBanner({
       answerText,
       pointsEarned,
@@ -195,8 +197,10 @@ export class GameViewport {
   showComplete(state) {
     this.question.hide();
     this.completePanel.hidden = false;
+    this.completePanel.querySelector(".complete-panel__eyebrow").textContent =
+      state.exhausted ? "NO ELIGIBLE QUESTIONS REMAIN" : "DIVE COMPLETE";
     this.completePanel.querySelector("#complete-score").textContent =
-      `${state.totalScore.toLocaleString("en-US")} POINTS · ${state.drillingDepthMeters.toLocaleString("en-US")} METERS DEEP`;
+      `${state.totalScore.toLocaleString("en-US")} POINTS Â· ${state.drillingDepthMeters.toLocaleString("en-US")} METERS DEEP`;
   }
 
   resetForRestart() {
@@ -226,10 +230,10 @@ export class GameViewport {
     }
     answerHistory.forEach((record, index) => {
       const item = document.createElement("li");
-      item.append(`R${index + 1} · ${record.answerText} `);
+      item.append(`R${index + 1} Â· ${record.answerText} `);
       const points = document.createElement("span");
       points.className = "history-panel__points";
-      points.textContent = `+${record.pointsEarned} m`;
+      points.textContent = `+${record.metersDrilled} m`;
       item.append(points);
       list.append(item);
     });

@@ -10,6 +10,9 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 
 /**
  * Loads the local question bank from a JSON resource on the application
@@ -26,82 +29,95 @@ public final class QuestionBankLoader {
     private QuestionBankLoader() { }
 
     /**
-     * Loads the question bank from {@code src/main/resources/questions.json}.
+     * Loads the bundled question prompts and answer catalog.
      *
-     * @return the validated question bank from the default local resource
-     * @throws IOException if the resource cannot be read
-     * @throws IllegalArgumentException if its JSON is invalid or the question
-     *                                  graph violates the bank's requirements
+     * @return the validated local bank
+     * @throws IOException if either resource cannot be read
+     * @throws IllegalArgumentException if either resource contains invalid data
      */
     public static QuestionBank loadDefault() throws IOException {
-        return loadFromResource(DEFAULT_RESOURCE);
+        return loadFromResources(DEFAULT_RESOURCE, "/answers.json");
     }
 
     /**
-     * Loads and validates a question bank from a classpath resource.
+     * Loads question prompts and an answer catalog from the classpath.
      *
-     * @param resourceName absolute classpath resource name, such as
-     *                     {@code /questions.json}
+     * @param questionResource path to the question JSON
+     * @param answerResource path to the answer catalog JSON
      * @return the validated question bank
-     * @throws IOException if the resource does not exist or cannot be read
-     * @throws IllegalArgumentException if the JSON is invalid, a required field
-     *                                  is missing, or the question graph
-     *                                  violates the bank's requirements
+     * @throws IOException if either resource cannot be read
+     * @throws IllegalArgumentException if either path or resource data is invalid
      */
-    public static QuestionBank loadFromResource(String resourceName) throws IOException {
-        if (resourceName == null || resourceName.trim().isEmpty()) {
-            throw new IllegalArgumentException("resourceName must not be null or blank");
-        }
-
-        String absoluteName = resourceName.startsWith("/")
-                ? resourceName
-                : "/" + resourceName;
-        InputStream input = QuestionBankLoader.class.getResourceAsStream(absoluteName);
-        if (input == null) {
-            throw new IOException("question resource not found: " + absoluteName);
-        }
-
-        try (Reader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
-            JsonElement root = JsonParser.parseReader(reader);
-            return buildBank(root);
-        } catch (JsonParseException | IllegalStateException exception) {
-            throw new IllegalArgumentException("invalid question JSON", exception);
-        }
-    }
-
-    /** Builds ADT objects from the parsed JSON tree. */
-    private static QuestionBank buildBank(JsonElement root) {
-        JsonObject rootObject = requireObject(root, "root");
-        int startingQuestionId = requireInteger(rootObject, "startingQuestionId");
-        JsonArray questionArray = requireArray(rootObject, "questions");
-        Map<Integer, QuestionNode> questions = new HashMap<>();
-
-        for (JsonElement questionElement : questionArray) {
-            JsonObject questionObject = requireObject(questionElement, "question");
-            int id = requireInteger(questionObject, "id");
-            String text = requireString(questionObject, "text");
-            JsonArray answerArray = requireArray(questionObject, "answers");
-            Map<String, AnswerNode> answers = new HashMap<>();
-
-            for (JsonElement answerElement : answerArray) {
-                JsonObject answerObject = requireObject(answerElement, "answer");
-                String answerText = requireString(answerObject, "text");
-                int rarityScore = requireInteger(answerObject, "rarityScore");
-                int nextQuestionId = requireInteger(answerObject, "nextQuestionId");
-                AnswerNode answer = new AnswerNode(answerText, rarityScore, nextQuestionId);
-                if (answers.put(answerText, answer) != null) {
-                    throw new IllegalArgumentException(
-                            "duplicate answer text in question " + id + ": " + answerText);
-                }
-            }
-
-            QuestionNode question = new QuestionNode(id, text, answers);
-            if (questions.put(id, question) != null) {
+    public static QuestionBank loadFromResources(String questionResource, String answerResource)
+            throws IOException {
+        JsonObject prompts = readResource(questionResource);
+        JsonObject catalog = readResource(answerResource);
+        Map<Integer, String> texts = new HashMap<>();
+        Map<Integer, Map<String, AnswerNode>> answersByQuestion = new HashMap<>();
+        for (JsonElement element : requireArray(prompts, "questions")) {
+            JsonObject question = requireObject(element, "question");
+            int id = requireInteger(question, "id");
+            if (texts.putIfAbsent(id, requireString(question, "text")) != null) {
                 throw new IllegalArgumentException("duplicate question ID: " + id);
             }
+            answersByQuestion.put(id, new HashMap<>());
         }
 
-        return new QuestionBank(questions, startingQuestionId);
+        Set<String> keywords = new HashSet<>();
+        for (JsonElement element : requireArray(catalog, "answers")) {
+            JsonObject answer = requireObject(element, "answer");
+            String text = requireString(answer, "text");
+            if (!keywords.add(text.trim().toLowerCase(Locale.ROOT))) {
+                throw new IllegalArgumentException("duplicate catalog answer: " + text);
+            }
+            JsonObject scores = requireObject(answer.get("rarityByQuestionId"), "rarityByQuestionId");
+            if (scores.size() == 0) {
+                throw new IllegalArgumentException("answer has no scores: " + text);
+            }
+            for (String key : scores.keySet()) {
+                int id = Integer.parseInt(key);
+                Map<String, AnswerNode> answers = answersByQuestion.get(id);
+                if (answers == null || !Integer.toString(id).equals(key)) {
+                    throw new IllegalArgumentException("invalid question ID in answer catalog: " + key);
+                }
+                answers.put(text, new AnswerNode(text, requireInteger(scores, key)));
+            }
+        }
+
+        Map<Integer, QuestionNode> questions = new HashMap<>();
+        for (Map.Entry<Integer, String> entry : texts.entrySet()) {
+            int id = entry.getKey();
+            questions.put(id, new QuestionNode(id, entry.getValue(), answersByQuestion.get(id)));
+        }
+        Set<Integer> fallbackIds = new HashSet<>();
+        for (JsonElement element : requireArray(prompts, "fallbackQuestionIds")) {
+            int id = requireInteger(element, "fallback question ID");
+            if (!fallbackIds.add(id)) {
+                throw new IllegalArgumentException("duplicate fallback question ID: " + id);
+            }
+        }
+        QuestionBank bank = new QuestionBank(questions, fallbackIds);
+        if (catalog.has("minimumMatchingPrompts")) {
+            bank.validateMinimumMatches(requireInteger(catalog, "minimumMatchingPrompts"));
+        }
+        return bank;
+    }
+
+    /** Reads a JSON object from an absolute or relative classpath path. */
+    private static JsonObject readResource(String resourceName) throws IOException {
+        if (resourceName == null || resourceName.isBlank()) {
+            throw new IllegalArgumentException("resource path must not be blank");
+        }
+        String absoluteName = resourceName.startsWith("/") ? resourceName : "/" + resourceName;
+        InputStream input = QuestionBankLoader.class.getResourceAsStream(absoluteName);
+        if (input == null) {
+            throw new IOException("resource not found: " + absoluteName);
+        }
+        try (Reader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
+            return requireObject(JsonParser.parseReader(reader), resourceName);
+        } catch (JsonParseException exception) {
+            throw new IllegalArgumentException("invalid JSON in " + absoluteName, exception);
+        }
     }
 
     /** Returns the required object field as an object. */
@@ -123,7 +139,11 @@ public final class QuestionBankLoader {
 
     /** Returns a required integer field. */
     private static int requireInteger(JsonObject object, String fieldName) {
-        JsonElement element = object.get(fieldName);
+        return requireInteger(object.get(fieldName), fieldName);
+    }
+
+    /** Returns a JSON value as an integer, rejecting fractional numbers and strings. */
+    private static int requireInteger(JsonElement element, String fieldName) {
         if (element == null || !element.isJsonPrimitive()
                 || !element.getAsJsonPrimitive().isNumber()) {
             throw new IllegalArgumentException(fieldName + " must be an integer");

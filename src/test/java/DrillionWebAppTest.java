@@ -9,7 +9,6 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
-import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -54,64 +53,94 @@ public class DrillionWebAppTest {
     public void stateAndAnswerEndpointsUpdateTheSession() throws Exception {
         JsonObject initial = getJson("/api/state");
         assertEquals(0, initial.get("roundsCompleted").getAsInt());
-        assertEquals("Name a country.", initial.getAsJsonObject("currentQuestion")
-                .get("text").getAsString());
+        QuestionBank bank = QuestionBankLoader.loadDefault();
+        JsonObject opening = initial.getAsJsonObject("currentQuestion");
+        int openingId = opening.get("id").getAsInt();
+        assertTrue(bank.getFallbackQuestionIds().contains(openingId));
+        QuestionNode question = bank.getQuestion(openingId);
+        assertEquals(question.getText(), opening.get("text").getAsString());
         assertFalse(initial.has("category"));
 
-        JsonObject correct = postJson("/api/answer", "Japan");
+        String answer = question.getAcceptedAnswers().iterator().next();
+        int score = question.getAnswer(answer).getRarityScore();
+        JsonObject correct = postJson("/api/answer", answer);
         assertTrue(correct.get("correct").getAsBoolean());
-        assertEquals(15, correct.get("pointsEarned").getAsInt());
+        assertEquals(score, correct.get("pointsEarned").getAsInt());
+        assertEquals(score * 10, correct.get("drillingDepthMeters").getAsInt());
+        assertEquals(score * 10, correct.getAsJsonArray("answerHistory").get(0)
+                .getAsJsonObject().get("metersDrilled").getAsInt());
         assertEquals(1, correct.get("roundsCompleted").getAsInt());
-        assertEquals("Name a Japanese car manufacturer.",
-                correct.getAsJsonObject("currentQuestion").get("text").getAsString());
+        assertTrue(correct.getAsJsonObject("currentQuestion").get("id").getAsInt() != openingId);
 
         JsonObject incorrect = postJson("/api/answer", "not accepted");
         assertFalse(incorrect.get("correct").getAsBoolean());
         assertEquals(1, incorrect.get("roundsCompleted").getAsInt());
-        assertEquals(15, incorrect.get("totalScore").getAsInt());
+        assertEquals(score, incorrect.get("totalScore").getAsInt());
+        assertEquals(0, incorrect.get("pointsEarned").getAsInt());
+        assertEquals(correct.getAsJsonObject("currentQuestion"),
+                incorrect.getAsJsonObject("currentQuestion"));
+        assertEquals(correct.getAsJsonArray("answerHistory"),
+                incorrect.getAsJsonArray("answerHistory"));
     }
 
     @Test
-    public void timeoutAdvancesTheRoundWithoutChangingScoreOrHistory() throws Exception {
+    public void timeoutRecordsASkipWithoutAddingPointsOrCorrectAnswers() throws Exception {
+        int openingId = getJson("/api/state").getAsJsonObject("currentQuestion").get("id").getAsInt();
         JsonObject timedOut = postJson("/api/timeout", "{}");
 
         assertFalse(timedOut.get("correct").getAsBoolean());
         assertEquals(0, timedOut.get("pointsEarned").getAsInt());
-        assertEquals(1, timedOut.get("roundsCompleted").getAsInt());
+        assertEquals(0, timedOut.get("drillingDepthMeters").getAsInt());
+        assertEquals(0, timedOut.getAsJsonArray("answerHistory").get(0)
+                .getAsJsonObject().get("metersDrilled").getAsInt());
+        assertEquals(0, timedOut.get("roundsCompleted").getAsInt());
         assertEquals(0, timedOut.get("totalScore").getAsInt());
-        assertEquals(0, timedOut.getAsJsonArray("answerHistory").size());
-        assertEquals("Name a car manufacturer headquartered outside Japan.",
-                timedOut.getAsJsonObject("currentQuestion").get("text").getAsString());
+        assertEquals(1, timedOut.getAsJsonArray("answerHistory").size());
+        JsonObject next = timedOut.getAsJsonObject("currentQuestion");
+        int nextId = next.get("id").getAsInt();
+        QuestionBank bank = QuestionBankLoader.loadDefault();
+        assertTrue(nextId != openingId);
+        assertTrue(bank.getFallbackQuestionIds().contains(nextId));
+        assertEquals(bank.getQuestion(nextId).getText(), next.get("text").getAsString());
     }
 
     @Test
-    public void restartClearsProgressAndTheAlternateAnswerChangesTheNextQuestion()
-            throws Exception {
-        JsonObject branch = postJson("/api/answer", "Tuvalu");
-        assertEquals("Name a car manufacturer headquartered outside Japan.",
-                branch.getAsJsonObject("currentQuestion").get("text").getAsString());
+    public void restartClearsProgressAndDrawsAnotherGenericOpener() throws Exception {
+        QuestionBank bank = QuestionBankLoader.loadDefault();
+        int openingId = getJson("/api/state").getAsJsonObject("currentQuestion").get("id").getAsInt();
+        QuestionNode opening = bank.getQuestion(openingId);
+        String answer = opening.getAcceptedAnswers().iterator().next();
+        JsonObject branch = postJson("/api/answer", answer);
+        assertTrue(branch.get("correct").getAsBoolean());
+        int nextId = branch.getAsJsonObject("currentQuestion").get("id").getAsInt();
+        assertTrue(bank.getMatchingQuestionIds(answer).contains(nextId));
+        assertTrue(nextId != openingId);
 
         JsonObject restarted = postJson("/api/restart", "{}");
         assertEquals(0, restarted.get("roundsCompleted").getAsInt());
         assertEquals(0, restarted.get("totalScore").getAsInt());
-        assertEquals("Name a country.", restarted.getAsJsonObject("currentQuestion")
-                .get("text").getAsString());
+        JsonObject newOpening = restarted.getAsJsonObject("currentQuestion");
+        int newId = newOpening.get("id").getAsInt();
+        assertTrue(bank.getFallbackQuestionIds().contains(newId));
+        assertEquals(bank.getQuestion(newId).getText(), newOpening.get("text").getAsString());
     }
 
     @Test
     public void completesAfterSevenAnswersAndRejectsAnEighth() throws Exception {
-        List<String> answers = List.of(
-                "Japan", "Subaru", "Orion", "Icarus", "Bessie Coleman",
-                "Scott Joplin", "The Entertainer");
-        JsonObject result = null;
-        for (String answer : answers) {
+        QuestionBank bank = QuestionBankLoader.loadDefault();
+        JsonObject result = getJson("/api/state");
+        int score = 0;
+        for (int i = 0; i < QuestionBank.GAME_LENGTH; i++) {
+            int id = result.getAsJsonObject("currentQuestion").get("id").getAsInt();
+            String answer = bank.getQuestion(id).getAcceptedAnswers().iterator().next();
+            score += bank.getRarityScore(id, answer);
             result = postJson("/api/answer", answer);
             assertTrue(result.get("correct").getAsBoolean());
         }
 
         assertTrue(result.get("complete").getAsBoolean());
         assertEquals(7, result.get("roundsCompleted").getAsInt());
-        assertEquals(360, result.get("drillingDepthMeters").getAsInt());
+        assertEquals(score * 10, result.get("drillingDepthMeters").getAsInt());
         String extraAnswerBody = new com.google.gson.Gson()
                 .toJson(java.util.Map.of("answer", "Japan"));
         HttpResponse<String> extraAnswer = post("/api/answer", extraAnswerBody);

@@ -1,99 +1,1197 @@
 {
-  "startingQuestionId": 1,
+  "fallbackQuestionIds": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    28,
+    30,
+    34,
+    35,
+    36,
+    37
+  ],
   "questions": [
     {
       "id": 1,
-      "text": "Name a country.",
-      "answers": [
-        { "text": "Japan", "rarityScore": 15, "nextQuestionId": 2 },
-        { "text": "United States", "rarityScore": 10, "nextQuestionId": 8 },
-        { "text": "Canada", "rarityScore": 20, "nextQuestionId": 8 },
-        { "text": "Brazil", "rarityScore": 30, "nextQuestionId": 8 },
-        { "text": "Tuvalu", "rarityScore": 85, "nextQuestionId": 8 }
-      ]
+      "text": "Name a United Nations member country."
     },
     {
       "id": 2,
-      "text": "Name a Japanese car manufacturer.",
-      "answers": [
-        { "text": "Toyota", "rarityScore": 10, "nextQuestionId": 3 },
-        { "text": "Honda", "rarityScore": 15, "nextQuestionId": 3 },
-        { "text": "Nissan", "rarityScore": 25, "nextQuestionId": 3 },
-        { "text": "Subaru", "rarityScore": 45, "nextQuestionId": 3 },
-        { "text": "Mitsuoka", "rarityScore": 85, "nextQuestionId": 3 }
-      ]
+      "text": "Name a car manufacturer headquartered in Japan."
     },
     {
       "id": 3,
-      "text": "Name a constellation.",
-      "answers": [
-        { "text": "Ursa Major", "rarityScore": 15, "nextQuestionId": 4 },
-        { "text": "Cassiopeia", "rarityScore": 25, "nextQuestionId": 4 },
-        { "text": "Orion", "rarityScore": 30, "nextQuestionId": 4 },
-        { "text": "Lyra", "rarityScore": 40, "nextQuestionId": 4 },
-        { "text": "Apus", "rarityScore": 85, "nextQuestionId": 4 },
-        { "text": "Reticulum", "rarityScore": 90, "nextQuestionId": 4 }
-      ]
+      "text": "Name a constellation."
     },
     {
       "id": 4,
-      "text": "Name a figure from Greek mythology.",
-      "answers": [
-        { "text": "Zeus", "rarityScore": 15, "nextQuestionId": 5 },
-        { "text": "Athena", "rarityScore": 20, "nextQuestionId": 5 },
-        { "text": "Persephone", "rarityScore": 45, "nextQuestionId": 5 },
-        { "text": "Icarus", "rarityScore": 55, "nextQuestionId": 5 },
-        { "text": "Atalanta", "rarityScore": 70, "nextQuestionId": 5 },
-        { "text": "Bellerophon", "rarityScore": 85, "nextQuestionId": 5 }
-      ]
+      "text": "Name someone from Greek mythology."
     },
     {
       "id": 5,
-      "text": "Name a pioneering aviator.",
-      "answers": [
-        { "text": "Amelia Earhart", "rarityScore": 15, "nextQuestionId": 6 },
-        { "text": "Orville Wright", "rarityScore": 25, "nextQuestionId": 6 },
-        { "text": "Charles Lindbergh", "rarityScore": 30, "nextQuestionId": 6 },
-        { "text": "Harriet Quimby", "rarityScore": 70, "nextQuestionId": 6 },
-        { "text": "Bessie Coleman", "rarityScore": 85, "nextQuestionId": 6 },
-        { "text": "Raymonde de Laroche", "rarityScore": 90, "nextQuestionId": 6 }
-      ]
+      "text": "Name an aviation pioneer."
     },
     {
       "id": 6,
-      "text": "Name a musician born in Texas.",
-      "answers": [
-        { "text": "Beyonce", "rarityScore": 15, "nextQuestionId": 7 },
-        { "text": "Willie Nelson", "rarityScore": 20, "nextQuestionId": 7 },
-        { "text": "Selena Quintanilla", "rarityScore": 25, "nextQuestionId": 7 },
-        { "text": "Janis Joplin", "rarityScore": 35, "nextQuestionId": 7 },
-        { "text": "Buddy Holly", "rarityScore": 45, "nextQuestionId": 7 },
-        { "text": "Scott Joplin", "rarityScore": 90, "nextQuestionId": 7 }
-      ]
+      "text": "Name a Texas-born musician."
     },
     {
       "id": 7,
-      "text": "Name a ragtime composition.",
-      "answers": [
-        { "text": "Maple Leaf Rag", "rarityScore": 15, "nextQuestionId": -1 },
-        { "text": "Alexander's Ragtime Band", "rarityScore": 30, "nextQuestionId": -1 },
-        { "text": "The Entertainer", "rarityScore": 40, "nextQuestionId": -1 },
-        { "text": "Pine Apple Rag", "rarityScore": 55, "nextQuestionId": -1 },
-        { "text": "Solace", "rarityScore": 70, "nextQuestionId": -1 },
-        { "text": "Elite Syncopations", "rarityScore": 85, "nextQuestionId": -1 }
-      ]
+      "text": "Name a piece of ragtime music."
     },
     {
       "id": 8,
-      "text": "Name a car manufacturer headquartered outside Japan.",
-      "answers": [
-        { "text": "Ford", "rarityScore": 15, "nextQuestionId": 3 },
-        { "text": "Volkswagen", "rarityScore": 20, "nextQuestionId": 3 },
-        { "text": "Hyundai", "rarityScore": 25, "nextQuestionId": 3 },
-        { "text": "Ferrari", "rarityScore": 45, "nextQuestionId": 3 },
-        { "text": "Tata Motors", "rarityScore": 70, "nextQuestionId": 3 },
-        { "text": "Koenigsegg", "rarityScore": 85, "nextQuestionId": 3 }
-      ]
+      "text": "Name a car manufacturer headquartered outside Japan."
+    },
+    {
+      "id": 9,
+      "text": "Besides Egypt, name a country in North Africa."
+    },
+    {
+      "id": 10,
+      "text": "Besides Kenya and Ethiopia, name a country in East Africa."
+    },
+    {
+      "id": 11,
+      "text": "Besides Cameroon and the Democratic Republic of the Congo, name a country in Central Africa."
+    },
+    {
+      "id": 12,
+      "text": "Besides South Africa, name a country in Southern Africa."
+    },
+    {
+      "id": 13,
+      "text": "Besides Nigeria and Ghana, name a country in West Africa."
+    },
+    {
+      "id": 14,
+      "text": "Besides Canada and the United States, name a country in the Americas."
+    },
+    {
+      "id": 15,
+      "text": "Besides Mexico and Costa Rica, name a country in Central America."
+    },
+    {
+      "id": 16,
+      "text": "Besides Cuba and Jamaica, name a country in the Caribbean."
+    },
+    {
+      "id": 17,
+      "text": "Besides Brazil and Argentina, name a country in South America."
+    },
+    {
+      "id": 18,
+      "text": "Besides Kazakhstan, name a country in Central Asia."
+    },
+    {
+      "id": 19,
+      "text": "Besides Japan, name a country in East Asia."
+    },
+    {
+      "id": 20,
+      "text": "Besides Thailand and Vietnam, name a country in Southeast Asia."
+    },
+    {
+      "id": 21,
+      "text": "Besides India and Pakistan, name a country in South Asia."
+    },
+    {
+      "id": 22,
+      "text": "Besides Saudi Arabia and Turkey, name a country in West Asia."
+    },
+    {
+      "id": 23,
+      "text": "Besides Russia and Poland, name a country in Eastern Europe."
+    },
+    {
+      "id": 24,
+      "text": "Besides the United Kingdom and Ireland, name a country in Northern Europe."
+    },
+    {
+      "id": 25,
+      "text": "Besides Italy and Spain, name a country in Southern Europe."
+    },
+    {
+      "id": 26,
+      "text": "Besides France and Germany, name a country in Western Europe."
+    },
+    {
+      "id": 27,
+      "text": "Besides Australia and New Zealand, name a country in Oceania."
+    },
+    {
+      "id": 28,
+      "text": "Name a country in Melanesia."
+    },
+    {
+      "id": 29,
+      "text": "Besides the Federated States of Micronesia, name a country in Micronesia."
+    },
+    {
+      "id": 30,
+      "text": "Name a country in Polynesia."
+    },
+    {
+      "id": 31,
+      "text": "Besides Egypt, Kenya, Nigeria, South Africa, and Morocco, name a country in Africa."
+    },
+    {
+      "id": 32,
+      "text": "Besides China, India, Thailand, Saudi Arabia, and Kazakhstan, name a country in Asia."
+    },
+    {
+      "id": 33,
+      "text": "Besides France, Italy, Poland, the United Kingdom, and Germany, name a country in Europe."
+    },
+    {
+      "id": 34,
+      "text": "Name one of the eight planets."
+    },
+    {
+      "id": 35,
+      "text": "Name a 31-day month."
+    },
+    {
+      "id": 36,
+      "text": "Name a type of chess piece."
+    },
+    {
+      "id": 37,
+      "text": "Name an instrument used in a string quartet."
+    },
+    {
+      "id": 38,
+      "text": "Other than Egypt, name a country in North Africa."
+    },
+    {
+      "id": 39,
+      "text": "Other than Morocco, name a country in North Africa."
+    },
+    {
+      "id": 40,
+      "text": "Other than Algeria, name a country in North Africa."
+    },
+    {
+      "id": 41,
+      "text": "Other than Tunisia, name a country in North Africa."
+    },
+    {
+      "id": 42,
+      "text": "Other than Libya, name a country in North Africa."
+    },
+    {
+      "id": 43,
+      "text": "Other than Sudan, name a country in North Africa."
+    },
+    {
+      "id": 44,
+      "text": "Other than Kenya, name a country in East Africa."
+    },
+    {
+      "id": 45,
+      "text": "Other than Ethiopia, name a country in East Africa."
+    },
+    {
+      "id": 46,
+      "text": "Other than Tanzania, name a country in East Africa."
+    },
+    {
+      "id": 47,
+      "text": "Other than Uganda, name a country in East Africa."
+    },
+    {
+      "id": 48,
+      "text": "Other than Madagascar, name a country in East Africa."
+    },
+    {
+      "id": 49,
+      "text": "Other than Zimbabwe, name a country in East Africa."
+    },
+    {
+      "id": 50,
+      "text": "Other than Rwanda, name a country in East Africa."
+    },
+    {
+      "id": 51,
+      "text": "Other than Somalia, name a country in East Africa."
+    },
+    {
+      "id": 52,
+      "text": "Other than Mozambique, name a country in East Africa."
+    },
+    {
+      "id": 53,
+      "text": "Other than Zambia, name a country in East Africa."
+    },
+    {
+      "id": 54,
+      "text": "Other than Malawi, name a country in East Africa."
+    },
+    {
+      "id": 55,
+      "text": "Other than South Sudan, name a country in East Africa."
+    },
+    {
+      "id": 56,
+      "text": "Other than Eritrea, name a country in East Africa."
+    },
+    {
+      "id": 57,
+      "text": "Other than Burundi, name a country in East Africa."
+    },
+    {
+      "id": 58,
+      "text": "Other than Mauritius, name a country in East Africa."
+    },
+    {
+      "id": 59,
+      "text": "Other than Seychelles, name a country in East Africa."
+    },
+    {
+      "id": 60,
+      "text": "Other than Djibouti, name a country in East Africa."
+    },
+    {
+      "id": 61,
+      "text": "Other than Comoros, name a country in East Africa."
+    },
+    {
+      "id": 62,
+      "text": "Other than Cameroon, name a country in Central Africa."
+    },
+    {
+      "id": 63,
+      "text": "Other than Democratic Republic of the Congo, name a country in Central Africa."
+    },
+    {
+      "id": 64,
+      "text": "Other than Angola, name a country in Central Africa."
+    },
+    {
+      "id": 65,
+      "text": "Other than Chad, name a country in Central Africa."
+    },
+    {
+      "id": 66,
+      "text": "Other than Central African Republic, name a country in Central Africa."
+    },
+    {
+      "id": 67,
+      "text": "Other than Republic of the Congo, name a country in Central Africa."
+    },
+    {
+      "id": 68,
+      "text": "Other than Gabon, name a country in Central Africa."
+    },
+    {
+      "id": 69,
+      "text": "Other than Equatorial Guinea, name a country in Central Africa."
+    },
+    {
+      "id": 70,
+      "text": "Other than Sao Tome and Principe, name a country in Central Africa."
+    },
+    {
+      "id": 71,
+      "text": "Other than South Africa, name a country in Southern Africa."
+    },
+    {
+      "id": 72,
+      "text": "Other than Namibia, name a country in Southern Africa."
+    },
+    {
+      "id": 73,
+      "text": "Other than Botswana, name a country in Southern Africa."
+    },
+    {
+      "id": 74,
+      "text": "Other than Lesotho, name a country in Southern Africa."
+    },
+    {
+      "id": 75,
+      "text": "Other than Eswatini, name a country in Southern Africa."
+    },
+    {
+      "id": 76,
+      "text": "Other than Nigeria, name a country in West Africa."
+    },
+    {
+      "id": 77,
+      "text": "Other than Ghana, name a country in West Africa."
+    },
+    {
+      "id": 78,
+      "text": "Other than Senegal, name a country in West Africa."
+    },
+    {
+      "id": 79,
+      "text": "Other than Mali, name a country in West Africa."
+    },
+    {
+      "id": 80,
+      "text": "Other than Ivory Coast, name a country in West Africa."
+    },
+    {
+      "id": 81,
+      "text": "Other than Niger, name a country in West Africa."
+    },
+    {
+      "id": 82,
+      "text": "Other than Benin, name a country in West Africa."
+    },
+    {
+      "id": 83,
+      "text": "Other than Togo, name a country in West Africa."
+    },
+    {
+      "id": 84,
+      "text": "Other than Guinea, name a country in West Africa."
+    },
+    {
+      "id": 85,
+      "text": "Other than Burkina Faso, name a country in West Africa."
+    },
+    {
+      "id": 86,
+      "text": "Other than Liberia, name a country in West Africa."
+    },
+    {
+      "id": 87,
+      "text": "Other than Sierra Leone, name a country in West Africa."
+    },
+    {
+      "id": 88,
+      "text": "Other than Mauritania, name a country in West Africa."
+    },
+    {
+      "id": 89,
+      "text": "Other than Gambia, name a country in West Africa."
+    },
+    {
+      "id": 90,
+      "text": "Other than Guinea-Bissau, name a country in West Africa."
+    },
+    {
+      "id": 91,
+      "text": "Other than Cabo Verde, name a country in West Africa."
+    },
+    {
+      "id": 92,
+      "text": "Other than United States, name a country in the Americas."
+    },
+    {
+      "id": 93,
+      "text": "Other than Canada, name a country in the Americas."
+    },
+    {
+      "id": 94,
+      "text": "Other than Mexico, name a country in Central America."
+    },
+    {
+      "id": 95,
+      "text": "Other than Costa Rica, name a country in Central America."
+    },
+    {
+      "id": 96,
+      "text": "Other than Panama, name a country in Central America."
+    },
+    {
+      "id": 97,
+      "text": "Other than Guatemala, name a country in Central America."
+    },
+    {
+      "id": 98,
+      "text": "Other than Honduras, name a country in Central America."
+    },
+    {
+      "id": 99,
+      "text": "Other than Nicaragua, name a country in Central America."
+    },
+    {
+      "id": 100,
+      "text": "Other than El Salvador, name a country in Central America."
+    },
+    {
+      "id": 101,
+      "text": "Other than Belize, name a country in Central America."
+    },
+    {
+      "id": 102,
+      "text": "Other than Cuba, name a country in the Caribbean."
+    },
+    {
+      "id": 103,
+      "text": "Other than Jamaica, name a country in the Caribbean."
+    },
+    {
+      "id": 104,
+      "text": "Other than Haiti, name a country in the Caribbean."
+    },
+    {
+      "id": 105,
+      "text": "Other than Dominican Republic, name a country in the Caribbean."
+    },
+    {
+      "id": 106,
+      "text": "Other than Bahamas, name a country in the Caribbean."
+    },
+    {
+      "id": 107,
+      "text": "Other than Barbados, name a country in the Caribbean."
+    },
+    {
+      "id": 108,
+      "text": "Other than Trinidad and Tobago, name a country in the Caribbean."
+    },
+    {
+      "id": 109,
+      "text": "Other than Saint Lucia, name a country in the Caribbean."
+    },
+    {
+      "id": 110,
+      "text": "Other than Grenada, name a country in the Caribbean."
+    },
+    {
+      "id": 111,
+      "text": "Other than Antigua and Barbuda, name a country in the Caribbean."
+    },
+    {
+      "id": 112,
+      "text": "Other than Dominica, name a country in the Caribbean."
+    },
+    {
+      "id": 113,
+      "text": "Other than Saint Kitts and Nevis, name a country in the Caribbean."
+    },
+    {
+      "id": 114,
+      "text": "Other than Saint Vincent and the Grenadines, name a country in the Caribbean."
+    },
+    {
+      "id": 115,
+      "text": "Other than Brazil, name a country in South America."
+    },
+    {
+      "id": 116,
+      "text": "Other than Argentina, name a country in South America."
+    },
+    {
+      "id": 117,
+      "text": "Other than Chile, name a country in South America."
+    },
+    {
+      "id": 118,
+      "text": "Other than Peru, name a country in South America."
+    },
+    {
+      "id": 119,
+      "text": "Other than Colombia, name a country in South America."
+    },
+    {
+      "id": 120,
+      "text": "Other than Venezuela, name a country in South America."
+    },
+    {
+      "id": 121,
+      "text": "Other than Ecuador, name a country in South America."
+    },
+    {
+      "id": 122,
+      "text": "Other than Uruguay, name a country in South America."
+    },
+    {
+      "id": 123,
+      "text": "Other than Bolivia, name a country in South America."
+    },
+    {
+      "id": 124,
+      "text": "Other than Paraguay, name a country in South America."
+    },
+    {
+      "id": 125,
+      "text": "Other than Guyana, name a country in South America."
+    },
+    {
+      "id": 126,
+      "text": "Other than Suriname, name a country in South America."
+    },
+    {
+      "id": 127,
+      "text": "Other than Kazakhstan, name a country in Central Asia."
+    },
+    {
+      "id": 128,
+      "text": "Other than Uzbekistan, name a country in Central Asia."
+    },
+    {
+      "id": 129,
+      "text": "Other than Kyrgyzstan, name a country in Central Asia."
+    },
+    {
+      "id": 130,
+      "text": "Other than Tajikistan, name a country in Central Asia."
+    },
+    {
+      "id": 131,
+      "text": "Other than Turkmenistan, name a country in Central Asia."
+    },
+    {
+      "id": 132,
+      "text": "Other than Japan, name a country in East Asia."
+    },
+    {
+      "id": 133,
+      "text": "Other than China, name a country in East Asia."
+    },
+    {
+      "id": 134,
+      "text": "Other than South Korea, name a country in East Asia."
+    },
+    {
+      "id": 135,
+      "text": "Other than North Korea, name a country in East Asia."
+    },
+    {
+      "id": 136,
+      "text": "Other than Mongolia, name a country in East Asia."
+    },
+    {
+      "id": 137,
+      "text": "Other than Thailand, name a country in Southeast Asia."
+    },
+    {
+      "id": 138,
+      "text": "Other than Vietnam, name a country in Southeast Asia."
+    },
+    {
+      "id": 139,
+      "text": "Other than Indonesia, name a country in Southeast Asia."
+    },
+    {
+      "id": 140,
+      "text": "Other than Philippines, name a country in Southeast Asia."
+    },
+    {
+      "id": 141,
+      "text": "Other than Singapore, name a country in Southeast Asia."
+    },
+    {
+      "id": 142,
+      "text": "Other than Malaysia, name a country in Southeast Asia."
+    },
+    {
+      "id": 143,
+      "text": "Other than Cambodia, name a country in Southeast Asia."
+    },
+    {
+      "id": 144,
+      "text": "Other than Myanmar, name a country in Southeast Asia."
+    },
+    {
+      "id": 145,
+      "text": "Other than Laos, name a country in Southeast Asia."
+    },
+    {
+      "id": 146,
+      "text": "Other than Brunei, name a country in Southeast Asia."
+    },
+    {
+      "id": 147,
+      "text": "Other than Timor-Leste, name a country in Southeast Asia."
+    },
+    {
+      "id": 148,
+      "text": "Other than India, name a country in South Asia."
+    },
+    {
+      "id": 149,
+      "text": "Other than Pakistan, name a country in South Asia."
+    },
+    {
+      "id": 150,
+      "text": "Other than Bangladesh, name a country in South Asia."
+    },
+    {
+      "id": 151,
+      "text": "Other than Iran, name a country in South Asia."
+    },
+    {
+      "id": 152,
+      "text": "Other than Afghanistan, name a country in South Asia."
+    },
+    {
+      "id": 153,
+      "text": "Other than Nepal, name a country in South Asia."
+    },
+    {
+      "id": 154,
+      "text": "Other than Sri Lanka, name a country in South Asia."
+    },
+    {
+      "id": 155,
+      "text": "Other than Maldives, name a country in South Asia."
+    },
+    {
+      "id": 156,
+      "text": "Other than Bhutan, name a country in South Asia."
+    },
+    {
+      "id": 157,
+      "text": "Other than Saudi Arabia, name a country in West Asia."
+    },
+    {
+      "id": 158,
+      "text": "Other than Turkey, name a country in West Asia."
+    },
+    {
+      "id": 159,
+      "text": "Other than Israel, name a country in West Asia."
+    },
+    {
+      "id": 160,
+      "text": "Other than United Arab Emirates, name a country in West Asia."
+    },
+    {
+      "id": 161,
+      "text": "Other than Iraq, name a country in West Asia."
+    },
+    {
+      "id": 162,
+      "text": "Other than Syria, name a country in West Asia."
+    },
+    {
+      "id": 163,
+      "text": "Other than Jordan, name a country in West Asia."
+    },
+    {
+      "id": 164,
+      "text": "Other than Lebanon, name a country in West Asia."
+    },
+    {
+      "id": 165,
+      "text": "Other than Qatar, name a country in West Asia."
+    },
+    {
+      "id": 166,
+      "text": "Other than Kuwait, name a country in West Asia."
+    },
+    {
+      "id": 167,
+      "text": "Other than Yemen, name a country in West Asia."
+    },
+    {
+      "id": 168,
+      "text": "Other than Georgia, name a country in West Asia."
+    },
+    {
+      "id": 169,
+      "text": "Other than Armenia, name a country in West Asia."
+    },
+    {
+      "id": 170,
+      "text": "Other than Azerbaijan, name a country in West Asia."
+    },
+    {
+      "id": 171,
+      "text": "Other than Oman, name a country in West Asia."
+    },
+    {
+      "id": 172,
+      "text": "Other than Cyprus, name a country in West Asia."
+    },
+    {
+      "id": 173,
+      "text": "Other than Bahrain, name a country in West Asia."
+    },
+    {
+      "id": 174,
+      "text": "Other than Russia, name a country in Eastern Europe."
+    },
+    {
+      "id": 175,
+      "text": "Other than Poland, name a country in Eastern Europe."
+    },
+    {
+      "id": 176,
+      "text": "Other than Ukraine, name a country in Eastern Europe."
+    },
+    {
+      "id": 177,
+      "text": "Other than Romania, name a country in Eastern Europe."
+    },
+    {
+      "id": 178,
+      "text": "Other than Hungary, name a country in Eastern Europe."
+    },
+    {
+      "id": 179,
+      "text": "Other than Bulgaria, name a country in Eastern Europe."
+    },
+    {
+      "id": 180,
+      "text": "Other than Czechia, name a country in Eastern Europe."
+    },
+    {
+      "id": 181,
+      "text": "Other than Slovakia, name a country in Eastern Europe."
+    },
+    {
+      "id": 182,
+      "text": "Other than Belarus, name a country in Eastern Europe."
+    },
+    {
+      "id": 183,
+      "text": "Other than Moldova, name a country in Eastern Europe."
+    },
+    {
+      "id": 184,
+      "text": "Other than United Kingdom, name a country in Northern Europe."
+    },
+    {
+      "id": 185,
+      "text": "Other than Ireland, name a country in Northern Europe."
+    },
+    {
+      "id": 186,
+      "text": "Other than Sweden, name a country in Northern Europe."
+    },
+    {
+      "id": 187,
+      "text": "Other than Norway, name a country in Northern Europe."
+    },
+    {
+      "id": 188,
+      "text": "Other than Denmark, name a country in Northern Europe."
+    },
+    {
+      "id": 189,
+      "text": "Other than Finland, name a country in Northern Europe."
+    },
+    {
+      "id": 190,
+      "text": "Other than Iceland, name a country in Northern Europe."
+    },
+    {
+      "id": 191,
+      "text": "Other than Lithuania, name a country in Northern Europe."
+    },
+    {
+      "id": 192,
+      "text": "Other than Latvia, name a country in Northern Europe."
+    },
+    {
+      "id": 193,
+      "text": "Other than Estonia, name a country in Northern Europe."
+    },
+    {
+      "id": 194,
+      "text": "Other than Italy, name a country in Southern Europe."
+    },
+    {
+      "id": 195,
+      "text": "Other than Spain, name a country in Southern Europe."
+    },
+    {
+      "id": 196,
+      "text": "Other than Greece, name a country in Southern Europe."
+    },
+    {
+      "id": 197,
+      "text": "Other than Portugal, name a country in Southern Europe."
+    },
+    {
+      "id": 198,
+      "text": "Other than Croatia, name a country in Southern Europe."
+    },
+    {
+      "id": 199,
+      "text": "Other than Serbia, name a country in Southern Europe."
+    },
+    {
+      "id": 200,
+      "text": "Other than Albania, name a country in Southern Europe."
+    },
+    {
+      "id": 201,
+      "text": "Other than Slovenia, name a country in Southern Europe."
+    },
+    {
+      "id": 202,
+      "text": "Other than Bosnia and Herzegovina, name a country in Southern Europe."
+    },
+    {
+      "id": 203,
+      "text": "Other than Montenegro, name a country in Southern Europe."
+    },
+    {
+      "id": 204,
+      "text": "Other than North Macedonia, name a country in Southern Europe."
+    },
+    {
+      "id": 205,
+      "text": "Other than Malta, name a country in Southern Europe."
+    },
+    {
+      "id": 206,
+      "text": "Other than Andorra, name a country in Southern Europe."
+    },
+    {
+      "id": 207,
+      "text": "Other than San Marino, name a country in Southern Europe."
+    },
+    {
+      "id": 208,
+      "text": "Other than France, name a country in Western Europe."
+    },
+    {
+      "id": 209,
+      "text": "Other than Germany, name a country in Western Europe."
+    },
+    {
+      "id": 210,
+      "text": "Other than Netherlands, name a country in Western Europe."
+    },
+    {
+      "id": 211,
+      "text": "Other than Belgium, name a country in Western Europe."
+    },
+    {
+      "id": 212,
+      "text": "Other than Switzerland, name a country in Western Europe."
+    },
+    {
+      "id": 213,
+      "text": "Other than Austria, name a country in Western Europe."
+    },
+    {
+      "id": 214,
+      "text": "Other than Luxembourg, name a country in Western Europe."
+    },
+    {
+      "id": 215,
+      "text": "Other than Monaco, name a country in Western Europe."
+    },
+    {
+      "id": 216,
+      "text": "Other than Liechtenstein, name a country in Western Europe."
+    },
+    {
+      "id": 217,
+      "text": "Other than Australia, name a country in Oceania."
+    },
+    {
+      "id": 218,
+      "text": "Other than New Zealand, name a country in Oceania."
+    },
+    {
+      "id": 219,
+      "text": "Other than Fiji, name a country in Oceania."
+    },
+    {
+      "id": 220,
+      "text": "Other than Papua New Guinea, name a country in Oceania."
+    },
+    {
+      "id": 221,
+      "text": "Other than Solomon Islands, name a country in Oceania."
+    },
+    {
+      "id": 222,
+      "text": "Other than Vanuatu, name a country in Oceania."
+    },
+    {
+      "id": 223,
+      "text": "Other than Federated States of Micronesia, name a country in Oceania."
+    },
+    {
+      "id": 224,
+      "text": "Other than Palau, name a country in Oceania."
+    },
+    {
+      "id": 225,
+      "text": "Other than Marshall Islands, name a country in Oceania."
+    },
+    {
+      "id": 226,
+      "text": "Other than Kiribati, name a country in Oceania."
+    },
+    {
+      "id": 227,
+      "text": "Other than Nauru, name a country in Oceania."
+    },
+    {
+      "id": 228,
+      "text": "Other than Samoa, name a country in Oceania."
+    },
+    {
+      "id": 229,
+      "text": "Other than Tonga, name a country in Oceania."
+    },
+    {
+      "id": 230,
+      "text": "Other than Tuvalu, name a country in Oceania."
+    },
+    {
+      "id": 231,
+      "text": "Other than Toyota, name a Japanese automaker."
+    },
+    {
+      "id": 232,
+      "text": "Other than Honda, name a Japanese automaker."
+    },
+    {
+      "id": 233,
+      "text": "Other than Nissan, name a Japanese automaker."
+    },
+    {
+      "id": 234,
+      "text": "Other than Subaru, name a Japanese automaker."
+    },
+    {
+      "id": 235,
+      "text": "Other than Mitsuoka, name a Japanese automaker."
+    },
+    {
+      "id": 236,
+      "text": "Other than Ursa Major, name a constellation."
+    },
+    {
+      "id": 237,
+      "text": "Other than Cassiopeia, name a constellation."
+    },
+    {
+      "id": 238,
+      "text": "Other than Orion, name a constellation."
+    },
+    {
+      "id": 239,
+      "text": "Other than Lyra, name a constellation."
+    },
+    {
+      "id": 240,
+      "text": "Other than Apus, name a constellation."
+    },
+    {
+      "id": 241,
+      "text": "Other than Reticulum, name a constellation."
+    },
+    {
+      "id": 242,
+      "text": "Other than Zeus, name a figure from Greek mythology."
+    },
+    {
+      "id": 243,
+      "text": "Other than Athena, name a figure from Greek mythology."
+    },
+    {
+      "id": 244,
+      "text": "Other than Persephone, name a figure from Greek mythology."
+    },
+    {
+      "id": 245,
+      "text": "Other than Icarus, name a figure from Greek mythology."
+    },
+    {
+      "id": 246,
+      "text": "Other than Atalanta, name a figure from Greek mythology."
+    },
+    {
+      "id": 247,
+      "text": "Other than Bellerophon, name a figure from Greek mythology."
+    },
+    {
+      "id": 248,
+      "text": "Other than Amelia Earhart, name an early aviation pioneer."
+    },
+    {
+      "id": 249,
+      "text": "Other than Orville Wright, name an early aviation pioneer."
+    },
+    {
+      "id": 250,
+      "text": "Other than Charles Lindbergh, name an early aviation pioneer."
+    },
+    {
+      "id": 251,
+      "text": "Other than Harriet Quimby, name an early aviation pioneer."
+    },
+    {
+      "id": 252,
+      "text": "Other than Bessie Coleman, name an early aviation pioneer."
+    },
+    {
+      "id": 253,
+      "text": "Other than Raymonde de Laroche, name an early aviation pioneer."
+    },
+    {
+      "id": 254,
+      "text": "Other than Beyonce, name a musician born in Texas."
+    },
+    {
+      "id": 255,
+      "text": "Other than Willie Nelson, name a musician born in Texas."
+    },
+    {
+      "id": 256,
+      "text": "Other than Selena Quintanilla, name a musician born in Texas."
+    },
+    {
+      "id": 257,
+      "text": "Other than Janis Joplin, name a musician born in Texas."
+    },
+    {
+      "id": 258,
+      "text": "Other than Buddy Holly, name a musician born in Texas."
+    },
+    {
+      "id": 259,
+      "text": "Other than Scott Joplin, name a musician born in Texas."
+    },
+    {
+      "id": 260,
+      "text": "Other than Maple Leaf Rag, name a ragtime piece."
+    },
+    {
+      "id": 261,
+      "text": "Other than Alexander's Ragtime Band, name a ragtime piece."
+    },
+    {
+      "id": 262,
+      "text": "Other than The Entertainer, name a ragtime piece."
+    },
+    {
+      "id": 263,
+      "text": "Other than Pine Apple Rag, name a ragtime piece."
+    },
+    {
+      "id": 264,
+      "text": "Other than Solace, name a ragtime piece."
+    },
+    {
+      "id": 265,
+      "text": "Other than Elite Syncopations, name a ragtime piece."
+    },
+    {
+      "id": 266,
+      "text": "Other than Ford, name an automaker based outside Japan."
+    },
+    {
+      "id": 267,
+      "text": "Other than Volkswagen, name an automaker based outside Japan."
+    },
+    {
+      "id": 268,
+      "text": "Other than Hyundai, name an automaker based outside Japan."
+    },
+    {
+      "id": 269,
+      "text": "Other than Ferrari, name an automaker based outside Japan."
+    },
+    {
+      "id": 270,
+      "text": "Other than Tata Motors, name an automaker based outside Japan."
+    },
+    {
+      "id": 271,
+      "text": "Other than Koenigsegg, name an automaker based outside Japan."
+    },
+    {
+      "id": 272,
+      "text": "Other than Earth, name a planet in our solar system."
+    },
+    {
+      "id": 273,
+      "text": "Other than Mars, name a planet in our solar system."
+    },
+    {
+      "id": 274,
+      "text": "Other than Jupiter, name a planet in our solar system."
+    },
+    {
+      "id": 275,
+      "text": "Other than Saturn, name a planet in our solar system."
+    },
+    {
+      "id": 276,
+      "text": "Other than Venus, name a planet in our solar system."
+    },
+    {
+      "id": 277,
+      "text": "Other than Mercury, name a planet in our solar system."
+    },
+    {
+      "id": 278,
+      "text": "Other than Neptune, name a planet in our solar system."
+    },
+    {
+      "id": 279,
+      "text": "Other than Uranus, name a planet in our solar system."
+    },
+    {
+      "id": 280,
+      "text": "Other than January, name a month that contains 31 days."
+    },
+    {
+      "id": 281,
+      "text": "Other than March, name a month that contains 31 days."
+    },
+    {
+      "id": 282,
+      "text": "Other than May, name a month that contains 31 days."
+    },
+    {
+      "id": 283,
+      "text": "Other than July, name a month that contains 31 days."
+    },
+    {
+      "id": 284,
+      "text": "Other than August, name a month that contains 31 days."
+    },
+    {
+      "id": 285,
+      "text": "Other than October, name a month that contains 31 days."
+    },
+    {
+      "id": 286,
+      "text": "Other than December, name a month that contains 31 days."
+    },
+    {
+      "id": 287,
+      "text": "Other than Pawn, name a type of chess piece."
+    },
+    {
+      "id": 288,
+      "text": "Other than King, name a type of chess piece."
+    },
+    {
+      "id": 289,
+      "text": "Other than Queen, name a type of chess piece."
+    },
+    {
+      "id": 290,
+      "text": "Other than Knight, name a type of chess piece."
+    },
+    {
+      "id": 291,
+      "text": "Other than Bishop, name a type of chess piece."
+    },
+    {
+      "id": 292,
+      "text": "Other than Rook, name a type of chess piece."
+    },
+    {
+      "id": 293,
+      "text": "Other than Violin, name an instrument in a standard string quartet."
+    },
+    {
+      "id": 294,
+      "text": "Other than Viola, name an instrument in a standard string quartet."
+    },
+    {
+      "id": 295,
+      "text": "Other than Cello, name an instrument in a standard string quartet."
     }
   ]
 }

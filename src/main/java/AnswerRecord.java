@@ -1,7 +1,7 @@
 /**
- * An immutable record of one correctly answered question in a game session.
+ * An immutable record of one finished question in a game session.
  *
- * <p>Abstract state: the question answered, the accepted answer used, and the
+ * <p>Abstract state: the question answered, the accepted answer or skip label, and the
  * rarity points earned for that answer.
  *
  * <p>Representation:
@@ -11,7 +11,7 @@
  *   <li>{@code pointsEarned} is the answer's rarity score.</li>
  * </ul>
  *
- * <p>AF: This record represents one correct answer to question
+ * <p>AF: This record represents one correct answer or skip on question
  * {@code questionId}, earning {@code pointsEarned} points.
  *
  * <p>RI: {@code questionId} is positive; {@code answerText} is non-null and
@@ -32,7 +32,7 @@ public final class AnswerRecord {
     private final int pointsEarned;
 
     /**
-     * Creates a record for a correct answer.
+     * Creates a record for a correct answer or skip.
      *
      * @param questionId positive ID of the question answered
      * @param answerText nonblank canonical accepted answer text; surrounding

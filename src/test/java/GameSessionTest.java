@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /** Tests for {@link AnswerRecord} and {@link GameSession}. */
@@ -34,10 +35,12 @@ public class GameSessionTest {
     }
 
     @Test
-    public void newSessionStartsAtTheBankStartWithEmptyState() {
-        GameSession session = new GameSession(makeBank());
+    public void newSessionStartsWithGenericPromptAndEmptyState() {
+        QuestionBank bank = makeBank(Set.of(4, 5));
+        GameSession session = new GameSession(bank);
 
-        assertEquals(1, session.getCurrentQuestion().getId());
+        assertTrue(bank.getFallbackQuestionIds().contains(session.getCurrentQuestion().getId()));
+        assertEquals(session.getCurrentQuestion().getText(), session.getCurrentPrompt());
         assertEquals(0, session.getRoundsCompleted());
         assertEquals(0, session.getTotalScore());
         assertTrue(session.getAnswerHistory().isEmpty());
@@ -45,14 +48,23 @@ public class GameSessionTest {
     }
 
     @Test
-    public void timeoutAdvancesWithoutPointsOrHistory() {
+    public void wrongGuessesLeaveTheQuestionUnchangedUntilTimeout() {
         GameSession session = new GameSession(makeBank());
+        int openingId = session.getCurrentQuestion().getId();
+        assertFalse(session.submitAnswer("invalid answer"));
+        assertFalse(session.submitAnswer("another wrong answer"));
+        assertEquals(openingId, session.getCurrentQuestion().getId());
+        assertTrue(session.getAnswerHistory().isEmpty());
 
         assertTrue(session.submitTimeout());
-        assertEquals(2, session.getCurrentQuestion().getId());
-        assertEquals(1, session.getRoundsCompleted());
+        assertEquals(0, session.getRoundsCompleted());
         assertEquals(0, session.getTotalScore());
-        assertTrue(session.getAnswerHistory().isEmpty());
+        List<AnswerRecord> history = session.getAnswerHistory();
+        assertEquals(1, history.size());
+        assertEquals(openingId, history.get(0).getQuestionId());
+        assertEquals("Skipped", history.get(0).getAnswerText());
+        assertEquals(0, history.get(0).getPointsEarned());
+        assertTrue(session.getCurrentQuestion().getId() != openingId);
     }
 
     @Test
@@ -61,23 +73,22 @@ public class GameSessionTest {
     }
 
     @Test
-    public void incorrectAnswerDoesNotChangeAnySessionState() {
+    public void exhaustingTheBankEndsAnIncompleteRunWithoutRepeats() {
         GameSession session = new GameSession(makeBank());
-
-        assertFalse(session.submitAnswer("not an answer"));
-        assertEquals(1, session.getCurrentQuestion().getId());
+        for (int i = 0; i < 8; i++) {
+            assertFalse(session.isComplete());
+            session.submitTimeout();
+        }
+        assertTrue(session.isExhausted());
+        assertTrue(session.isComplete());
         assertEquals(0, session.getRoundsCompleted());
-        assertEquals(0, session.getTotalScore());
-        assertTrue(session.getAnswerHistory().isEmpty());
-
-        assertFalse(session.submitAnswer(null));
-        assertFalse(session.submitAnswer("   "));
-        assertEquals(0, session.getRoundsCompleted());
+        assertEquals(8, session.getAnswerHistory().stream().map(AnswerRecord::getQuestionId)
+                .distinct().count());
     }
 
     @Test
     public void correctAnswersFollowOneBranchAndAccumulateScoreAndHistory() {
-        GameSession session = new GameSession(makeBank());
+        GameSession session = new GameSession(makeBank(Set.of(1, 4)));
 
         assertTrue(session.submitAnswer(" BRANCH A "));
         assertEquals(2, session.getCurrentQuestion().getId());
@@ -87,70 +98,21 @@ public class GameSessionTest {
         assertEquals("Branch A", session.getAnswerHistory().get(0).getAnswerText());
 
         assertTrue(session.submitAnswer("continue"));
-        assertEquals(4, session.getCurrentQuestion().getId());
+        assertTrue(session.getCurrentPrompt().startsWith("No vein was found. "));
+        assertTrue(Set.of(1, 4).contains(session.getCurrentQuestion().getId()));
         assertEquals(21, session.getTotalScore());
-    }
-
-    @Test
-    public void questionDataUsesPromptsWithoutCategoryLabels() throws Exception {
-        GameSession session = new GameSession(QuestionBankLoader.loadDefault());
-
-        assertTrue(session.submitAnswer("Japan"));
-        assertEquals("Name a Japanese car manufacturer.",
-                session.getCurrentQuestion().getText());
-    }
-
-    @Test
-    public void alternativeBranchCanBePlayedToCompletion() {
-        GameSession session = new GameSession(makeBank());
-        String[] answers = {
-            "Branch B", "Continue", "Continue", "Continue",
-            "Continue", "Continue", "Finish"
-        };
-
-        for (String answer : answers) {
-            assertTrue(session.submitAnswer(answer));
-        }
-
-        assertTrue(session.isComplete());
-        assertEquals(QuestionBank.GAME_LENGTH, session.getRoundsCompleted());
-        assertEquals(122, session.getTotalScore());
-        assertEquals(QuestionBank.GAME_LENGTH, session.getAnswerHistory().size());
-        assertEquals(8, session.getCurrentQuestion().getId());
-    }
-
-    @Test
-    public void localCountryAnswerSelectsTheAlternateAutomobileQuestion() throws Exception {
-        GameSession session = new GameSession(QuestionBankLoader.loadDefault());
-
-        assertTrue(session.submitAnswer("Tuvalu"));
-        assertEquals(8, session.getCurrentQuestion().getId());
-        assertEquals("Name a car manufacturer headquartered outside Japan.",
-                session.getCurrentQuestion().getText());
-        assertTrue(session.submitAnswer("Koenigsegg"));
-        assertEquals(3, session.getCurrentQuestion().getId());
-
-        String[] remainingAnswers = {
-            "Orion", "Icarus", "Bessie Coleman", "Scott Joplin", "The Entertainer"
-        };
-        for (String answer : remainingAnswers) {
-            assertTrue(session.submitAnswer(answer));
-        }
-        assertTrue(session.isComplete());
-        assertEquals(470, session.getTotalScore());
     }
 
     @Test
     public void sessionCompletesAfterSevenCorrectAnswersAndRejectsMore() {
         GameSession session = new GameSession(makeBank());
-        String[] answers = {
-            "Branch A", "Continue", "Continue", "Continue",
-            "Continue", "Continue", "Finish"
-        };
-
-        for (String answer : answers) {
+        session.submitTimeout();
+        for (int i = 0; i < QuestionBank.GAME_LENGTH; i++) {
+            String answer = session.getCurrentQuestion().getAcceptedAnswers().iterator().next();
             assertTrue(session.submitAnswer(answer));
         }
+        assertFalse(session.isExhausted());
+        assertEquals(8, session.getAnswerHistory().size());
         int scoreAtCompletion = session.getTotalScore();
         List<AnswerRecord> historyAtCompletion = session.getAnswerHistory();
 
@@ -164,43 +126,79 @@ public class GameSessionTest {
     @Test
     public void historyIsDefensiveAndUnmodifiable() {
         GameSession session = new GameSession(makeBank());
-        assertTrue(session.submitAnswer("Branch A"));
-
+        session.submitTimeout();
         List<AnswerRecord> earlierHistory = session.getAnswerHistory();
-        assertTrue(session.submitAnswer("Continue"));
+        session.submitTimeout();
+
         assertEquals(1, earlierHistory.size());
-        assertThrows(UnsupportedOperationException.class,
-                () -> earlierHistory.clear());
+        assertThrows(UnsupportedOperationException.class, () -> earlierHistory.clear());
     }
 
     @Test
-    public void restartResetsQuestionScoreRoundsAndHistory() {
-        GameSession session = new GameSession(makeBank());
-        assertTrue(session.submitAnswer("Branch B"));
+    public void restartResetsProgressAndUsesTheGenericPoolAgain() {
+        QuestionBank bank = makeBank(Set.of(4, 5));
+        GameSession session = new GameSession(bank);
         assertTrue(session.submitAnswer("Continue"));
+        assertTrue(session.getCurrentPrompt().startsWith("No vein was found. "));
 
         session.restart();
 
-        assertEquals(1, session.getCurrentQuestion().getId());
+        assertTrue(bank.getFallbackQuestionIds().contains(session.getCurrentQuestion().getId()));
+        assertEquals(session.getCurrentQuestion().getText(), session.getCurrentPrompt());
         assertEquals(0, session.getRoundsCompleted());
         assertEquals(0, session.getTotalScore());
         assertTrue(session.getAnswerHistory().isEmpty());
         assertFalse(session.isComplete());
+        assertTrue(session.submitAnswer("Continue"));
+        assertFalse(session.isExhausted());
+    }
+
+    @Test
+    public void timeoutUsesOnlyUnseenGenericPrompts() {
+        GameSession session = new GameSession(makeBank(Set.of(4, 5)));
+        int openingId = session.getCurrentQuestion().getId();
+
+        session.submitTimeout();
+
+        assertEquals(openingId == 4 ? 5 : 4, session.getCurrentQuestion().getId());
+        assertEquals(session.getCurrentQuestion().getText(), session.getCurrentPrompt());
+        assertEquals("Skipped", session.getAnswerHistory().get(0).getAnswerText());
+
+        session.submitTimeout();
+        assertTrue(session.isExhausted());
+    }
+
+    @Test
+    public void fallbackUsesOnlyDesignatedUnseenPrompts() {
+        GameSession session = new GameSession(makeBank(Set.of(4, 5)));
+        int openingId = session.getCurrentQuestion().getId();
+
+        assertTrue(session.submitAnswer("Continue"));
+        assertEquals(openingId == 4 ? 5 : 4, session.getCurrentQuestion().getId());
+        assertTrue(session.getCurrentPrompt().startsWith("No vein was found. "));
+
+        assertTrue(session.submitAnswer("Continue"));
+        assertTrue(session.isExhausted());
+        assertEquals(2, session.getRoundsCompleted());
     }
 
     private static QuestionBank makeBank() {
+        return makeBank(Set.of(1, 2, 3, 4, 5, 6, 7, 8));
+    }
+
+    private static QuestionBank makeBank(Set<Integer> fallbackIds) {
         Map<Integer, QuestionNode> questions = new HashMap<>();
         questions.put(1, question(1,
-                answer("Branch A", 10, 2), answer("Branch B", 30, 3)));
-        questions.put(2, question(2, answer("Continue", 11, 4)));
-        questions.put(3, question(3, answer("Continue", 12, 4)));
-        questions.put(4, question(4, answer("Continue", 14, 5)));
-        questions.put(5, question(5, answer("Continue", 15, 6)));
-        questions.put(6, question(6, answer("Continue", 16, 7)));
-        questions.put(7, question(7, answer("Continue", 17, 8)));
+                answer("Branch A", 10), answer("Branch B", 30)));
+        questions.put(2, question(2, answer("Continue", 11)));
+        questions.put(3, question(3, answer("Continue", 12)));
+        questions.put(4, question(4, answer("Continue", 14), answer("Branch A", 10)));
+        questions.put(5, question(5, answer("Continue", 15)));
+        questions.put(6, question(6, answer("Continue", 16)));
+        questions.put(7, question(7, answer("Continue", 17)));
         questions.put(8, question(8,
-                answer("Finish", 18, AnswerNode.NO_NEXT_QUESTION)));
-        return new QuestionBank(questions, 1);
+                answer("Finish", 18)));
+        return new QuestionBank(questions, fallbackIds);
     }
 
     private static QuestionNode question(int id, AnswerNode... answers) {
@@ -208,10 +206,11 @@ public class GameSessionTest {
         for (AnswerNode answer : answers) {
             answerMap.put(answer.getAnswerText(), answer);
         }
-        return new QuestionNode(id, "Question " + id, answerMap);
+        return new QuestionNode(id, id == 2 ? "What follows Branch A?" :
+                id == 3 ? "What follows Branch B?" : "Question " + id, answerMap);
     }
 
-    private static AnswerNode answer(String text, int score, int nextQuestionId) {
-        return new AnswerNode(text, score, nextQuestionId);
+    private static AnswerNode answer(String text, int score) {
+        return new AnswerNode(text, score);
     }
 }

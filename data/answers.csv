@@ -1,0 +1,3114 @@
+question_id,answer,points
+1,Japan,15
+1,United States,10
+1,Canada,20
+1,Brazil,30
+1,Tuvalu,85
+1,Egypt,10
+1,Morocco,30
+1,Algeria,30
+1,Tunisia,30
+1,Libya,30
+1,Sudan,30
+1,Kenya,30
+1,Ethiopia,30
+1,Tanzania,30
+1,Uganda,30
+1,Madagascar,30
+1,Zimbabwe,30
+1,Rwanda,30
+1,Somalia,30
+1,Mozambique,30
+1,Zambia,30
+1,Malawi,30
+1,South Sudan,30
+1,Eritrea,30
+1,Burundi,30
+1,Mauritius,30
+1,Seychelles,30
+1,Djibouti,30
+1,Comoros,85
+1,Cameroon,30
+1,Democratic Republic of the Congo,30
+1,Angola,30
+1,Chad,30
+1,Central African Republic,30
+1,Republic of the Congo,30
+1,Gabon,30
+1,Equatorial Guinea,30
+1,Sao Tome and Principe,100
+1,South Africa,10
+1,Namibia,30
+1,Botswana,30
+1,Lesotho,30
+1,Eswatini,85
+1,Nigeria,30
+1,Ghana,30
+1,Senegal,30
+1,Mali,30
+1,Ivory Coast,30
+1,Niger,30
+1,Benin,30
+1,Togo,30
+1,Guinea,30
+1,Burkina Faso,30
+1,Liberia,30
+1,Sierra Leone,30
+1,Mauritania,30
+1,Gambia,30
+1,Guinea-Bissau,30
+1,Cabo Verde,85
+1,Mexico,10
+1,Costa Rica,30
+1,Panama,30
+1,Guatemala,30
+1,Honduras,30
+1,Nicaragua,30
+1,El Salvador,30
+1,Belize,30
+1,Cuba,30
+1,Jamaica,30
+1,Haiti,30
+1,Dominican Republic,30
+1,Bahamas,30
+1,Barbados,30
+1,Trinidad and Tobago,30
+1,Saint Lucia,30
+1,Grenada,30
+1,Antigua and Barbuda,30
+1,Dominica,85
+1,Saint Kitts and Nevis,85
+1,Saint Vincent and the Grenadines,85
+1,Argentina,30
+1,Chile,30
+1,Peru,30
+1,Colombia,30
+1,Venezuela,30
+1,Ecuador,30
+1,Uruguay,30
+1,Bolivia,30
+1,Paraguay,30
+1,Guyana,30
+1,Suriname,30
+1,Kazakhstan,30
+1,Uzbekistan,30
+1,Kyrgyzstan,30
+1,Tajikistan,30
+1,Turkmenistan,30
+1,China,10
+1,South Korea,30
+1,North Korea,30
+1,Mongolia,30
+1,Thailand,30
+1,Vietnam,30
+1,Indonesia,30
+1,Philippines,30
+1,Singapore,30
+1,Malaysia,30
+1,Cambodia,30
+1,Myanmar,30
+1,Laos,30
+1,Brunei,30
+1,Timor-Leste,85
+1,India,10
+1,Pakistan,30
+1,Bangladesh,30
+1,Iran,30
+1,Afghanistan,30
+1,Nepal,30
+1,Sri Lanka,30
+1,Maldives,30
+1,Bhutan,30
+1,Saudi Arabia,30
+1,Turkey,30
+1,Israel,30
+1,United Arab Emirates,30
+1,Iraq,30
+1,Syria,30
+1,Jordan,30
+1,Lebanon,30
+1,Qatar,30
+1,Kuwait,30
+1,Yemen,30
+1,Georgia,30
+1,Armenia,30
+1,Azerbaijan,30
+1,Oman,30
+1,Cyprus,30
+1,Bahrain,30
+1,Russia,10
+1,Poland,30
+1,Ukraine,30
+1,Romania,30
+1,Hungary,30
+1,Bulgaria,30
+1,Czechia,30
+1,Slovakia,30
+1,Belarus,30
+1,Moldova,30
+1,United Kingdom,10
+1,Ireland,30
+1,Sweden,30
+1,Norway,30
+1,Denmark,30
+1,Finland,30
+1,Iceland,30
+1,Lithuania,30
+1,Latvia,30
+1,Estonia,30
+1,Italy,10
+1,Spain,10
+1,Greece,30
+1,Portugal,30
+1,Croatia,30
+1,Serbia,30
+1,Albania,30
+1,Slovenia,30
+1,Bosnia and Herzegovina,30
+1,Montenegro,30
+1,North Macedonia,30
+1,Malta,30
+1,Andorra,30
+1,San Marino,85
+1,France,10
+1,Germany,10
+1,Netherlands,30
+1,Belgium,30
+1,Switzerland,30
+1,Austria,30
+1,Luxembourg,30
+1,Monaco,30
+1,Liechtenstein,85
+1,Australia,10
+1,New Zealand,30
+1,Fiji,30
+1,Papua New Guinea,30
+1,Solomon Islands,30
+1,Vanuatu,85
+1,Federated States of Micronesia,30
+1,Palau,30
+1,Marshall Islands,85
+1,Kiribati,85
+1,Nauru,85
+1,Samoa,30
+1,Tonga,30
+2,Toyota,10
+2,Honda,15
+2,Nissan,25
+2,Subaru,45
+2,Mitsuoka,85
+3,Ursa Major,15
+3,Cassiopeia,25
+3,Orion,30
+3,Lyra,40
+3,Apus,85
+3,Reticulum,90
+4,Zeus,15
+4,Athena,20
+4,Persephone,45
+4,Icarus,55
+4,Atalanta,70
+4,Bellerophon,85
+5,Amelia Earhart,15
+5,Orville Wright,25
+5,Charles Lindbergh,30
+5,Harriet Quimby,70
+5,Bessie Coleman,85
+5,Raymonde de Laroche,90
+6,Beyonce,15
+6,Willie Nelson,20
+6,Selena Quintanilla,25
+6,Janis Joplin,35
+6,Buddy Holly,45
+6,Scott Joplin,90
+7,Maple Leaf Rag,15
+7,Alexander's Ragtime Band,30
+7,The Entertainer,40
+7,Pine Apple Rag,55
+7,Solace,70
+7,Elite Syncopations,85
+8,Ford,15
+8,Volkswagen,20
+8,Hyundai,25
+8,Ferrari,45
+8,Tata Motors,70
+8,Koenigsegg,85
+9,Morocco,10
+9,Algeria,15
+9,Tunisia,15
+9,Libya,30
+9,Sudan,30
+10,Tanzania,10
+10,Uganda,15
+10,Madagascar,15
+10,Zimbabwe,30
+10,Rwanda,30
+10,Somalia,30
+10,Mozambique,30
+10,Zambia,60
+10,Malawi,60
+10,South Sudan,60
+10,Eritrea,60
+10,Burundi,60
+10,Mauritius,60
+10,Seychelles,60
+10,Djibouti,60
+10,Comoros,85
+11,Angola,10
+11,Chad,15
+11,Central African Republic,15
+11,Republic of the Congo,30
+11,Gabon,30
+11,Equatorial Guinea,30
+11,Sao Tome and Principe,85
+12,Namibia,10
+12,Botswana,15
+12,Lesotho,15
+12,Eswatini,85
+13,Senegal,10
+13,Mali,15
+13,Ivory Coast,15
+13,Niger,30
+13,Benin,30
+13,Togo,30
+13,Guinea,30
+13,Burkina Faso,60
+13,Liberia,60
+13,Sierra Leone,60
+13,Mauritania,60
+13,Gambia,60
+13,Guinea-Bissau,60
+13,Cabo Verde,85
+14,Brazil,30
+14,Mexico,10
+14,Costa Rica,30
+14,Panama,30
+14,Guatemala,30
+14,Honduras,30
+14,Nicaragua,30
+14,El Salvador,30
+14,Belize,30
+14,Cuba,30
+14,Jamaica,30
+14,Haiti,30
+14,Dominican Republic,30
+14,Bahamas,30
+14,Barbados,30
+14,Trinidad and Tobago,30
+14,Saint Lucia,30
+14,Grenada,30
+14,Antigua and Barbuda,30
+14,Dominica,85
+14,Saint Kitts and Nevis,85
+14,Saint Vincent and the Grenadines,85
+14,Argentina,30
+14,Chile,30
+14,Peru,30
+14,Colombia,30
+14,Venezuela,30
+14,Ecuador,30
+14,Uruguay,30
+14,Bolivia,30
+14,Paraguay,30
+14,Guyana,30
+14,Suriname,30
+15,Panama,10
+15,Guatemala,15
+15,Honduras,15
+15,Nicaragua,30
+15,El Salvador,30
+15,Belize,30
+16,Haiti,10
+16,Dominican Republic,15
+16,Bahamas,15
+16,Barbados,30
+16,Trinidad and Tobago,30
+16,Saint Lucia,30
+16,Grenada,30
+16,Antigua and Barbuda,60
+16,Dominica,85
+16,Saint Kitts and Nevis,85
+16,Saint Vincent and the Grenadines,85
+17,Chile,10
+17,Peru,15
+17,Colombia,15
+17,Venezuela,30
+17,Ecuador,30
+17,Uruguay,30
+17,Bolivia,30
+17,Paraguay,60
+17,Guyana,60
+17,Suriname,60
+18,Uzbekistan,10
+18,Kyrgyzstan,15
+18,Tajikistan,15
+18,Turkmenistan,30
+19,China,10
+19,South Korea,15
+19,North Korea,15
+19,Mongolia,30
+20,Indonesia,10
+20,Philippines,15
+20,Singapore,15
+20,Malaysia,30
+20,Cambodia,30
+20,Myanmar,30
+20,Laos,30
+20,Brunei,60
+20,Timor-Leste,85
+21,Bangladesh,10
+21,Iran,15
+21,Afghanistan,15
+21,Nepal,30
+21,Sri Lanka,30
+21,Maldives,30
+21,Bhutan,30
+22,Israel,10
+22,United Arab Emirates,15
+22,Iraq,15
+22,Syria,30
+22,Jordan,30
+22,Lebanon,30
+22,Qatar,30
+22,Kuwait,60
+22,Yemen,60
+22,Georgia,60
+22,Armenia,60
+22,Azerbaijan,60
+22,Oman,60
+22,Cyprus,60
+22,Bahrain,60
+23,Ukraine,10
+23,Romania,15
+23,Hungary,15
+23,Bulgaria,30
+23,Czechia,30
+23,Slovakia,30
+23,Belarus,30
+23,Moldova,60
+24,Sweden,10
+24,Norway,15
+24,Denmark,15
+24,Finland,30
+24,Iceland,30
+24,Lithuania,30
+24,Latvia,30
+24,Estonia,60
+25,Greece,10
+25,Portugal,15
+25,Croatia,15
+25,Serbia,30
+25,Albania,30
+25,Slovenia,30
+25,Bosnia and Herzegovina,30
+25,Montenegro,60
+25,North Macedonia,60
+25,Malta,60
+25,Andorra,60
+25,San Marino,85
+26,Netherlands,10
+26,Belgium,15
+26,Switzerland,15
+26,Austria,30
+26,Luxembourg,30
+26,Monaco,30
+26,Liechtenstein,85
+27,Tuvalu,85
+27,Fiji,30
+27,Papua New Guinea,30
+27,Solomon Islands,30
+27,Vanuatu,85
+27,Palau,30
+27,Marshall Islands,85
+27,Kiribati,85
+27,Nauru,85
+27,Samoa,30
+27,Tonga,30
+28,Fiji,10
+28,Papua New Guinea,15
+28,Solomon Islands,15
+28,Vanuatu,85
+29,Palau,10
+29,Marshall Islands,85
+29,Kiribati,85
+29,Nauru,85
+30,Tuvalu,85
+30,Samoa,10
+30,Tonga,15
+31,Algeria,10
+31,Tunisia,15
+31,Libya,15
+31,Sudan,30
+31,Ethiopia,30
+31,Tanzania,30
+31,Uganda,30
+31,Madagascar,60
+31,Zimbabwe,60
+31,Rwanda,60
+31,Somalia,60
+31,Mozambique,60
+31,Zambia,60
+31,Malawi,60
+31,South Sudan,60
+31,Eritrea,60
+31,Burundi,60
+31,Mauritius,60
+31,Seychelles,60
+31,Djibouti,60
+31,Comoros,85
+31,Cameroon,60
+31,Democratic Republic of the Congo,60
+31,Angola,60
+31,Chad,60
+31,Central African Republic,60
+31,Republic of the Congo,60
+31,Gabon,60
+31,Equatorial Guinea,60
+31,Sao Tome and Principe,85
+31,Namibia,60
+31,Botswana,60
+31,Lesotho,60
+31,Eswatini,85
+31,Ghana,60
+31,Senegal,60
+31,Mali,60
+31,Ivory Coast,60
+31,Niger,60
+31,Benin,60
+31,Togo,60
+31,Guinea,60
+31,Burkina Faso,60
+31,Liberia,60
+31,Sierra Leone,60
+31,Mauritania,60
+31,Gambia,60
+31,Guinea-Bissau,60
+31,Cabo Verde,85
+32,Japan,30
+32,Uzbekistan,10
+32,Kyrgyzstan,15
+32,Tajikistan,15
+32,Turkmenistan,30
+32,South Korea,30
+32,North Korea,30
+32,Mongolia,60
+32,Vietnam,60
+32,Indonesia,60
+32,Philippines,60
+32,Singapore,60
+32,Malaysia,60
+32,Cambodia,60
+32,Myanmar,60
+32,Laos,60
+32,Brunei,60
+32,Timor-Leste,85
+32,Pakistan,60
+32,Bangladesh,60
+32,Iran,60
+32,Afghanistan,60
+32,Nepal,60
+32,Sri Lanka,60
+32,Maldives,60
+32,Bhutan,60
+32,Turkey,60
+32,Israel,60
+32,United Arab Emirates,60
+32,Iraq,60
+32,Syria,60
+32,Jordan,60
+32,Lebanon,60
+32,Qatar,60
+32,Kuwait,60
+32,Yemen,60
+32,Georgia,60
+32,Armenia,60
+32,Azerbaijan,60
+32,Oman,60
+32,Cyprus,60
+32,Bahrain,60
+33,Russia,10
+33,Ukraine,15
+33,Romania,15
+33,Hungary,30
+33,Bulgaria,30
+33,Czechia,30
+33,Slovakia,30
+33,Belarus,60
+33,Moldova,60
+33,Ireland,60
+33,Sweden,60
+33,Norway,60
+33,Denmark,60
+33,Finland,60
+33,Iceland,60
+33,Lithuania,60
+33,Latvia,60
+33,Estonia,60
+33,Spain,60
+33,Greece,60
+33,Portugal,60
+33,Croatia,60
+33,Serbia,60
+33,Albania,60
+33,Slovenia,60
+33,Bosnia and Herzegovina,60
+33,Montenegro,60
+33,North Macedonia,60
+33,Malta,60
+33,Andorra,60
+33,San Marino,85
+33,Netherlands,60
+33,Belgium,60
+33,Switzerland,60
+33,Austria,60
+33,Luxembourg,60
+33,Monaco,60
+33,Liechtenstein,85
+34,Earth,10
+34,Mars,15
+34,Jupiter,15
+34,Saturn,30
+34,Venus,30
+34,Mercury,30
+34,Neptune,60
+34,Uranus,60
+35,January,10
+35,March,15
+35,May,15
+35,July,30
+35,August,30
+35,October,60
+35,December,15
+36,Pawn,10
+36,King,15
+36,Queen,15
+36,Knight,30
+36,Bishop,60
+36,Rook,60
+37,Violin,10
+37,Viola,60
+37,Cello,30
+38,Morocco,10
+38,Algeria,15
+38,Tunisia,15
+38,Libya,30
+38,Sudan,30
+39,Egypt,10
+39,Algeria,15
+39,Tunisia,15
+39,Libya,30
+39,Sudan,30
+40,Egypt,10
+40,Morocco,10
+40,Tunisia,15
+40,Libya,30
+40,Sudan,30
+41,Egypt,10
+41,Morocco,10
+41,Algeria,15
+41,Libya,30
+41,Sudan,30
+42,Egypt,10
+42,Morocco,10
+42,Algeria,15
+42,Tunisia,15
+42,Sudan,30
+43,Egypt,10
+43,Morocco,10
+43,Algeria,15
+43,Tunisia,15
+43,Libya,30
+44,Ethiopia,30
+44,Tanzania,10
+44,Uganda,15
+44,Madagascar,15
+44,Zimbabwe,30
+44,Rwanda,30
+44,Somalia,30
+44,Mozambique,30
+44,Zambia,60
+44,Malawi,60
+44,South Sudan,60
+44,Eritrea,60
+44,Burundi,60
+44,Mauritius,60
+44,Seychelles,60
+44,Djibouti,60
+44,Comoros,85
+45,Kenya,30
+45,Tanzania,10
+45,Uganda,15
+45,Madagascar,15
+45,Zimbabwe,30
+45,Rwanda,30
+45,Somalia,30
+45,Mozambique,30
+45,Zambia,60
+45,Malawi,60
+45,South Sudan,60
+45,Eritrea,60
+45,Burundi,60
+45,Mauritius,60
+45,Seychelles,60
+45,Djibouti,60
+45,Comoros,85
+46,Kenya,30
+46,Ethiopia,30
+46,Uganda,15
+46,Madagascar,15
+46,Zimbabwe,30
+46,Rwanda,30
+46,Somalia,30
+46,Mozambique,30
+46,Zambia,60
+46,Malawi,60
+46,South Sudan,60
+46,Eritrea,60
+46,Burundi,60
+46,Mauritius,60
+46,Seychelles,60
+46,Djibouti,60
+46,Comoros,85
+47,Kenya,30
+47,Ethiopia,30
+47,Tanzania,10
+47,Madagascar,15
+47,Zimbabwe,30
+47,Rwanda,30
+47,Somalia,30
+47,Mozambique,30
+47,Zambia,60
+47,Malawi,60
+47,South Sudan,60
+47,Eritrea,60
+47,Burundi,60
+47,Mauritius,60
+47,Seychelles,60
+47,Djibouti,60
+47,Comoros,85
+48,Kenya,30
+48,Ethiopia,30
+48,Tanzania,10
+48,Uganda,15
+48,Zimbabwe,30
+48,Rwanda,30
+48,Somalia,30
+48,Mozambique,30
+48,Zambia,60
+48,Malawi,60
+48,South Sudan,60
+48,Eritrea,60
+48,Burundi,60
+48,Mauritius,60
+48,Seychelles,60
+48,Djibouti,60
+48,Comoros,85
+49,Kenya,30
+49,Ethiopia,30
+49,Tanzania,10
+49,Uganda,15
+49,Madagascar,15
+49,Rwanda,30
+49,Somalia,30
+49,Mozambique,30
+49,Zambia,60
+49,Malawi,60
+49,South Sudan,60
+49,Eritrea,60
+49,Burundi,60
+49,Mauritius,60
+49,Seychelles,60
+49,Djibouti,60
+49,Comoros,85
+50,Kenya,30
+50,Ethiopia,30
+50,Tanzania,10
+50,Uganda,15
+50,Madagascar,15
+50,Zimbabwe,30
+50,Somalia,30
+50,Mozambique,30
+50,Zambia,60
+50,Malawi,60
+50,South Sudan,60
+50,Eritrea,60
+50,Burundi,60
+50,Mauritius,60
+50,Seychelles,60
+50,Djibouti,60
+50,Comoros,85
+51,Kenya,30
+51,Ethiopia,30
+51,Tanzania,10
+51,Uganda,15
+51,Madagascar,15
+51,Zimbabwe,30
+51,Rwanda,30
+51,Mozambique,30
+51,Zambia,60
+51,Malawi,60
+51,South Sudan,60
+51,Eritrea,60
+51,Burundi,60
+51,Mauritius,60
+51,Seychelles,60
+51,Djibouti,60
+51,Comoros,85
+52,Kenya,30
+52,Ethiopia,30
+52,Tanzania,10
+52,Uganda,15
+52,Madagascar,15
+52,Zimbabwe,30
+52,Rwanda,30
+52,Somalia,30
+52,Zambia,60
+52,Malawi,60
+52,South Sudan,60
+52,Eritrea,60
+52,Burundi,60
+52,Mauritius,60
+52,Seychelles,60
+52,Djibouti,60
+52,Comoros,85
+53,Kenya,30
+53,Ethiopia,30
+53,Tanzania,10
+53,Uganda,15
+53,Madagascar,15
+53,Zimbabwe,30
+53,Rwanda,30
+53,Somalia,30
+53,Mozambique,30
+53,Malawi,60
+53,South Sudan,60
+53,Eritrea,60
+53,Burundi,60
+53,Mauritius,60
+53,Seychelles,60
+53,Djibouti,60
+53,Comoros,85
+54,Kenya,30
+54,Ethiopia,30
+54,Tanzania,10
+54,Uganda,15
+54,Madagascar,15
+54,Zimbabwe,30
+54,Rwanda,30
+54,Somalia,30
+54,Mozambique,30
+54,Zambia,60
+54,South Sudan,60
+54,Eritrea,60
+54,Burundi,60
+54,Mauritius,60
+54,Seychelles,60
+54,Djibouti,60
+54,Comoros,85
+55,Kenya,30
+55,Ethiopia,30
+55,Tanzania,10
+55,Uganda,15
+55,Madagascar,15
+55,Zimbabwe,30
+55,Rwanda,30
+55,Somalia,30
+55,Mozambique,30
+55,Zambia,60
+55,Malawi,60
+55,Eritrea,60
+55,Burundi,60
+55,Mauritius,60
+55,Seychelles,60
+55,Djibouti,60
+55,Comoros,85
+56,Kenya,30
+56,Ethiopia,30
+56,Tanzania,10
+56,Uganda,15
+56,Madagascar,15
+56,Zimbabwe,30
+56,Rwanda,30
+56,Somalia,30
+56,Mozambique,30
+56,Zambia,60
+56,Malawi,60
+56,South Sudan,60
+56,Burundi,60
+56,Mauritius,60
+56,Seychelles,60
+56,Djibouti,60
+56,Comoros,85
+57,Kenya,30
+57,Ethiopia,30
+57,Tanzania,10
+57,Uganda,15
+57,Madagascar,15
+57,Zimbabwe,30
+57,Rwanda,30
+57,Somalia,30
+57,Mozambique,30
+57,Zambia,60
+57,Malawi,60
+57,South Sudan,60
+57,Eritrea,60
+57,Mauritius,60
+57,Seychelles,60
+57,Djibouti,60
+57,Comoros,85
+58,Kenya,30
+58,Ethiopia,30
+58,Tanzania,10
+58,Uganda,15
+58,Madagascar,15
+58,Zimbabwe,30
+58,Rwanda,30
+58,Somalia,30
+58,Mozambique,30
+58,Zambia,60
+58,Malawi,60
+58,South Sudan,60
+58,Eritrea,60
+58,Burundi,60
+58,Seychelles,60
+58,Djibouti,60
+58,Comoros,85
+59,Kenya,30
+59,Ethiopia,30
+59,Tanzania,10
+59,Uganda,15
+59,Madagascar,15
+59,Zimbabwe,30
+59,Rwanda,30
+59,Somalia,30
+59,Mozambique,30
+59,Zambia,60
+59,Malawi,60
+59,South Sudan,60
+59,Eritrea,60
+59,Burundi,60
+59,Mauritius,60
+59,Djibouti,60
+59,Comoros,85
+60,Kenya,30
+60,Ethiopia,30
+60,Tanzania,10
+60,Uganda,15
+60,Madagascar,15
+60,Zimbabwe,30
+60,Rwanda,30
+60,Somalia,30
+60,Mozambique,30
+60,Zambia,60
+60,Malawi,60
+60,South Sudan,60
+60,Eritrea,60
+60,Burundi,60
+60,Mauritius,60
+60,Seychelles,60
+60,Comoros,85
+61,Kenya,30
+61,Ethiopia,30
+61,Tanzania,10
+61,Uganda,15
+61,Madagascar,15
+61,Zimbabwe,30
+61,Rwanda,30
+61,Somalia,30
+61,Mozambique,30
+61,Zambia,60
+61,Malawi,60
+61,South Sudan,60
+61,Eritrea,60
+61,Burundi,60
+61,Mauritius,60
+61,Seychelles,60
+61,Djibouti,60
+62,Democratic Republic of the Congo,30
+62,Angola,10
+62,Chad,15
+62,Central African Republic,15
+62,Republic of the Congo,30
+62,Gabon,30
+62,Equatorial Guinea,30
+62,Sao Tome and Principe,85
+63,Cameroon,30
+63,Angola,10
+63,Chad,15
+63,Central African Republic,15
+63,Republic of the Congo,30
+63,Gabon,30
+63,Equatorial Guinea,30
+63,Sao Tome and Principe,85
+64,Cameroon,30
+64,Democratic Republic of the Congo,30
+64,Chad,15
+64,Central African Republic,15
+64,Republic of the Congo,30
+64,Gabon,30
+64,Equatorial Guinea,30
+64,Sao Tome and Principe,85
+65,Cameroon,30
+65,Democratic Republic of the Congo,30
+65,Angola,10
+65,Central African Republic,15
+65,Republic of the Congo,30
+65,Gabon,30
+65,Equatorial Guinea,30
+65,Sao Tome and Principe,85
+66,Cameroon,30
+66,Democratic Republic of the Congo,30
+66,Angola,10
+66,Chad,15
+66,Republic of the Congo,30
+66,Gabon,30
+66,Equatorial Guinea,30
+66,Sao Tome and Principe,85
+67,Cameroon,30
+67,Democratic Republic of the Congo,30
+67,Angola,10
+67,Chad,15
+67,Central African Republic,15
+67,Gabon,30
+67,Equatorial Guinea,30
+67,Sao Tome and Principe,85
+68,Cameroon,30
+68,Democratic Republic of the Congo,30
+68,Angola,10
+68,Chad,15
+68,Central African Republic,15
+68,Republic of the Congo,30
+68,Equatorial Guinea,30
+68,Sao Tome and Principe,85
+69,Cameroon,30
+69,Democratic Republic of the Congo,30
+69,Angola,10
+69,Chad,15
+69,Central African Republic,15
+69,Republic of the Congo,30
+69,Gabon,30
+69,Sao Tome and Principe,85
+70,Cameroon,30
+70,Democratic Republic of the Congo,30
+70,Angola,10
+70,Chad,15
+70,Central African Republic,15
+70,Republic of the Congo,30
+70,Gabon,30
+70,Equatorial Guinea,30
+71,Namibia,10
+71,Botswana,15
+71,Lesotho,15
+71,Eswatini,85
+72,South Africa,10
+72,Botswana,15
+72,Lesotho,15
+72,Eswatini,85
+73,South Africa,10
+73,Namibia,10
+73,Lesotho,15
+73,Eswatini,85
+74,South Africa,10
+74,Namibia,10
+74,Botswana,15
+74,Eswatini,85
+75,South Africa,10
+75,Namibia,10
+75,Botswana,15
+75,Lesotho,15
+76,Ghana,30
+76,Senegal,10
+76,Mali,15
+76,Ivory Coast,15
+76,Niger,30
+76,Benin,30
+76,Togo,30
+76,Guinea,30
+76,Burkina Faso,60
+76,Liberia,60
+76,Sierra Leone,60
+76,Mauritania,60
+76,Gambia,60
+76,Guinea-Bissau,60
+76,Cabo Verde,85
+77,Nigeria,30
+77,Senegal,10
+77,Mali,15
+77,Ivory Coast,15
+77,Niger,30
+77,Benin,30
+77,Togo,30
+77,Guinea,30
+77,Burkina Faso,60
+77,Liberia,60
+77,Sierra Leone,60
+77,Mauritania,60
+77,Gambia,60
+77,Guinea-Bissau,60
+77,Cabo Verde,85
+78,Nigeria,30
+78,Ghana,30
+78,Mali,15
+78,Ivory Coast,15
+78,Niger,30
+78,Benin,30
+78,Togo,30
+78,Guinea,30
+78,Burkina Faso,60
+78,Liberia,60
+78,Sierra Leone,60
+78,Mauritania,60
+78,Gambia,60
+78,Guinea-Bissau,60
+78,Cabo Verde,85
+79,Nigeria,30
+79,Ghana,30
+79,Senegal,10
+79,Ivory Coast,15
+79,Niger,30
+79,Benin,30
+79,Togo,30
+79,Guinea,30
+79,Burkina Faso,60
+79,Liberia,60
+79,Sierra Leone,60
+79,Mauritania,60
+79,Gambia,60
+79,Guinea-Bissau,60
+79,Cabo Verde,85
+80,Nigeria,30
+80,Ghana,30
+80,Senegal,10
+80,Mali,15
+80,Niger,30
+80,Benin,30
+80,Togo,30
+80,Guinea,30
+80,Burkina Faso,60
+80,Liberia,60
+80,Sierra Leone,60
+80,Mauritania,60
+80,Gambia,60
+80,Guinea-Bissau,60
+80,Cabo Verde,85
+81,Nigeria,30
+81,Ghana,30
+81,Senegal,10
+81,Mali,15
+81,Ivory Coast,15
+81,Benin,30
+81,Togo,30
+81,Guinea,30
+81,Burkina Faso,60
+81,Liberia,60
+81,Sierra Leone,60
+81,Mauritania,60
+81,Gambia,60
+81,Guinea-Bissau,60
+81,Cabo Verde,85
+82,Nigeria,30
+82,Ghana,30
+82,Senegal,10
+82,Mali,15
+82,Ivory Coast,15
+82,Niger,30
+82,Togo,30
+82,Guinea,30
+82,Burkina Faso,60
+82,Liberia,60
+82,Sierra Leone,60
+82,Mauritania,60
+82,Gambia,60
+82,Guinea-Bissau,60
+82,Cabo Verde,85
+83,Nigeria,30
+83,Ghana,30
+83,Senegal,10
+83,Mali,15
+83,Ivory Coast,15
+83,Niger,30
+83,Benin,30
+83,Guinea,30
+83,Burkina Faso,60
+83,Liberia,60
+83,Sierra Leone,60
+83,Mauritania,60
+83,Gambia,60
+83,Guinea-Bissau,60
+83,Cabo Verde,85
+84,Nigeria,30
+84,Ghana,30
+84,Senegal,10
+84,Mali,15
+84,Ivory Coast,15
+84,Niger,30
+84,Benin,30
+84,Togo,30
+84,Burkina Faso,60
+84,Liberia,60
+84,Sierra Leone,60
+84,Mauritania,60
+84,Gambia,60
+84,Guinea-Bissau,60
+84,Cabo Verde,85
+85,Nigeria,30
+85,Ghana,30
+85,Senegal,10
+85,Mali,15
+85,Ivory Coast,15
+85,Niger,30
+85,Benin,30
+85,Togo,30
+85,Guinea,30
+85,Liberia,60
+85,Sierra Leone,60
+85,Mauritania,60
+85,Gambia,60
+85,Guinea-Bissau,60
+85,Cabo Verde,85
+86,Nigeria,30
+86,Ghana,30
+86,Senegal,10
+86,Mali,15
+86,Ivory Coast,15
+86,Niger,30
+86,Benin,30
+86,Togo,30
+86,Guinea,30
+86,Burkina Faso,60
+86,Sierra Leone,60
+86,Mauritania,60
+86,Gambia,60
+86,Guinea-Bissau,60
+86,Cabo Verde,85
+87,Nigeria,30
+87,Ghana,30
+87,Senegal,10
+87,Mali,15
+87,Ivory Coast,15
+87,Niger,30
+87,Benin,30
+87,Togo,30
+87,Guinea,30
+87,Burkina Faso,60
+87,Liberia,60
+87,Mauritania,60
+87,Gambia,60
+87,Guinea-Bissau,60
+87,Cabo Verde,85
+88,Nigeria,30
+88,Ghana,30
+88,Senegal,10
+88,Mali,15
+88,Ivory Coast,15
+88,Niger,30
+88,Benin,30
+88,Togo,30
+88,Guinea,30
+88,Burkina Faso,60
+88,Liberia,60
+88,Sierra Leone,60
+88,Gambia,60
+88,Guinea-Bissau,60
+88,Cabo Verde,85
+89,Nigeria,30
+89,Ghana,30
+89,Senegal,10
+89,Mali,15
+89,Ivory Coast,15
+89,Niger,30
+89,Benin,30
+89,Togo,30
+89,Guinea,30
+89,Burkina Faso,60
+89,Liberia,60
+89,Sierra Leone,60
+89,Mauritania,60
+89,Guinea-Bissau,60
+89,Cabo Verde,85
+90,Nigeria,30
+90,Ghana,30
+90,Senegal,10
+90,Mali,15
+90,Ivory Coast,15
+90,Niger,30
+90,Benin,30
+90,Togo,30
+90,Guinea,30
+90,Burkina Faso,60
+90,Liberia,60
+90,Sierra Leone,60
+90,Mauritania,60
+90,Gambia,60
+90,Cabo Verde,85
+91,Nigeria,30
+91,Ghana,30
+91,Senegal,10
+91,Mali,15
+91,Ivory Coast,15
+91,Niger,30
+91,Benin,30
+91,Togo,30
+91,Guinea,30
+91,Burkina Faso,60
+91,Liberia,60
+91,Sierra Leone,60
+91,Mauritania,60
+91,Gambia,60
+91,Guinea-Bissau,60
+92,Canada,20
+92,Mexico,10
+92,Costa Rica,30
+92,Panama,30
+92,Guatemala,30
+92,Honduras,30
+92,Nicaragua,30
+92,El Salvador,30
+92,Belize,30
+92,Cuba,30
+92,Jamaica,30
+92,Haiti,30
+92,Dominican Republic,30
+92,Bahamas,30
+92,Barbados,30
+92,Trinidad and Tobago,30
+92,Saint Lucia,30
+92,Grenada,30
+92,Antigua and Barbuda,30
+92,Dominica,85
+92,Saint Kitts and Nevis,85
+92,Saint Vincent and the Grenadines,85
+92,Brazil,30
+92,Argentina,30
+92,Chile,30
+92,Peru,30
+92,Colombia,30
+92,Venezuela,30
+92,Ecuador,30
+92,Uruguay,30
+92,Bolivia,30
+92,Paraguay,30
+92,Guyana,30
+92,Suriname,30
+93,United States,10
+93,Mexico,10
+93,Costa Rica,30
+93,Panama,30
+93,Guatemala,30
+93,Honduras,30
+93,Nicaragua,30
+93,El Salvador,30
+93,Belize,30
+93,Cuba,30
+93,Jamaica,30
+93,Haiti,30
+93,Dominican Republic,30
+93,Bahamas,30
+93,Barbados,30
+93,Trinidad and Tobago,30
+93,Saint Lucia,30
+93,Grenada,30
+93,Antigua and Barbuda,30
+93,Dominica,85
+93,Saint Kitts and Nevis,85
+93,Saint Vincent and the Grenadines,85
+93,Brazil,30
+93,Argentina,30
+93,Chile,30
+93,Peru,30
+93,Colombia,30
+93,Venezuela,30
+93,Ecuador,30
+93,Uruguay,30
+93,Bolivia,30
+93,Paraguay,30
+93,Guyana,30
+93,Suriname,30
+94,Costa Rica,30
+94,Panama,10
+94,Guatemala,15
+94,Honduras,15
+94,Nicaragua,30
+94,El Salvador,30
+94,Belize,30
+95,Mexico,10
+95,Panama,10
+95,Guatemala,15
+95,Honduras,15
+95,Nicaragua,30
+95,El Salvador,30
+95,Belize,30
+96,Mexico,10
+96,Costa Rica,30
+96,Guatemala,15
+96,Honduras,15
+96,Nicaragua,30
+96,El Salvador,30
+96,Belize,30
+97,Mexico,10
+97,Costa Rica,30
+97,Panama,10
+97,Honduras,15
+97,Nicaragua,30
+97,El Salvador,30
+97,Belize,30
+98,Mexico,10
+98,Costa Rica,30
+98,Panama,10
+98,Guatemala,15
+98,Nicaragua,30
+98,El Salvador,30
+98,Belize,30
+99,Mexico,10
+99,Costa Rica,30
+99,Panama,10
+99,Guatemala,15
+99,Honduras,15
+99,El Salvador,30
+99,Belize,30
+100,Mexico,10
+100,Costa Rica,30
+100,Panama,10
+100,Guatemala,15
+100,Honduras,15
+100,Nicaragua,30
+100,Belize,30
+101,Mexico,10
+101,Costa Rica,30
+101,Panama,10
+101,Guatemala,15
+101,Honduras,15
+101,Nicaragua,30
+101,El Salvador,30
+102,Jamaica,30
+102,Haiti,10
+102,Dominican Republic,15
+102,Bahamas,15
+102,Barbados,30
+102,Trinidad and Tobago,30
+102,Saint Lucia,30
+102,Grenada,30
+102,Antigua and Barbuda,60
+102,Dominica,85
+102,Saint Kitts and Nevis,85
+102,Saint Vincent and the Grenadines,85
+103,Cuba,30
+103,Haiti,10
+103,Dominican Republic,15
+103,Bahamas,15
+103,Barbados,30
+103,Trinidad and Tobago,30
+103,Saint Lucia,30
+103,Grenada,30
+103,Antigua and Barbuda,60
+103,Dominica,85
+103,Saint Kitts and Nevis,85
+103,Saint Vincent and the Grenadines,85
+104,Cuba,30
+104,Jamaica,30
+104,Dominican Republic,15
+104,Bahamas,15
+104,Barbados,30
+104,Trinidad and Tobago,30
+104,Saint Lucia,30
+104,Grenada,30
+104,Antigua and Barbuda,60
+104,Dominica,85
+104,Saint Kitts and Nevis,85
+104,Saint Vincent and the Grenadines,85
+105,Cuba,30
+105,Jamaica,30
+105,Haiti,10
+105,Bahamas,15
+105,Barbados,30
+105,Trinidad and Tobago,30
+105,Saint Lucia,30
+105,Grenada,30
+105,Antigua and Barbuda,60
+105,Dominica,85
+105,Saint Kitts and Nevis,85
+105,Saint Vincent and the Grenadines,85
+106,Cuba,30
+106,Jamaica,30
+106,Haiti,10
+106,Dominican Republic,15
+106,Barbados,30
+106,Trinidad and Tobago,30
+106,Saint Lucia,30
+106,Grenada,30
+106,Antigua and Barbuda,60
+106,Dominica,85
+106,Saint Kitts and Nevis,85
+106,Saint Vincent and the Grenadines,85
+107,Cuba,30
+107,Jamaica,30
+107,Haiti,10
+107,Dominican Republic,15
+107,Bahamas,15
+107,Trinidad and Tobago,30
+107,Saint Lucia,30
+107,Grenada,30
+107,Antigua and Barbuda,60
+107,Dominica,85
+107,Saint Kitts and Nevis,85
+107,Saint Vincent and the Grenadines,85
+108,Cuba,30
+108,Jamaica,30
+108,Haiti,10
+108,Dominican Republic,15
+108,Bahamas,15
+108,Barbados,30
+108,Saint Lucia,30
+108,Grenada,30
+108,Antigua and Barbuda,60
+108,Dominica,85
+108,Saint Kitts and Nevis,85
+108,Saint Vincent and the Grenadines,85
+109,Cuba,30
+109,Jamaica,30
+109,Haiti,10
+109,Dominican Republic,15
+109,Bahamas,15
+109,Barbados,30
+109,Trinidad and Tobago,30
+109,Grenada,30
+109,Antigua and Barbuda,60
+109,Dominica,85
+109,Saint Kitts and Nevis,85
+109,Saint Vincent and the Grenadines,85
+110,Cuba,30
+110,Jamaica,30
+110,Haiti,10
+110,Dominican Republic,15
+110,Bahamas,15
+110,Barbados,30
+110,Trinidad and Tobago,30
+110,Saint Lucia,30
+110,Antigua and Barbuda,60
+110,Dominica,85
+110,Saint Kitts and Nevis,85
+110,Saint Vincent and the Grenadines,85
+111,Cuba,30
+111,Jamaica,30
+111,Haiti,10
+111,Dominican Republic,15
+111,Bahamas,15
+111,Barbados,30
+111,Trinidad and Tobago,30
+111,Saint Lucia,30
+111,Grenada,30
+111,Dominica,85
+111,Saint Kitts and Nevis,85
+111,Saint Vincent and the Grenadines,85
+112,Cuba,30
+112,Jamaica,30
+112,Haiti,10
+112,Dominican Republic,15
+112,Bahamas,15
+112,Barbados,30
+112,Trinidad and Tobago,30
+112,Saint Lucia,30
+112,Grenada,30
+112,Antigua and Barbuda,60
+112,Saint Kitts and Nevis,85
+112,Saint Vincent and the Grenadines,85
+113,Cuba,30
+113,Jamaica,30
+113,Haiti,10
+113,Dominican Republic,15
+113,Bahamas,15
+113,Barbados,30
+113,Trinidad and Tobago,30
+113,Saint Lucia,30
+113,Grenada,30
+113,Antigua and Barbuda,60
+113,Dominica,85
+113,Saint Vincent and the Grenadines,85
+114,Cuba,30
+114,Jamaica,30
+114,Haiti,10
+114,Dominican Republic,15
+114,Bahamas,15
+114,Barbados,30
+114,Trinidad and Tobago,30
+114,Saint Lucia,30
+114,Grenada,30
+114,Antigua and Barbuda,60
+114,Dominica,85
+114,Saint Kitts and Nevis,85
+115,Argentina,30
+115,Chile,10
+115,Peru,15
+115,Colombia,15
+115,Venezuela,30
+115,Ecuador,30
+115,Uruguay,30
+115,Bolivia,30
+115,Paraguay,60
+115,Guyana,60
+115,Suriname,60
+116,Brazil,30
+116,Chile,10
+116,Peru,15
+116,Colombia,15
+116,Venezuela,30
+116,Ecuador,30
+116,Uruguay,30
+116,Bolivia,30
+116,Paraguay,60
+116,Guyana,60
+116,Suriname,60
+117,Brazil,30
+117,Argentina,30
+117,Peru,15
+117,Colombia,15
+117,Venezuela,30
+117,Ecuador,30
+117,Uruguay,30
+117,Bolivia,30
+117,Paraguay,60
+117,Guyana,60
+117,Suriname,60
+118,Brazil,30
+118,Argentina,30
+118,Chile,10
+118,Colombia,15
+118,Venezuela,30
+118,Ecuador,30
+118,Uruguay,30
+118,Bolivia,30
+118,Paraguay,60
+118,Guyana,60
+118,Suriname,60
+119,Brazil,30
+119,Argentina,30
+119,Chile,10
+119,Peru,15
+119,Venezuela,30
+119,Ecuador,30
+119,Uruguay,30
+119,Bolivia,30
+119,Paraguay,60
+119,Guyana,60
+119,Suriname,60
+120,Brazil,30
+120,Argentina,30
+120,Chile,10
+120,Peru,15
+120,Colombia,15
+120,Ecuador,30
+120,Uruguay,30
+120,Bolivia,30
+120,Paraguay,60
+120,Guyana,60
+120,Suriname,60
+121,Brazil,30
+121,Argentina,30
+121,Chile,10
+121,Peru,15
+121,Colombia,15
+121,Venezuela,30
+121,Uruguay,30
+121,Bolivia,30
+121,Paraguay,60
+121,Guyana,60
+121,Suriname,60
+122,Brazil,30
+122,Argentina,30
+122,Chile,10
+122,Peru,15
+122,Colombia,15
+122,Venezuela,30
+122,Ecuador,30
+122,Bolivia,30
+122,Paraguay,60
+122,Guyana,60
+122,Suriname,60
+123,Brazil,30
+123,Argentina,30
+123,Chile,10
+123,Peru,15
+123,Colombia,15
+123,Venezuela,30
+123,Ecuador,30
+123,Uruguay,30
+123,Paraguay,60
+123,Guyana,60
+123,Suriname,60
+124,Brazil,30
+124,Argentina,30
+124,Chile,10
+124,Peru,15
+124,Colombia,15
+124,Venezuela,30
+124,Ecuador,30
+124,Uruguay,30
+124,Bolivia,30
+124,Guyana,60
+124,Suriname,60
+125,Brazil,30
+125,Argentina,30
+125,Chile,10
+125,Peru,15
+125,Colombia,15
+125,Venezuela,30
+125,Ecuador,30
+125,Uruguay,30
+125,Bolivia,30
+125,Paraguay,60
+125,Suriname,60
+126,Brazil,30
+126,Argentina,30
+126,Chile,10
+126,Peru,15
+126,Colombia,15
+126,Venezuela,30
+126,Ecuador,30
+126,Uruguay,30
+126,Bolivia,30
+126,Paraguay,60
+126,Guyana,60
+127,Uzbekistan,10
+127,Kyrgyzstan,15
+127,Tajikistan,15
+127,Turkmenistan,30
+128,Kazakhstan,30
+128,Kyrgyzstan,15
+128,Tajikistan,15
+128,Turkmenistan,30
+129,Kazakhstan,30
+129,Uzbekistan,10
+129,Tajikistan,15
+129,Turkmenistan,30
+130,Kazakhstan,30
+130,Uzbekistan,10
+130,Kyrgyzstan,15
+130,Turkmenistan,30
+131,Kazakhstan,30
+131,Uzbekistan,10
+131,Kyrgyzstan,15
+131,Tajikistan,15
+132,China,10
+132,South Korea,15
+132,North Korea,15
+132,Mongolia,30
+133,Japan,15
+133,South Korea,15
+133,North Korea,15
+133,Mongolia,30
+134,Japan,15
+134,China,10
+134,North Korea,15
+134,Mongolia,30
+135,Japan,15
+135,China,10
+135,South Korea,15
+135,Mongolia,30
+136,Japan,15
+136,China,10
+136,South Korea,15
+136,North Korea,15
+137,Vietnam,30
+137,Indonesia,10
+137,Philippines,15
+137,Singapore,15
+137,Malaysia,30
+137,Cambodia,30
+137,Myanmar,30
+137,Laos,30
+137,Brunei,60
+137,Timor-Leste,85
+138,Thailand,30
+138,Indonesia,10
+138,Philippines,15
+138,Singapore,15
+138,Malaysia,30
+138,Cambodia,30
+138,Myanmar,30
+138,Laos,30
+138,Brunei,60
+138,Timor-Leste,85
+139,Thailand,30
+139,Vietnam,30
+139,Philippines,15
+139,Singapore,15
+139,Malaysia,30
+139,Cambodia,30
+139,Myanmar,30
+139,Laos,30
+139,Brunei,60
+139,Timor-Leste,85
+140,Thailand,30
+140,Vietnam,30
+140,Indonesia,10
+140,Singapore,15
+140,Malaysia,30
+140,Cambodia,30
+140,Myanmar,30
+140,Laos,30
+140,Brunei,60
+140,Timor-Leste,85
+141,Thailand,30
+141,Vietnam,30
+141,Indonesia,10
+141,Philippines,15
+141,Malaysia,30
+141,Cambodia,30
+141,Myanmar,30
+141,Laos,30
+141,Brunei,60
+141,Timor-Leste,85
+142,Thailand,30
+142,Vietnam,30
+142,Indonesia,10
+142,Philippines,15
+142,Singapore,15
+142,Cambodia,30
+142,Myanmar,30
+142,Laos,30
+142,Brunei,60
+142,Timor-Leste,85
+143,Thailand,30
+143,Vietnam,30
+143,Indonesia,10
+143,Philippines,15
+143,Singapore,15
+143,Malaysia,30
+143,Myanmar,30
+143,Laos,30
+143,Brunei,60
+143,Timor-Leste,85
+144,Thailand,30
+144,Vietnam,30
+144,Indonesia,10
+144,Philippines,15
+144,Singapore,15
+144,Malaysia,30
+144,Cambodia,30
+144,Laos,30
+144,Brunei,60
+144,Timor-Leste,85
+145,Thailand,30
+145,Vietnam,30
+145,Indonesia,10
+145,Philippines,15
+145,Singapore,15
+145,Malaysia,30
+145,Cambodia,30
+145,Myanmar,30
+145,Brunei,60
+145,Timor-Leste,85
+146,Thailand,30
+146,Vietnam,30
+146,Indonesia,10
+146,Philippines,15
+146,Singapore,15
+146,Malaysia,30
+146,Cambodia,30
+146,Myanmar,30
+146,Laos,30
+146,Timor-Leste,85
+147,Thailand,30
+147,Vietnam,30
+147,Indonesia,10
+147,Philippines,15
+147,Singapore,15
+147,Malaysia,30
+147,Cambodia,30
+147,Myanmar,30
+147,Laos,30
+147,Brunei,60
+148,Pakistan,30
+148,Bangladesh,10
+148,Iran,15
+148,Afghanistan,15
+148,Nepal,30
+148,Sri Lanka,30
+148,Maldives,30
+148,Bhutan,30
+149,India,10
+149,Bangladesh,10
+149,Iran,15
+149,Afghanistan,15
+149,Nepal,30
+149,Sri Lanka,30
+149,Maldives,30
+149,Bhutan,30
+150,India,10
+150,Pakistan,30
+150,Iran,15
+150,Afghanistan,15
+150,Nepal,30
+150,Sri Lanka,30
+150,Maldives,30
+150,Bhutan,30
+151,India,10
+151,Pakistan,30
+151,Bangladesh,10
+151,Afghanistan,15
+151,Nepal,30
+151,Sri Lanka,30
+151,Maldives,30
+151,Bhutan,30
+152,India,10
+152,Pakistan,30
+152,Bangladesh,10
+152,Iran,15
+152,Nepal,30
+152,Sri Lanka,30
+152,Maldives,30
+152,Bhutan,30
+153,India,10
+153,Pakistan,30
+153,Bangladesh,10
+153,Iran,15
+153,Afghanistan,15
+153,Sri Lanka,30
+153,Maldives,30
+153,Bhutan,30
+154,India,10
+154,Pakistan,30
+154,Bangladesh,10
+154,Iran,15
+154,Afghanistan,15
+154,Nepal,30
+154,Maldives,30
+154,Bhutan,30
+155,India,10
+155,Pakistan,30
+155,Bangladesh,10
+155,Iran,15
+155,Afghanistan,15
+155,Nepal,30
+155,Sri Lanka,30
+155,Bhutan,30
+156,India,10
+156,Pakistan,30
+156,Bangladesh,10
+156,Iran,15
+156,Afghanistan,15
+156,Nepal,30
+156,Sri Lanka,30
+156,Maldives,30
+157,Turkey,30
+157,Israel,10
+157,United Arab Emirates,15
+157,Iraq,15
+157,Syria,30
+157,Jordan,30
+157,Lebanon,30
+157,Qatar,30
+157,Kuwait,60
+157,Yemen,60
+157,Georgia,60
+157,Armenia,60
+157,Azerbaijan,60
+157,Oman,60
+157,Cyprus,60
+157,Bahrain,60
+158,Saudi Arabia,30
+158,Israel,10
+158,United Arab Emirates,15
+158,Iraq,15
+158,Syria,30
+158,Jordan,30
+158,Lebanon,30
+158,Qatar,30
+158,Kuwait,60
+158,Yemen,60
+158,Georgia,60
+158,Armenia,60
+158,Azerbaijan,60
+158,Oman,60
+158,Cyprus,60
+158,Bahrain,60
+159,Saudi Arabia,30
+159,Turkey,30
+159,United Arab Emirates,15
+159,Iraq,15
+159,Syria,30
+159,Jordan,30
+159,Lebanon,30
+159,Qatar,30
+159,Kuwait,60
+159,Yemen,60
+159,Georgia,60
+159,Armenia,60
+159,Azerbaijan,60
+159,Oman,60
+159,Cyprus,60
+159,Bahrain,60
+160,Saudi Arabia,30
+160,Turkey,30
+160,Israel,10
+160,Iraq,15
+160,Syria,30
+160,Jordan,30
+160,Lebanon,30
+160,Qatar,30
+160,Kuwait,60
+160,Yemen,60
+160,Georgia,60
+160,Armenia,60
+160,Azerbaijan,60
+160,Oman,60
+160,Cyprus,60
+160,Bahrain,60
+161,Saudi Arabia,30
+161,Turkey,30
+161,Israel,10
+161,United Arab Emirates,15
+161,Syria,30
+161,Jordan,30
+161,Lebanon,30
+161,Qatar,30
+161,Kuwait,60
+161,Yemen,60
+161,Georgia,60
+161,Armenia,60
+161,Azerbaijan,60
+161,Oman,60
+161,Cyprus,60
+161,Bahrain,60
+162,Saudi Arabia,30
+162,Turkey,30
+162,Israel,10
+162,United Arab Emirates,15
+162,Iraq,15
+162,Jordan,30
+162,Lebanon,30
+162,Qatar,30
+162,Kuwait,60
+162,Yemen,60
+162,Georgia,60
+162,Armenia,60
+162,Azerbaijan,60
+162,Oman,60
+162,Cyprus,60
+162,Bahrain,60
+163,Saudi Arabia,30
+163,Turkey,30
+163,Israel,10
+163,United Arab Emirates,15
+163,Iraq,15
+163,Syria,30
+163,Lebanon,30
+163,Qatar,30
+163,Kuwait,60
+163,Yemen,60
+163,Georgia,60
+163,Armenia,60
+163,Azerbaijan,60
+163,Oman,60
+163,Cyprus,60
+163,Bahrain,60
+164,Saudi Arabia,30
+164,Turkey,30
+164,Israel,10
+164,United Arab Emirates,15
+164,Iraq,15
+164,Syria,30
+164,Jordan,30
+164,Qatar,30
+164,Kuwait,60
+164,Yemen,60
+164,Georgia,60
+164,Armenia,60
+164,Azerbaijan,60
+164,Oman,60
+164,Cyprus,60
+164,Bahrain,60
+165,Saudi Arabia,30
+165,Turkey,30
+165,Israel,10
+165,United Arab Emirates,15
+165,Iraq,15
+165,Syria,30
+165,Jordan,30
+165,Lebanon,30
+165,Kuwait,60
+165,Yemen,60
+165,Georgia,60
+165,Armenia,60
+165,Azerbaijan,60
+165,Oman,60
+165,Cyprus,60
+165,Bahrain,60
+166,Saudi Arabia,30
+166,Turkey,30
+166,Israel,10
+166,United Arab Emirates,15
+166,Iraq,15
+166,Syria,30
+166,Jordan,30
+166,Lebanon,30
+166,Qatar,30
+166,Yemen,60
+166,Georgia,60
+166,Armenia,60
+166,Azerbaijan,60
+166,Oman,60
+166,Cyprus,60
+166,Bahrain,60
+167,Saudi Arabia,30
+167,Turkey,30
+167,Israel,10
+167,United Arab Emirates,15
+167,Iraq,15
+167,Syria,30
+167,Jordan,30
+167,Lebanon,30
+167,Qatar,30
+167,Kuwait,60
+167,Georgia,60
+167,Armenia,60
+167,Azerbaijan,60
+167,Oman,60
+167,Cyprus,60
+167,Bahrain,60
+168,Saudi Arabia,30
+168,Turkey,30
+168,Israel,10
+168,United Arab Emirates,15
+168,Iraq,15
+168,Syria,30
+168,Jordan,30
+168,Lebanon,30
+168,Qatar,30
+168,Kuwait,60
+168,Yemen,60
+168,Armenia,60
+168,Azerbaijan,60
+168,Oman,60
+168,Cyprus,60
+168,Bahrain,60
+169,Saudi Arabia,30
+169,Turkey,30
+169,Israel,10
+169,United Arab Emirates,15
+169,Iraq,15
+169,Syria,30
+169,Jordan,30
+169,Lebanon,30
+169,Qatar,30
+169,Kuwait,60
+169,Yemen,60
+169,Georgia,60
+169,Azerbaijan,60
+169,Oman,60
+169,Cyprus,60
+169,Bahrain,60
+170,Saudi Arabia,30
+170,Turkey,30
+170,Israel,10
+170,United Arab Emirates,15
+170,Iraq,15
+170,Syria,30
+170,Jordan,30
+170,Lebanon,30
+170,Qatar,30
+170,Kuwait,60
+170,Yemen,60
+170,Georgia,60
+170,Armenia,60
+170,Oman,60
+170,Cyprus,60
+170,Bahrain,60
+171,Saudi Arabia,30
+171,Turkey,30
+171,Israel,10
+171,United Arab Emirates,15
+171,Iraq,15
+171,Syria,30
+171,Jordan,30
+171,Lebanon,30
+171,Qatar,30
+171,Kuwait,60
+171,Yemen,60
+171,Georgia,60
+171,Armenia,60
+171,Azerbaijan,60
+171,Cyprus,60
+171,Bahrain,60
+172,Saudi Arabia,30
+172,Turkey,30
+172,Israel,10
+172,United Arab Emirates,15
+172,Iraq,15
+172,Syria,30
+172,Jordan,30
+172,Lebanon,30
+172,Qatar,30
+172,Kuwait,60
+172,Yemen,60
+172,Georgia,60
+172,Armenia,60
+172,Azerbaijan,60
+172,Oman,60
+172,Bahrain,60
+173,Saudi Arabia,30
+173,Turkey,30
+173,Israel,10
+173,United Arab Emirates,15
+173,Iraq,15
+173,Syria,30
+173,Jordan,30
+173,Lebanon,30
+173,Qatar,30
+173,Kuwait,60
+173,Yemen,60
+173,Georgia,60
+173,Armenia,60
+173,Azerbaijan,60
+173,Oman,60
+173,Cyprus,60
+174,Poland,30
+174,Ukraine,10
+174,Romania,15
+174,Hungary,15
+174,Bulgaria,30
+174,Czechia,30
+174,Slovakia,30
+174,Belarus,30
+174,Moldova,60
+175,Russia,10
+175,Ukraine,10
+175,Romania,15
+175,Hungary,15
+175,Bulgaria,30
+175,Czechia,30
+175,Slovakia,30
+175,Belarus,30
+175,Moldova,60
+176,Russia,10
+176,Poland,30
+176,Romania,15
+176,Hungary,15
+176,Bulgaria,30
+176,Czechia,30
+176,Slovakia,30
+176,Belarus,30
+176,Moldova,60
+177,Russia,10
+177,Poland,30
+177,Ukraine,10
+177,Hungary,15
+177,Bulgaria,30
+177,Czechia,30
+177,Slovakia,30
+177,Belarus,30
+177,Moldova,60
+178,Russia,10
+178,Poland,30
+178,Ukraine,10
+178,Romania,15
+178,Bulgaria,30
+178,Czechia,30
+178,Slovakia,30
+178,Belarus,30
+178,Moldova,60
+179,Russia,10
+179,Poland,30
+179,Ukraine,10
+179,Romania,15
+179,Hungary,15
+179,Czechia,30
+179,Slovakia,30
+179,Belarus,30
+179,Moldova,60
+180,Russia,10
+180,Poland,30
+180,Ukraine,10
+180,Romania,15
+180,Hungary,15
+180,Bulgaria,30
+180,Slovakia,30
+180,Belarus,30
+180,Moldova,60
+181,Russia,10
+181,Poland,30
+181,Ukraine,10
+181,Romania,15
+181,Hungary,15
+181,Bulgaria,30
+181,Czechia,30
+181,Belarus,30
+181,Moldova,60
+182,Russia,10
+182,Poland,30
+182,Ukraine,10
+182,Romania,15
+182,Hungary,15
+182,Bulgaria,30
+182,Czechia,30
+182,Slovakia,30
+182,Moldova,60
+183,Russia,10
+183,Poland,30
+183,Ukraine,10
+183,Romania,15
+183,Hungary,15
+183,Bulgaria,30
+183,Czechia,30
+183,Slovakia,30
+183,Belarus,30
+184,Ireland,30
+184,Sweden,10
+184,Norway,15
+184,Denmark,15
+184,Finland,30
+184,Iceland,30
+184,Lithuania,30
+184,Latvia,30
+184,Estonia,60
+185,United Kingdom,10
+185,Sweden,10
+185,Norway,15
+185,Denmark,15
+185,Finland,30
+185,Iceland,30
+185,Lithuania,30
+185,Latvia,30
+185,Estonia,60
+186,United Kingdom,10
+186,Ireland,30
+186,Norway,15
+186,Denmark,15
+186,Finland,30
+186,Iceland,30
+186,Lithuania,30
+186,Latvia,30
+186,Estonia,60
+187,United Kingdom,10
+187,Ireland,30
+187,Sweden,10
+187,Denmark,15
+187,Finland,30
+187,Iceland,30
+187,Lithuania,30
+187,Latvia,30
+187,Estonia,60
+188,United Kingdom,10
+188,Ireland,30
+188,Sweden,10
+188,Norway,15
+188,Finland,30
+188,Iceland,30
+188,Lithuania,30
+188,Latvia,30
+188,Estonia,60
+189,United Kingdom,10
+189,Ireland,30
+189,Sweden,10
+189,Norway,15
+189,Denmark,15
+189,Iceland,30
+189,Lithuania,30
+189,Latvia,30
+189,Estonia,60
+190,United Kingdom,10
+190,Ireland,30
+190,Sweden,10
+190,Norway,15
+190,Denmark,15
+190,Finland,30
+190,Lithuania,30
+190,Latvia,30
+190,Estonia,60
+191,United Kingdom,10
+191,Ireland,30
+191,Sweden,10
+191,Norway,15
+191,Denmark,15
+191,Finland,30
+191,Iceland,30
+191,Latvia,30
+191,Estonia,60
+192,United Kingdom,10
+192,Ireland,30
+192,Sweden,10
+192,Norway,15
+192,Denmark,15
+192,Finland,30
+192,Iceland,30
+192,Lithuania,30
+192,Estonia,60
+193,United Kingdom,10
+193,Ireland,30
+193,Sweden,10
+193,Norway,15
+193,Denmark,15
+193,Finland,30
+193,Iceland,30
+193,Lithuania,30
+193,Latvia,30
+194,Spain,10
+194,Greece,10
+194,Portugal,15
+194,Croatia,15
+194,Serbia,30
+194,Albania,30
+194,Slovenia,30
+194,Bosnia and Herzegovina,30
+194,Montenegro,60
+194,North Macedonia,60
+194,Malta,60
+194,Andorra,60
+194,San Marino,85
+195,Italy,10
+195,Greece,10
+195,Portugal,15
+195,Croatia,15
+195,Serbia,30
+195,Albania,30
+195,Slovenia,30
+195,Bosnia and Herzegovina,30
+195,Montenegro,60
+195,North Macedonia,60
+195,Malta,60
+195,Andorra,60
+195,San Marino,85
+196,Italy,10
+196,Spain,10
+196,Portugal,15
+196,Croatia,15
+196,Serbia,30
+196,Albania,30
+196,Slovenia,30
+196,Bosnia and Herzegovina,30
+196,Montenegro,60
+196,North Macedonia,60
+196,Malta,60
+196,Andorra,60
+196,San Marino,85
+197,Italy,10
+197,Spain,10
+197,Greece,10
+197,Croatia,15
+197,Serbia,30
+197,Albania,30
+197,Slovenia,30
+197,Bosnia and Herzegovina,30
+197,Montenegro,60
+197,North Macedonia,60
+197,Malta,60
+197,Andorra,60
+197,San Marino,85
+198,Italy,10
+198,Spain,10
+198,Greece,10
+198,Portugal,15
+198,Serbia,30
+198,Albania,30
+198,Slovenia,30
+198,Bosnia and Herzegovina,30
+198,Montenegro,60
+198,North Macedonia,60
+198,Malta,60
+198,Andorra,60
+198,San Marino,85
+199,Italy,10
+199,Spain,10
+199,Greece,10
+199,Portugal,15
+199,Croatia,15
+199,Albania,30
+199,Slovenia,30
+199,Bosnia and Herzegovina,30
+199,Montenegro,60
+199,North Macedonia,60
+199,Malta,60
+199,Andorra,60
+199,San Marino,85
+200,Italy,10
+200,Spain,10
+200,Greece,10
+200,Portugal,15
+200,Croatia,15
+200,Serbia,30
+200,Slovenia,30
+200,Bosnia and Herzegovina,30
+200,Montenegro,60
+200,North Macedonia,60
+200,Malta,60
+200,Andorra,60
+200,San Marino,85
+201,Italy,10
+201,Spain,10
+201,Greece,10
+201,Portugal,15
+201,Croatia,15
+201,Serbia,30
+201,Albania,30
+201,Bosnia and Herzegovina,30
+201,Montenegro,60
+201,North Macedonia,60
+201,Malta,60
+201,Andorra,60
+201,San Marino,85
+202,Italy,10
+202,Spain,10
+202,Greece,10
+202,Portugal,15
+202,Croatia,15
+202,Serbia,30
+202,Albania,30
+202,Slovenia,30
+202,Montenegro,60
+202,North Macedonia,60
+202,Malta,60
+202,Andorra,60
+202,San Marino,85
+203,Italy,10
+203,Spain,10
+203,Greece,10
+203,Portugal,15
+203,Croatia,15
+203,Serbia,30
+203,Albania,30
+203,Slovenia,30
+203,Bosnia and Herzegovina,30
+203,North Macedonia,60
+203,Malta,60
+203,Andorra,60
+203,San Marino,85
+204,Italy,10
+204,Spain,10
+204,Greece,10
+204,Portugal,15
+204,Croatia,15
+204,Serbia,30
+204,Albania,30
+204,Slovenia,30
+204,Bosnia and Herzegovina,30
+204,Montenegro,60
+204,Malta,60
+204,Andorra,60
+204,San Marino,85
+205,Italy,10
+205,Spain,10
+205,Greece,10
+205,Portugal,15
+205,Croatia,15
+205,Serbia,30
+205,Albania,30
+205,Slovenia,30
+205,Bosnia and Herzegovina,30
+205,Montenegro,60
+205,North Macedonia,60
+205,Andorra,60
+205,San Marino,85
+206,Italy,10
+206,Spain,10
+206,Greece,10
+206,Portugal,15
+206,Croatia,15
+206,Serbia,30
+206,Albania,30
+206,Slovenia,30
+206,Bosnia and Herzegovina,30
+206,Montenegro,60
+206,North Macedonia,60
+206,Malta,60
+206,San Marino,85
+207,Italy,10
+207,Spain,10
+207,Greece,10
+207,Portugal,15
+207,Croatia,15
+207,Serbia,30
+207,Albania,30
+207,Slovenia,30
+207,Bosnia and Herzegovina,30
+207,Montenegro,60
+207,North Macedonia,60
+207,Malta,60
+207,Andorra,60
+208,Germany,10
+208,Netherlands,10
+208,Belgium,15
+208,Switzerland,15
+208,Austria,30
+208,Luxembourg,30
+208,Monaco,30
+208,Liechtenstein,85
+209,France,10
+209,Netherlands,10
+209,Belgium,15
+209,Switzerland,15
+209,Austria,30
+209,Luxembourg,30
+209,Monaco,30
+209,Liechtenstein,85
+210,France,10
+210,Germany,10
+210,Belgium,15
+210,Switzerland,15
+210,Austria,30
+210,Luxembourg,30
+210,Monaco,30
+210,Liechtenstein,85
+211,France,10
+211,Germany,10
+211,Netherlands,10
+211,Switzerland,15
+211,Austria,30
+211,Luxembourg,30
+211,Monaco,30
+211,Liechtenstein,85
+212,France,10
+212,Germany,10
+212,Netherlands,10
+212,Belgium,15
+212,Austria,30
+212,Luxembourg,30
+212,Monaco,30
+212,Liechtenstein,85
+213,France,10
+213,Germany,10
+213,Netherlands,10
+213,Belgium,15
+213,Switzerland,15
+213,Luxembourg,30
+213,Monaco,30
+213,Liechtenstein,85
+214,France,10
+214,Germany,10
+214,Netherlands,10
+214,Belgium,15
+214,Switzerland,15
+214,Austria,30
+214,Monaco,30
+214,Liechtenstein,85
+215,France,10
+215,Germany,10
+215,Netherlands,10
+215,Belgium,15
+215,Switzerland,15
+215,Austria,30
+215,Luxembourg,30
+215,Liechtenstein,85
+216,France,10
+216,Germany,10
+216,Netherlands,10
+216,Belgium,15
+216,Switzerland,15
+216,Austria,30
+216,Luxembourg,30
+216,Monaco,30
+217,New Zealand,30
+217,Fiji,30
+217,Papua New Guinea,30
+217,Solomon Islands,30
+217,Vanuatu,85
+217,Federated States of Micronesia,30
+217,Palau,30
+217,Marshall Islands,85
+217,Kiribati,85
+217,Nauru,85
+217,Samoa,30
+217,Tonga,30
+217,Tuvalu,85
+218,Australia,10
+218,Fiji,30
+218,Papua New Guinea,30
+218,Solomon Islands,30
+218,Vanuatu,85
+218,Federated States of Micronesia,30
+218,Palau,30
+218,Marshall Islands,85
+218,Kiribati,85
+218,Nauru,85
+218,Samoa,30
+218,Tonga,30
+218,Tuvalu,85
+219,Australia,10
+219,New Zealand,30
+219,Papua New Guinea,15
+219,Solomon Islands,15
+219,Vanuatu,85
+219,Federated States of Micronesia,30
+219,Palau,30
+219,Marshall Islands,85
+219,Kiribati,85
+219,Nauru,85
+219,Samoa,30
+219,Tonga,30
+219,Tuvalu,85
+220,Australia,10
+220,New Zealand,30
+220,Fiji,10
+220,Solomon Islands,15
+220,Vanuatu,85
+220,Federated States of Micronesia,30
+220,Palau,30
+220,Marshall Islands,85
+220,Kiribati,85
+220,Nauru,85
+220,Samoa,30
+220,Tonga,30
+220,Tuvalu,85
+221,Australia,10
+221,New Zealand,30
+221,Fiji,10
+221,Papua New Guinea,15
+221,Vanuatu,85
+221,Federated States of Micronesia,30
+221,Palau,30
+221,Marshall Islands,85
+221,Kiribati,85
+221,Nauru,85
+221,Samoa,30
+221,Tonga,30
+221,Tuvalu,85
+222,Australia,10
+222,New Zealand,30
+222,Fiji,10
+222,Papua New Guinea,15
+222,Solomon Islands,15
+222,Federated States of Micronesia,30
+222,Palau,30
+222,Marshall Islands,85
+222,Kiribati,85
+222,Nauru,85
+222,Samoa,30
+222,Tonga,30
+222,Tuvalu,85
+223,Australia,10
+223,New Zealand,30
+223,Fiji,30
+223,Papua New Guinea,30
+223,Solomon Islands,30
+223,Vanuatu,85
+223,Palau,10
+223,Marshall Islands,85
+223,Kiribati,85
+223,Nauru,85
+223,Samoa,30
+223,Tonga,30
+223,Tuvalu,85
+224,Australia,10
+224,New Zealand,30
+224,Fiji,30
+224,Papua New Guinea,30
+224,Solomon Islands,30
+224,Vanuatu,85
+224,Federated States of Micronesia,30
+224,Marshall Islands,85
+224,Kiribati,85
+224,Nauru,85
+224,Samoa,30
+224,Tonga,30
+224,Tuvalu,85
+225,Australia,10
+225,New Zealand,30
+225,Fiji,30
+225,Papua New Guinea,30
+225,Solomon Islands,30
+225,Vanuatu,85
+225,Federated States of Micronesia,30
+225,Palau,10
+225,Kiribati,85
+225,Nauru,85
+225,Samoa,30
+225,Tonga,30
+225,Tuvalu,85
+226,Australia,10
+226,New Zealand,30
+226,Fiji,30
+226,Papua New Guinea,30
+226,Solomon Islands,30
+226,Vanuatu,85
+226,Federated States of Micronesia,30
+226,Palau,10
+226,Marshall Islands,85
+226,Nauru,85
+226,Samoa,30
+226,Tonga,30
+226,Tuvalu,85
+227,Australia,10
+227,New Zealand,30
+227,Fiji,30
+227,Papua New Guinea,30
+227,Solomon Islands,30
+227,Vanuatu,85
+227,Federated States of Micronesia,30
+227,Palau,10
+227,Marshall Islands,85
+227,Kiribati,85
+227,Samoa,30
+227,Tonga,30
+227,Tuvalu,85
+228,Australia,10
+228,New Zealand,30
+228,Fiji,30
+228,Papua New Guinea,30
+228,Solomon Islands,30
+228,Vanuatu,85
+228,Federated States of Micronesia,30
+228,Palau,30
+228,Marshall Islands,85
+228,Kiribati,85
+228,Nauru,85
+228,Tonga,15
+228,Tuvalu,85
+229,Australia,10
+229,New Zealand,30
+229,Fiji,30
+229,Papua New Guinea,30
+229,Solomon Islands,30
+229,Vanuatu,85
+229,Federated States of Micronesia,30
+229,Palau,30
+229,Marshall Islands,85
+229,Kiribati,85
+229,Nauru,85
+229,Samoa,10
+229,Tuvalu,85
+230,Australia,10
+230,New Zealand,30
+230,Fiji,30
+230,Papua New Guinea,30
+230,Solomon Islands,30
+230,Vanuatu,85
+230,Federated States of Micronesia,30
+230,Palau,30
+230,Marshall Islands,85
+230,Kiribati,85
+230,Nauru,85
+230,Samoa,10
+230,Tonga,15
+231,Honda,15
+231,Nissan,25
+231,Subaru,45
+231,Mitsuoka,85
+232,Toyota,10
+232,Nissan,25
+232,Subaru,45
+232,Mitsuoka,85
+233,Toyota,10
+233,Honda,15
+233,Subaru,45
+233,Mitsuoka,85
+234,Toyota,10
+234,Honda,15
+234,Nissan,25
+234,Mitsuoka,85
+235,Toyota,10
+235,Honda,15
+235,Nissan,25
+235,Subaru,45
+236,Cassiopeia,25
+236,Orion,30
+236,Lyra,40
+236,Apus,85
+236,Reticulum,90
+237,Ursa Major,15
+237,Orion,30
+237,Lyra,40
+237,Apus,85
+237,Reticulum,90
+238,Ursa Major,15
+238,Cassiopeia,25
+238,Lyra,40
+238,Apus,85
+238,Reticulum,90
+239,Ursa Major,15
+239,Cassiopeia,25
+239,Orion,30
+239,Apus,85
+239,Reticulum,90
+240,Ursa Major,15
+240,Cassiopeia,25
+240,Orion,30
+240,Lyra,40
+240,Reticulum,90
+241,Ursa Major,15
+241,Cassiopeia,25
+241,Orion,30
+241,Lyra,40
+241,Apus,85
+242,Athena,20
+242,Persephone,45
+242,Icarus,55
+242,Atalanta,70
+242,Bellerophon,85
+243,Zeus,15
+243,Persephone,45
+243,Icarus,55
+243,Atalanta,70
+243,Bellerophon,85
+244,Zeus,15
+244,Athena,20
+244,Icarus,55
+244,Atalanta,70
+244,Bellerophon,85
+245,Zeus,15
+245,Athena,20
+245,Persephone,45
+245,Atalanta,70
+245,Bellerophon,85
+246,Zeus,15
+246,Athena,20
+246,Persephone,45
+246,Icarus,55
+246,Bellerophon,85
+247,Zeus,15
+247,Athena,20
+247,Persephone,45
+247,Icarus,55
+247,Atalanta,70
+248,Orville Wright,25
+248,Charles Lindbergh,30
+248,Harriet Quimby,70
+248,Bessie Coleman,85
+248,Raymonde de Laroche,90
+249,Amelia Earhart,15
+249,Charles Lindbergh,30
+249,Harriet Quimby,70
+249,Bessie Coleman,85
+249,Raymonde de Laroche,90
+250,Amelia Earhart,15
+250,Orville Wright,25
+250,Harriet Quimby,70
+250,Bessie Coleman,85
+250,Raymonde de Laroche,90
+251,Amelia Earhart,15
+251,Orville Wright,25
+251,Charles Lindbergh,30
+251,Bessie Coleman,85
+251,Raymonde de Laroche,90
+252,Amelia Earhart,15
+252,Orville Wright,25
+252,Charles Lindbergh,30
+252,Harriet Quimby,70
+252,Raymonde de Laroche,90
+253,Amelia Earhart,15
+253,Orville Wright,25
+253,Charles Lindbergh,30
+253,Harriet Quimby,70
+253,Bessie Coleman,85
+254,Willie Nelson,20
+254,Selena Quintanilla,25
+254,Janis Joplin,35
+254,Buddy Holly,45
+254,Scott Joplin,90
+255,Beyonce,15
+255,Selena Quintanilla,25
+255,Janis Joplin,35
+255,Buddy Holly,45
+255,Scott Joplin,90
+256,Beyonce,15
+256,Willie Nelson,20
+256,Janis Joplin,35
+256,Buddy Holly,45
+256,Scott Joplin,90
+257,Beyonce,15
+257,Willie Nelson,20
+257,Selena Quintanilla,25
+257,Buddy Holly,45
+257,Scott Joplin,90
+258,Beyonce,15
+258,Willie Nelson,20
+258,Selena Quintanilla,25
+258,Janis Joplin,35
+258,Scott Joplin,90
+259,Beyonce,15
+259,Willie Nelson,20
+259,Selena Quintanilla,25
+259,Janis Joplin,35
+259,Buddy Holly,45
+260,Alexander's Ragtime Band,30
+260,The Entertainer,40
+260,Pine Apple Rag,55
+260,Solace,70
+260,Elite Syncopations,85
+261,Maple Leaf Rag,15
+261,The Entertainer,40
+261,Pine Apple Rag,55
+261,Solace,70
+261,Elite Syncopations,85
+262,Maple Leaf Rag,15
+262,Alexander's Ragtime Band,30
+262,Pine Apple Rag,55
+262,Solace,70
+262,Elite Syncopations,85
+263,Maple Leaf Rag,15
+263,Alexander's Ragtime Band,30
+263,The Entertainer,40
+263,Solace,70
+263,Elite Syncopations,85
+264,Maple Leaf Rag,15
+264,Alexander's Ragtime Band,30
+264,The Entertainer,40
+264,Pine Apple Rag,55
+264,Elite Syncopations,85
+265,Maple Leaf Rag,15
+265,Alexander's Ragtime Band,30
+265,The Entertainer,40
+265,Pine Apple Rag,55
+265,Solace,70
+266,Volkswagen,20
+266,Hyundai,25
+266,Ferrari,45
+266,Tata Motors,70
+266,Koenigsegg,85
+267,Ford,15
+267,Hyundai,25
+267,Ferrari,45
+267,Tata Motors,70
+267,Koenigsegg,85
+268,Ford,15
+268,Volkswagen,20
+268,Ferrari,45
+268,Tata Motors,70
+268,Koenigsegg,85
+269,Ford,15
+269,Volkswagen,20
+269,Hyundai,25
+269,Tata Motors,70
+269,Koenigsegg,85
+270,Ford,15
+270,Volkswagen,20
+270,Hyundai,25
+270,Ferrari,45
+270,Koenigsegg,85
+271,Ford,15
+271,Volkswagen,20
+271,Hyundai,25
+271,Ferrari,45
+271,Tata Motors,70
+272,Mars,15
+272,Jupiter,15
+272,Saturn,30
+272,Venus,30
+272,Mercury,30
+272,Neptune,60
+272,Uranus,60
+273,Earth,10
+273,Jupiter,15
+273,Saturn,30
+273,Venus,30
+273,Mercury,30
+273,Neptune,60
+273,Uranus,60
+274,Earth,10
+274,Mars,15
+274,Saturn,30
+274,Venus,30
+274,Mercury,30
+274,Neptune,60
+274,Uranus,60
+275,Earth,10
+275,Mars,15
+275,Jupiter,15
+275,Venus,30
+275,Mercury,30
+275,Neptune,60
+275,Uranus,60
+276,Earth,10
+276,Mars,15
+276,Jupiter,15
+276,Saturn,30
+276,Mercury,30
+276,Neptune,60
+276,Uranus,60
+277,Earth,10
+277,Mars,15
+277,Jupiter,15
+277,Saturn,30
+277,Venus,30
+277,Neptune,60
+277,Uranus,60
+278,Earth,10
+278,Mars,15
+278,Jupiter,15
+278,Saturn,30
+278,Venus,30
+278,Mercury,30
+278,Uranus,60
+279,Earth,10
+279,Mars,15
+279,Jupiter,15
+279,Saturn,30
+279,Venus,30
+279,Mercury,30
+279,Neptune,60
+280,March,15
+280,May,15
+280,July,30
+280,August,30
+280,October,60
+280,December,15
+281,January,10
+281,May,15
+281,July,30
+281,August,30
+281,October,60
+281,December,15
+282,January,10
+282,March,15
+282,July,30
+282,August,30
+282,October,60
+282,December,15
+283,January,10
+283,March,15
+283,May,15
+283,August,30
+283,October,60
+283,December,15
+284,January,10
+284,March,15
+284,May,15
+284,July,30
+284,October,60
+284,December,15
+285,January,10
+285,March,15
+285,May,15
+285,July,30
+285,August,30
+285,December,15
+286,January,10
+286,March,15
+286,May,15
+286,July,30
+286,August,30
+286,October,60
+287,King,15
+287,Queen,15
+287,Knight,30
+287,Bishop,60
+287,Rook,60
+288,Pawn,10
+288,Queen,15
+288,Knight,30
+288,Bishop,60
+288,Rook,60
+289,Pawn,10
+289,King,15
+289,Knight,30
+289,Bishop,60
+289,Rook,60
+290,Pawn,10
+290,King,15
+290,Queen,15
+290,Bishop,60
+290,Rook,60
+291,Pawn,10
+291,King,15
+291,Queen,15
+291,Knight,30
+291,Rook,60
+292,Pawn,10
+292,King,15
+292,Queen,15
+292,Knight,30
+292,Bishop,60
+293,Viola,60
+293,Cello,30
+294,Violin,10
+294,Cello,30
+295,Violin,10
+295,Viola,60

@@ -94,9 +94,12 @@ export class GameFlowController {
 
   async submitAnswer(answer) {
     if (this.phase !== "ANSWERING" || this.requestPending) return;
+    if (this.answerDeadline !== null && performance.now() >= this.answerDeadline) {
+      await this.submitTimeout();
+      return;
+    }
     const generation = this.generation;
     this.requestPending = true;
-    this.stopCountdown();
     this.viewport.clearAnswerMessage();
     this.transition("SUBMITTING");
 
@@ -105,6 +108,7 @@ export class GameFlowController {
       if (!this.isCurrent(generation)) return;
       this.requestPending = false;
       if (result.correct) {
+        this.stopCountdown();
         this.answerDeadline = null;
         await this.handleAcceptedAnswer(result, answer, generation);
       } else {
@@ -139,12 +143,12 @@ export class GameFlowController {
     const metersDrilled = result.drillingDepthMeters - previousState.drillingDepthMeters;
     const highestRarity = isHighestRarity(pointsEarned);
     const intensity = Math.min(1, Math.max(.16, pointsEarned / maximumRarityScore()));
-    this.viewport.beginDrilling(answer, pointsEarned, intensity);
+    this.viewport.beginDrilling(answer, pointsEarned, intensity, result.metersPerPoint);
     this.viewport.animateScore(result, result);
 
     const startDepth = previousState.drillingDepthMeters;
     const targetDepth = result.drillingDepthMeters;
-    const visualDistance = result.pointsEarned * 10 * visualPixelsPerMeter();
+    const visualDistance = metersDrilled * visualPixelsPerMeter();
     const duration = prefersReducedMotion() ? 0 : Math.min(2400, 700 + pointsEarned * 15);
     const moved = await this.viewport.moveCameraTo(
       this.viewport.cameraY + visualDistance,
@@ -163,7 +167,7 @@ export class GameFlowController {
     this.transition("FEEDBACK");
     this.viewport.clearAnswer();
     this.viewport.showFailure("NO VEIN · TRY AGAIN");
-    await this.delay(1300, generation);
+    await this.delay(3600, generation);
     if (!this.isCurrent(generation)) return;
     this.viewport.clearAnswerMessage();
     this.transition("ANSWERING");
@@ -172,6 +176,23 @@ export class GameFlowController {
     } else {
       this.startCountdown(generation, true);
     }
+  }
+
+  async handleSkippedQuestion(result, generation) {
+    this.gameState = result;
+    this.viewport.updateGameState(result, result);
+    this.viewport.clearAnswer();
+    await this.viewport.animateQuestionOut();
+    if (!this.isCurrent(generation)) return;
+    await this.viewport.finishDrilling({
+      answerText: "SKIPPED",
+      pointsEarned: 0,
+      metersDrilled: 0,
+      highestRarity: false
+    });
+    if (!this.isCurrent(generation)) return;
+    this.viewport.showNextButton(result.complete ? "VIEW RESULTS" : "NEXT ROUND");
+    this.transition("FEEDBACK");
   }
 
   async submitTimeout() {
@@ -185,20 +206,7 @@ export class GameFlowController {
     try {
       const result = await this.api.timeout();
       if (!this.isCurrent(generation)) return;
-      this.gameState = result;
-      this.viewport.updateGameState(result, result);
-      this.viewport.clearAnswer();
-      await this.viewport.animateQuestionOut();
-      if (!this.isCurrent(generation)) return;
-      await this.viewport.finishDrilling({
-        answerText: "NO ANSWER",
-        pointsEarned: 0,
-        metersDrilled: 0,
-        highestRarity: false
-      });
-      if (!this.isCurrent(generation)) return;
-      this.viewport.showNextButton(result.complete ? "VIEW RESULTS" : "NEXT ROUND");
-      this.transition("FEEDBACK");
+      await this.handleSkippedQuestion(result, generation);
     } catch (error) {
       if (!this.isCurrent(generation)) return;
       this.transition("FEEDBACK");
@@ -263,19 +271,19 @@ export class GameFlowController {
       this.answerDeadline = performance.now() + answerDuration;
     }
     const update = () => {
-      if (!this.isCurrent(generation) || this.phase !== "ANSWERING") {
+      if (!this.isCurrent(generation) || this.answerDeadline === null) {
         this.stopCountdown();
         return;
       }
       const remaining = Math.max(0, Math.ceil((this.answerDeadline - performance.now()) / 1000));
       this.viewport.setCountdown(remaining);
-      if (remaining === 0) {
+      if (remaining === 0 && this.phase === "ANSWERING") {
         this.stopCountdown();
         void this.submitTimeout();
       }
     };
-    update();
     this.countdownInterval = window.setInterval(update, 200);
+    update();
   }
 
   stopCountdown() {
@@ -306,7 +314,7 @@ export class GameFlowController {
 
   transition(nextPhase, force = false) {
     if (!force && this.phase !== null && !VALID_TRANSITIONS[this.phase]?.includes(nextPhase)) {
-      throw new Error(`Invalid game phase transition: ${this.phase} → ${nextPhase}`);
+      throw new Error(`Invalid game phase transition: ${this.phase} Ã¢â€ â€™ ${nextPhase}`);
     }
     if (force && nextPhase === "INTRO" && this.phase !== "COMPLETE") {
       this.phase = "INTRO";

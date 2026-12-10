@@ -22,6 +22,8 @@ import java.nio.charset.StandardCharsets;
 public final class DrillionWebApp {
 
     /** JSON encoder used for the small API responses. */
+    private static final int METERS_PER_POINT = 10;
+
     private static final Gson GSON = new Gson();
 
     /** Server that accepts local browser requests. */
@@ -140,14 +142,9 @@ public final class DrillionWebApp {
                     return;
                 }
 
-                QuestionNode question = session.getCurrentQuestion();
-                boolean correct = question.accepts(answer);
-                int pointsEarned = correct
-                        ? question.getAnswer(answer).getRarityScore()
-                        : 0;
-                if (correct) {
-                    session.submitAnswer(answer);
-                }
+                int previousScore = session.getTotalScore();
+                boolean correct = session.submitAnswer(answer);
+                int pointsEarned = session.getTotalScore() - previousScore;
 
                 JsonObject response = stateJson();
                 response.addProperty("correct", correct);
@@ -243,17 +240,18 @@ public final class DrillionWebApp {
     private JsonObject stateJson() {
         JsonObject state = new JsonObject();
         state.addProperty("roundsCompleted", session.getRoundsCompleted());
-        state.addProperty("roundNumber", session.isComplete()
-                ? QuestionBank.GAME_LENGTH
-                : session.getRoundsCompleted() + 1);
+        state.addProperty("roundNumber", Math.min(QuestionBank.GAME_LENGTH,
+                session.getRoundsCompleted() + 1));
         state.addProperty("totalScore", session.getTotalScore());
-        state.addProperty("drillingDepthMeters", session.getTotalScore());
+        state.addProperty("metersPerPoint", METERS_PER_POINT);
+        state.addProperty("drillingDepthMeters", session.getTotalScore() * METERS_PER_POINT);
         state.addProperty("complete", session.isComplete());
+        state.addProperty("exhausted", session.isExhausted());
 
         QuestionNode question = session.getCurrentQuestion();
         JsonObject currentQuestion = new JsonObject();
         currentQuestion.addProperty("id", question.getId());
-        currentQuestion.addProperty("text", question.getText());
+        currentQuestion.addProperty("text", session.getCurrentPrompt());
         state.add("currentQuestion", currentQuestion);
 
         com.google.gson.JsonArray history = new com.google.gson.JsonArray();
@@ -262,6 +260,7 @@ public final class DrillionWebApp {
             answer.addProperty("questionId", record.getQuestionId());
             answer.addProperty("answerText", record.getAnswerText());
             answer.addProperty("pointsEarned", record.getPointsEarned());
+            answer.addProperty("metersDrilled", record.getPointsEarned() * METERS_PER_POINT);
             history.add(answer);
         }
         state.add("answerHistory", history);

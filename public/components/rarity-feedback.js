@@ -21,7 +21,7 @@ export class RarityFeedback {
     return () => { this.nextHandler = null; };
   }
 
-  prepare(answerText, pointsEarned, chipWorldY, drillWorldY) {
+  prepare(answerText, pointsEarned, chipWorldY, drillWorldY, metersPerPoint) {
     const tier = rarityForScore(pointsEarned);
     this.chip.textContent = `“${answerText.trim().toUpperCase()}”`;
     this.chip.style.top = `${chipWorldY}px`;
@@ -34,11 +34,12 @@ export class RarityFeedback {
       const marker = document.createElement("div");
       const label = document.createElement("span");
       marker.className = "mining-world__threshold is-visible";
-      const markerY = drillWorldY + threshold.minimumScore * visualPixelsPerMeter();
+      const thresholdMeters = threshold.minimumScore * metersPerPoint;
+      const markerY = drillWorldY + thresholdMeters * visualPixelsPerMeter();
       marker.style.top = `${markerY}px`;
       marker.dataset.worldY = String(markerY);
       label.className = "mining-world__threshold-label";
-      label.textContent = `${threshold.name} · ${threshold.minimumScore} m`;
+      label.textContent = `${threshold.name} · ${thresholdMeters.toLocaleString("en-US")} m`;
       marker.append(label);
       this.markerLayer.append(marker);
       return marker;
@@ -63,7 +64,7 @@ export class RarityFeedback {
     const stats = this.banner.querySelector("#rarity-stats");
     const points = document.createElement("strong");
     points.textContent = `+${pointsEarned} POINTS`;
-    stats.replaceChildren(points, document.createTextNode(` · ${metersDrilled} METERS DRILLED`));
+    stats.replaceChildren(points, document.createTextNode(` · ${metersDrilled.toLocaleString("en-US")} METERS DRILLED`));
     this.banner.querySelector("#rarity-description").textContent = tier.description;
     this.banner.hidden = false;
     await playMotion(this.banner, [

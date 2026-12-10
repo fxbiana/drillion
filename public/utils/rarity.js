@@ -1,25 +1,36 @@
-/** Display-only rarity tiers based on the scores curated in questions.json. */
-const RARITY_TIERS = [
-  { name: "COMMON", minimumScore: 0, colorToken: "--sandstone", description: "A familiar find. Every answer moves the drill." },
-  { name: "UNCOMMON", minimumScore: 30, colorToken: "--surface-dirt", description: "A less common find opened a new seam." },
-  { name: "RARE", minimumScore: 50, colorToken: "--gold", description: "A rare answer pushed the drill deeper." },
-  { name: "LEGENDARY", minimumScore: 75, colorToken: "--gold", description: "A legendary find struck a golden seam." }
+/** Display tiers for the rarity scores curated in answers.json. */
+const STALLED = { name: "Stalled", minimumScore: 0, colorToken: "--sandstone",
+  description: "Drill jammed. You ran out of time before breaking ground." };
+const TIERS = [
+  { name: "One in a Drillion", minimumScore: 100, colorToken: "--gold",
+    description: "Unstoppable. You punched straight through the planet." },
+  { name: "Deep Vein", minimumScore: 85, colorToken: "--gold",
+    description: "Red-hot drilling. You're melting through the mantle." },
+  { name: "Bedrock", minimumScore: 60, colorToken: "--gold",
+    description: "Heavy-duty digging. You broke past the surface crowd." },
+  { name: "Boulders", minimumScore: 30, colorToken: "--sandstone",
+    description: "Heavy grinding. You're past the dirt and chewing through solid rock." },
+  { name: "Mud", minimumScore: 15, colorToken: "--sandstone",
+    description: "Thick and heavy. You're out of the dry dirt, now push deeper." },
+  { name: "Dirt", minimumScore: 10, colorToken: "--sandstone",
+    description: "Barely scratched the surface. Dig deeper next time." }
 ];
-const MAX_RARITY_SCORE = 90;
+const DIRT = TIERS[TIERS.length - 1];
 
 /** Returns the presentation tier for an authoritative rarity score. */
 export function rarityForScore(score) {
-  return [...RARITY_TIERS].reverse().find((tier) => score >= tier.minimumScore);
+  if (score === 0) return STALLED;
+  return TIERS.find((tier) => score >= tier.minimumScore) ?? DIRT;
 }
 
-/** Returns the score boundaries that the descent visualization marks. */
+/** Returns the positive score milestones in descent order. */
 export function rarityThresholds() {
-  return RARITY_TIERS.slice(1);
+  return [...TIERS].reverse();
 }
 
-/** Reports whether the locally curated question bank's highest score was earned. */
+/** Reports whether the maximum possible rarity score was earned. */
 export function isHighestRarity(score) {
-  return score >= MAX_RARITY_SCORE;
+  return score === maximumRarityScore();
 }
 
-export function maximumRarityScore() { return MAX_RARITY_SCORE; }
+export function maximumRarityScore() { return TIERS[0].minimumScore; }
