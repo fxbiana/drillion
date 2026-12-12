@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import unicodedata
 from pathlib import Path
 
 
@@ -11,8 +12,10 @@ def read_questions(path):
     fallback_ids = []
     with path.open(encoding="utf-8-sig", newline="") as source:
         rows = csv.DictReader(source)
-        if rows.fieldnames != ["question_id", "prompt", "fallback"]:
-            raise ValueError(f"{path}: expected question_id,prompt,fallback")
+        base_fields = ["question_id", "prompt", "fallback"]
+        if rows.fieldnames not in (base_fields, base_fields + ["group"],
+                                    base_fields + ["group", "source_groups"]):
+            raise ValueError(f"{path}: expected question_id,prompt,fallback with optional group and source_groups")
         for row in rows:
             question_id = int(row["question_id"])
             prompt = row["prompt"].strip()
@@ -22,6 +25,16 @@ def read_questions(path):
             if fallback not in {"true", "false"}:
                 raise ValueError(f"{path}:{rows.line_num}: fallback must be true or false")
             questions[question_id] = {"id": question_id, "text": prompt}
+            if "group" in row:
+                group = (row["group"] or "").strip()
+                if not group:
+                    raise ValueError(f"{path}:{rows.line_num}: group must not be blank")
+                questions[question_id]["group"] = group
+            if row.get("source_groups"):
+                source_groups = [group.strip() for group in row["source_groups"].split("|")]
+                if not all(source_groups):
+                    raise ValueError(f"{path}:{rows.line_num}: source groups must not be blank")
+                questions[question_id]["sourceGroups"] = source_groups
             if fallback == "true":
                 fallback_ids.append(question_id)
     if len(questions) < 7 or not fallback_ids:
@@ -29,24 +42,44 @@ def read_questions(path):
     return questions, fallback_ids
 
 
+def normalize_answer(answer):
+    characters = []
+    latin_base = False
+    for char in unicodedata.normalize("NFD", answer.strip().lower()):
+        if unicodedata.category(char).startswith("M"):
+            if latin_base:
+                continue
+        else:
+            latin_base = unicodedata.name(char, "").startswith("LATIN ")
+        characters.append(char)
+    return unicodedata.normalize("NFC", "".join(characters))
+
+
 def read_answers(path, questions):
     catalog = {}
     covered = set()
     with path.open(encoding="utf-8-sig", newline="") as source:
         rows = csv.DictReader(source)
-        if rows.fieldnames != ["question_id", "answer", "points"]:
-            raise ValueError(f"{path}: expected question_id,answer,points")
+        fields = ["question_id", "answer", "points"]
+        if rows.fieldnames not in (fields, fields + ["follow_up_ids"]):
+            raise ValueError(f"{path}: expected question_id,answer,points with optional follow_up_ids")
         for row in rows:
             question_id = int(row["question_id"])
             answer = row["answer"].strip()
             points = int(row["points"])
             if question_id not in questions or not answer or not 1 <= points <= 100:
                 raise ValueError(f"{path}:{rows.line_num}: invalid question, answer, or points")
-            keyword = answer.lower()
+            keyword = normalize_answer(answer)
             entry = catalog.setdefault(keyword, {"text": answer, "rarityByQuestionId": {}})
             if question_id in entry["rarityByQuestionId"]:
                 raise ValueError(f"{path}:{rows.line_num}: duplicate answer for question {question_id}")
             entry["rarityByQuestionId"][question_id] = points
+            if row.get("follow_up_ids"):
+                targets = [int(target) for target in row["follow_up_ids"].split("|")]
+                if question_id in targets or len(set(targets)) != len(targets) or any(
+                        target not in questions for target in targets):
+                    raise ValueError(f"{path}:{rows.line_num}: invalid or duplicate follow-up ID")
+                entry.setdefault("followUpByQuestionId", {})[question_id] = targets
             covered.add(question_id)
     missing = sorted(questions.keys() - covered)
     if missing:

@@ -54,12 +54,23 @@ public final class DrillionWebApp {
         server.createContext("/", this::handleStaticFile);
     }
 
-    /** Starts accepting browser requests. */
+    /**
+     * Starts accepting browser requests.
+     *
+     * @modifies this
+     * @effects starts the local HTTP server
+     * @throws IllegalStateException if the server was already started or stopped
+     */
     public void start() {
         server.start();
     }
 
-    /** Stops the server and closes its listening socket. */
+    /**
+     * Stops the server and closes its listening socket.
+     *
+     * @modifies this
+     * @effects closes the listening socket and ends request handling
+     */
     public void stop() {
         server.stop(0);
     }
@@ -149,6 +160,11 @@ public final class DrillionWebApp {
                 JsonObject response = stateJson();
                 response.addProperty("correct", correct);
                 response.addProperty("pointsEarned", pointsEarned);
+                if (!correct && !session.usesBlockedWord(answer)) {
+                    session.getCurrentQuestion().suggestAnswer(answer)
+                            .filter(suggestion -> !session.usesBlockedWord(suggestion))
+                            .ifPresent(suggestion -> response.addProperty("suggestedAnswer", suggestion));
+                }
                 sendJson(exchange, 200, response);
             }
         } finally {
@@ -304,6 +320,7 @@ public final class DrillionWebApp {
         if (fileName.endsWith(".html")) return "text/html; charset=utf-8";
         if (fileName.endsWith(".css")) return "text/css; charset=utf-8";
         if (fileName.endsWith(".js")) return "text/javascript; charset=utf-8";
+        if (fileName.endsWith(".png")) return "image/png";
         return null;
     }
 }

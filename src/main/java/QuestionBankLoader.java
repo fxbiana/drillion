@@ -11,7 +11,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.HashSet;
-import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -53,6 +52,8 @@ public final class QuestionBankLoader {
         JsonObject prompts = readResource(questionResource);
         JsonObject catalog = readResource(answerResource);
         Map<Integer, String> texts = new HashMap<>();
+        Map<Integer, String> groups = new HashMap<>();
+        Map<Integer, Set<String>> sourceGroupsByQuestion = new HashMap<>();
         Map<Integer, Map<String, AnswerNode>> answersByQuestion = new HashMap<>();
         for (JsonElement element : requireArray(prompts, "questions")) {
             JsonObject question = requireObject(element, "question");
@@ -60,6 +61,20 @@ public final class QuestionBankLoader {
             if (texts.putIfAbsent(id, requireString(question, "text")) != null) {
                 throw new IllegalArgumentException("duplicate question ID: " + id);
             }
+            if (question.has("group")) {
+                groups.put(id, requireString(question, "group"));
+            }
+            Set<String> sourceGroups = new HashSet<>();
+            if (question.has("sourceGroups")) {
+                for (JsonElement sourceGroup : requireArray(question, "sourceGroups")) {
+                    if (!sourceGroup.isJsonPrimitive() || !sourceGroup.getAsJsonPrimitive().isString()
+                            || sourceGroup.getAsString().isBlank()) {
+                        throw new IllegalArgumentException("source group must be a nonblank string");
+                    }
+                    sourceGroups.add(sourceGroup.getAsString());
+                }
+            }
+            sourceGroupsByQuestion.put(id, sourceGroups);
             answersByQuestion.put(id, new HashMap<>());
         }
 
@@ -67,12 +82,18 @@ public final class QuestionBankLoader {
         for (JsonElement element : requireArray(catalog, "answers")) {
             JsonObject answer = requireObject(element, "answer");
             String text = requireString(answer, "text");
-            if (!keywords.add(text.trim().toLowerCase(Locale.ROOT))) {
+            if (!keywords.add(QuestionNode.normalizeAnswer(text))) {
                 throw new IllegalArgumentException("duplicate catalog answer: " + text);
             }
             JsonObject scores = requireObject(answer.get("rarityByQuestionId"), "rarityByQuestionId");
             if (scores.size() == 0) {
                 throw new IllegalArgumentException("answer has no scores: " + text);
+            }
+            JsonObject followUps = answer.has("followUpByQuestionId")
+                    ? requireObject(answer.get("followUpByQuestionId"), "followUpByQuestionId")
+                    : new JsonObject();
+            if (!scores.keySet().containsAll(followUps.keySet())) {
+                throw new IllegalArgumentException("follow-up without matching rarity score: " + text);
             }
             for (String key : scores.keySet()) {
                 int id = Integer.parseInt(key);
@@ -80,14 +101,24 @@ public final class QuestionBankLoader {
                 if (answers == null || !Integer.toString(id).equals(key)) {
                     throw new IllegalArgumentException("invalid question ID in answer catalog: " + key);
                 }
-                answers.put(text, new AnswerNode(text, requireInteger(scores, key)));
+                Set<Integer> targets = new HashSet<>();
+                if (followUps.has(key)) {
+                    for (JsonElement target : requireArray(followUps, key)) {
+                        if (!targets.add(requireInteger(target, "follow-up question ID"))) {
+                            throw new IllegalArgumentException("duplicate follow-up question ID: " + target);
+                        }
+                    }
+                }
+                answers.put(text, new AnswerNode(text, requireInteger(scores, key), targets));
             }
         }
 
         Map<Integer, QuestionNode> questions = new HashMap<>();
         for (Map.Entry<Integer, String> entry : texts.entrySet()) {
             int id = entry.getKey();
-            questions.put(id, new QuestionNode(id, entry.getValue(), answersByQuestion.get(id)));
+            questions.put(id, new QuestionNode(id, entry.getValue(),
+                    groups.getOrDefault(id, "question:" + id), answersByQuestion.get(id),
+                    sourceGroupsByQuestion.get(id)));
         }
         Set<Integer> fallbackIds = new HashSet<>();
         for (JsonElement element : requireArray(prompts, "fallbackQuestionIds")) {

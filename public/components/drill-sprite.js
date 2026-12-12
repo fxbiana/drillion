@@ -1,25 +1,38 @@
-/** Renders a small CSS-built drill that remains fixed in the viewport. */
+import { drillCables, drillFrames, drillIdle, drillSparks, fallingRocks } from "../assets/drill-art.js";
+
+/** Displays the supplied drill frames in the side shaft. */
 export class DrillSprite {
   constructor(root) {
     this.root = root;
+    const frames = [
+      ["drill-idle", drillIdle],
+      ["drill-cables", drillCables],
+      ...drillFrames.map((frame, index) => [`drill-frame-${index + 1}`, frame]),
+      ...drillSparks.map((frame, index) => [`spark-frame-${index + 1}`, frame]),
+      ...fallingRocks.map((frame, index) => [`rock-frame-${index + 1}`, frame])
+    ];
+    for (const [name, url] of frames) {
+      this.root.style.setProperty(`--${name}`, `url("${url}")`);
+    }
   }
 
-  show(gold = false) {
+  start(gold) {
     this.root.classList.toggle("is-gold", gold);
-    this.root.classList.add("is-visible");
+    this.root.classList.add("is-drilling");
   }
 
-  start() { this.root.classList.add("is-drilling"); }
-  stop() { this.root.classList.remove("is-drilling"); }
+  stop() {
+    this.root.classList.remove("is-drilling");
+    this.root.style.removeProperty("--drill-travel");
+  }
 
-  setProgress(progress) {
-    const clampedProgress = Math.max(0, Math.min(1, progress));
-    this.root.style.setProperty("--drill-drop", `${Math.round(clampedProgress * 96)}px`);
+  setDescent(progress) {
+    const lift = Math.round(Math.sin(progress * Math.PI) * 14);
+    this.root.style.setProperty("--drill-travel", `${-lift}px`);
   }
 
   reset() {
     this.stop();
-    this.root.classList.remove("is-visible", "is-gold");
-    this.root.style.removeProperty("--drill-drop");
+    this.root.classList.remove("is-gold");
   }
 }

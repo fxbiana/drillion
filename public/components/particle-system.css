@@ -1,4 +1,4 @@
-.particle-layer { position: absolute; z-index: 13; inset: 0; overflow: hidden; pointer-events: none; }
+.particle-layer { position: absolute; z-index: 4; inset: 0; overflow: hidden; pointer-events: none; }
 .mining-particle { position: absolute; width: var(--particle-size, 4px); height: var(--particle-size, 4px); background: var(--particle-color, var(--sandstone)); box-shadow: 0 0 7px color-mix(in srgb, var(--particle-color, var(--sandstone)) 70%, transparent); animation: mining-particle-flight var(--particle-duration, 700ms) ease-out forwards; }
 @keyframes mining-particle-flight {
   from { opacity: .92; transform: translate3d(0, 0, 0) rotate(0); }

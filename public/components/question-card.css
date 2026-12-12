@@ -6,10 +6,7 @@
   right: 12px;
   max-width: 760px;
   margin: 0 auto;
-  border: 1px solid var(--mid-rock);
   padding: 10px 14px;
-  background: color-mix(in srgb, var(--deep-rock) 96%, transparent);
-  box-shadow: 0 0 0 2px var(--bedrock), 0 0 0 3px color-mix(in srgb, var(--mid-rock) 70%, transparent);
 }
 .question-card__round { margin: 0; color: var(--gold); font-size: 14px; letter-spacing: .32em; }
 .question-card__prompt { margin: 6px 0 8px; color: var(--parchment); font-size: clamp(28px, 8vw, 40px); font-weight: 400; line-height: 1.02; text-shadow: 0 0 16px color-mix(in srgb, var(--parchment) 24%, transparent), 2px 0 color-mix(in srgb, var(--rust) 20%, transparent), -2px 0 color-mix(in srgb, var(--gold) 18%, transparent); }

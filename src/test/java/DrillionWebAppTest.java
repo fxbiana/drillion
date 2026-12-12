@@ -9,6 +9,9 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -84,7 +87,7 @@ public class DrillionWebAppTest {
     }
 
     @Test
-    public void timeoutRecordsASkipWithoutAddingPointsOrCorrectAnswers() throws Exception {
+    public void timeoutAdvancesTheRoundWithoutAddingPoints() throws Exception {
         int openingId = getJson("/api/state").getAsJsonObject("currentQuestion").get("id").getAsInt();
         JsonObject timedOut = postJson("/api/timeout", "{}");
 
@@ -93,7 +96,8 @@ public class DrillionWebAppTest {
         assertEquals(0, timedOut.get("drillingDepthMeters").getAsInt());
         assertEquals(0, timedOut.getAsJsonArray("answerHistory").get(0)
                 .getAsJsonObject().get("metersDrilled").getAsInt());
-        assertEquals(0, timedOut.get("roundsCompleted").getAsInt());
+        assertEquals(1, timedOut.get("roundsCompleted").getAsInt());
+        assertEquals(2, timedOut.get("roundNumber").getAsInt());
         assertEquals(0, timedOut.get("totalScore").getAsInt());
         assertEquals(1, timedOut.getAsJsonArray("answerHistory").size());
         JsonObject next = timedOut.getAsJsonObject("currentQuestion");
@@ -113,7 +117,18 @@ public class DrillionWebAppTest {
         JsonObject branch = postJson("/api/answer", answer);
         assertTrue(branch.get("correct").getAsBoolean());
         int nextId = branch.getAsJsonObject("currentQuestion").get("id").getAsInt();
-        assertTrue(bank.getMatchingQuestionIds(answer).contains(nextId));
+        Set<Integer> crossCategoryMatches = bank.getMatchingQuestionIds(answer).stream()
+                .filter(id -> !bank.getQuestion(id).getGroup().equals(opening.getGroup()))
+                .filter(id -> bank.getQuestion(id).getAcceptedAnswers().stream().anyMatch(candidate ->
+                        java.util.Collections.disjoint(QuestionBank.branchKeywords(answer),
+                                QuestionBank.branchKeywords(candidate))))
+                .collect(Collectors.toSet());
+        if (crossCategoryMatches.isEmpty()) {
+            assertTrue(bank.getFallbackQuestionIds().contains(nextId));
+        } else {
+            assertTrue(crossCategoryMatches.contains(nextId));
+        }
+        assertFalse(opening.getGroup().equals(bank.getQuestion(nextId).getGroup()));
         assertTrue(nextId != openingId);
 
         JsonObject restarted = postJson("/api/restart", "{}");
@@ -130,12 +145,19 @@ public class DrillionWebAppTest {
         QuestionBank bank = QuestionBankLoader.loadDefault();
         JsonObject result = getJson("/api/state");
         int score = 0;
+        String previousAnswer = "";
         for (int i = 0; i < QuestionBank.GAME_LENGTH; i++) {
-            int id = result.getAsJsonObject("currentQuestion").get("id").getAsInt();
-            String answer = bank.getQuestion(id).getAcceptedAnswers().iterator().next();
+            JsonObject current = result.getAsJsonObject("currentQuestion");
+            int id = current.get("id").getAsInt();
+            Set<String> blocked = current.get("text").getAsString().contains("cannot contain")
+                    ? QuestionBank.branchKeywords(previousAnswer) : Set.of();
+            String answer = bank.getQuestion(id).getAcceptedAnswers().stream()
+                    .filter(guess -> java.util.Collections.disjoint(blocked, QuestionBank.branchKeywords(guess)))
+                    .findFirst().orElseThrow();
             score += bank.getRarityScore(id, answer);
             result = postJson("/api/answer", answer);
             assertTrue(result.get("correct").getAsBoolean());
+            previousAnswer = answer;
         }
 
         assertTrue(result.get("complete").getAsBoolean());
@@ -145,6 +167,77 @@ public class DrillionWebAppTest {
                 .toJson(java.util.Map.of("answer", "Japan"));
         HttpResponse<String> extraAnswer = post("/api/answer", extraAnswerBody);
         assertEquals(409, extraAnswer.statusCode());
+        assertEquals(409, post("/api/timeout", "").statusCode());
+    }
+
+    @Test
+    public void malformedAnswersAndUnsupportedMethodsLeaveTheSessionUnchanged() throws Exception {
+        JsonObject initial = getJson("/api/state");
+        assertEquals(400, post("/api/answer", "[]").statusCode());
+        assertEquals(400, post("/api/answer", "{\"answer\":7}").statusCode());
+        assertEquals(400, post("/api/answer", "{").statusCode());
+        for (String endpoint : new String[]{"/api/answer", "/api/timeout", "/api/restart"}) {
+            assertEquals(405, get(endpoint).statusCode());
+        }
+        assertEquals(405, post("/api/state", "").statusCode());
+        assertEquals(initial, getJson("/api/state"));
+    }
+
+    @Test
+    public void unknownFrontendResourcesReturnNotFound() throws Exception {
+        assertEquals(404, get("/missing.js").statusCode());
+        assertEquals(404, get("/missing.txt").statusCode());
+        assertEquals(405, post("/", "").statusCode());
+    }
+
+    @Test
+    public void partialAnswerOffersCorrectionWithoutChangingTheRound() throws Exception {
+        startAtQuestion(11);
+        JsonObject before = getJson("/api/state");
+        String canonical = "Beyoncé";
+
+        for (String guess : new String[]{" BEYO ", "beyonc", "beyonnce", "beyonze", "beoynce"}) {
+            JsonObject suggested = postJson("/api/answer", guess);
+            assertFalse(suggested.get("correct").getAsBoolean());
+            assertEquals(0, suggested.get("pointsEarned").getAsInt());
+            assertEquals(canonical, suggested.get("suggestedAnswer").getAsString());
+            assertEquals(before, getJson("/api/state"));
+        }
+
+        assertFalse(postJson("/api/answer", "Bey").has("suggestedAnswer"));
+        JsonObject accepted = postJson("/api/answer", canonical);
+        assertTrue(accepted.get("correct").getAsBoolean());
+        assertEquals(1, accepted.get("roundsCompleted").getAsInt());
+        assertFalse(accepted.has("suggestedAnswer"));
+    }
+
+    @Test
+    public void phraseInsideAnswerOffersCorrectionWithoutChangingTheRound() throws Exception {
+        startAtQuestion(97);
+        JsonObject before = getJson("/api/state");
+
+        JsonObject suggested = postJson("/api/answer", "new south");
+        assertFalse(suggested.get("correct").getAsBoolean());
+        assertEquals(0, suggested.get("pointsEarned").getAsInt());
+        String canonical = suggested.get("suggestedAnswer").getAsString();
+        assertEquals("Art Gallery of New South Wales", canonical);
+        assertEquals(before, getJson("/api/state"));
+
+        JsonObject accepted = postJson("/api/answer", canonical);
+        assertTrue(accepted.get("correct").getAsBoolean());
+        assertEquals(1, accepted.get("roundsCompleted").getAsInt());
+    }
+
+    private void startAtQuestion(int questionId) throws Exception {
+        QuestionBank catalog = QuestionBankLoader.loadDefault();
+        var questions = new HashMap<Integer, QuestionNode>();
+        for (int id : catalog.getQuestionIds()) {
+            questions.put(id, catalog.getQuestion(id));
+        }
+        app.stop();
+        app = new DrillionWebApp(0, new QuestionBank(questions, Set.of(questionId)));
+        app.start();
+        baseUri = URI.create("http://127.0.0.1:" + app.getPort());
     }
 
     private HttpResponse<String> get(String path) throws Exception {

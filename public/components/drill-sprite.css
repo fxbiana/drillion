@@ -1,21 +1,108 @@
+.game-viewport {
+  --shaft-x: 18%;
+  --drill-level: var(--shaft-marker-y, 68vh);
+  --drill-width: clamp(30px, 6.5vw, 100px);
+  --drill-height: min(21vh, 175px, calc(var(--drill-width) * 190 / 80));
+}
+
+@media (max-width: 599px) {
+  .game-viewport { --shaft-x: 13%; }
+}
+
 .drill-sprite {
   position: absolute;
-  z-index: 10;
-  top: 52%;
-  left: 50%;
-  width: 30px;
-  height: 54px;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(.8);
-  transition: opacity 500ms ease, transform 350ms var(--ease-spring);
+  z-index: 3;
+  --drill-tip: max(var(--drill-level), calc(var(--shaft-surface-y, 0px) + var(--drill-height)));
+  top: var(--drill-tip);
+  left: var(--shaft-x);
+  width: var(--drill-width);
+  height: var(--drill-height);
+  transform: translate(-50%, calc(-100% + var(--drill-travel, 0px)));
   pointer-events: none;
+
 }
-.drill-sprite.is-drilling { transition: opacity 500ms ease, transform 80ms linear; }
-.drill-sprite.is-visible { opacity: 1; transform: translate(-50%, var(--drill-drop, 0px)) scale(1); }
-.drill-sprite.is-drilling .drill-sprite__body { animation: drill-vibrate 90ms steps(2, end) infinite; }
-.drill-sprite__body { position: absolute; top: 0; left: 8px; width: 14px; height: 36px; border: 2px solid var(--gold); background: linear-gradient(90deg, var(--surface-dirt), var(--mid-rock)); box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 38%, transparent); }
-.drill-sprite__body::before { position: absolute; top: 8px; left: -8px; width: 26px; height: 5px; background: var(--parchment); content: ""; }
-.drill-sprite__bit { position: absolute; bottom: 0; left: 4px; width: 22px; height: 18px; background: var(--gold); clip-path: polygon(0 0, 100% 0, 70% 45%, 50% 100%, 30% 45%); filter: drop-shadow(0 0 8px var(--gold)); }
-.drill-sprite.is-gold .drill-sprite__bit { background: var(--parchment); }
-@keyframes drill-vibrate { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1px); } }
-@media (prefers-reduced-motion: reduce) { .drill-sprite.is-drilling .drill-sprite__body { animation: none; } }
+
+.game-viewport[data-phase="DESCENDING"] .drill-sprite {
+  transition: top 650ms var(--ease-quart-out);
+}
+
+.game-viewport[data-phase="INTRO"] .drill-sprite {
+  display: block;
+  transition: none;
+}
+
+.drill-sprite::before {
+  position: absolute;
+  bottom: 87%;
+  left: 25%;
+  width: 50%;
+  height: max(0px, calc(var(--drill-tip) - var(--drill-height) * .87 + var(--drill-travel, 0px) - max(0px, var(--shaft-surface-y, 0px) - 8vh)));
+  background: var(--drill-cables) center / 100% 120px repeat-y;
+  content: "";
+  image-rendering: pixelated;
+}
+
+.drill-sprite__body,
+.drill-sprite__effect {
+  position: absolute;
+  inset: 0;
+  background: var(--drill-idle) center bottom / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.drill-sprite__effect {
+  inset: auto -30% -24%;
+  height: 65%;
+  background-image: none;
+}
+
+.drill-sprite.is-gold .drill-sprite__body { filter: drop-shadow(0 0 6px #f3ac46aa); }
+
+.drill-sprite.is-drilling .drill-sprite__body {
+  animation: drill-spin 360ms steps(1) infinite, drill-vibrate 110ms steps(2) infinite;
+}
+
+.drill-sprite.is-drilling .drill-sprite__effect { animation: drill-sparks 300ms steps(1) infinite; }
+
+.game-viewport.is-shaking .drill-sprite__body { animation: drill-recoil 420ms ease-out; }
+.game-viewport.is-shaking .drill-sprite__effect { animation: drill-rocks 520ms steps(1); }
+
+@keyframes drill-spin {
+  0% { background-image: var(--drill-frame-1); }
+  25% { background-image: var(--drill-frame-2); }
+  50% { background-image: var(--drill-frame-3); }
+  75% { background-image: var(--drill-frame-4); }
+}
+
+@keyframes drill-vibrate {
+  0%, 100% { transform: translateX(-1px); }
+  50% { transform: translateX(1px); }
+}
+
+@keyframes drill-sparks {
+  0% { background-image: var(--spark-frame-1); }
+  25% { background-image: var(--spark-frame-2); }
+  50% { background-image: var(--spark-frame-3); }
+  75% { background-image: var(--spark-frame-4); }
+}
+
+@keyframes drill-recoil {
+  20% { transform: translate(-3px, -9px) rotate(-4deg); }
+  50% { transform: translate(2px, -3px) rotate(3deg); }
+  75% { transform: translate(-1px, -2px); }
+}
+
+@keyframes drill-rocks {
+  0% { background-image: var(--rock-frame-1); }
+  25% { background-image: var(--rock-frame-2); }
+  50% { background-image: var(--rock-frame-3); }
+  75% { background-image: var(--rock-frame-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-viewport[data-phase="DESCENDING"] .drill-sprite { transition: none; }
+  .drill-sprite.is-drilling .drill-sprite__body,
+  .drill-sprite.is-drilling .drill-sprite__effect,
+  .game-viewport.is-shaking .drill-sprite__body,
+  .game-viewport.is-shaking .drill-sprite__effect { animation: none; }
+}

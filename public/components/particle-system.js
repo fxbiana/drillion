@@ -26,8 +26,8 @@ export class ParticleSystem {
       const particle = document.createElement("span");
       const size = 2 + Math.random() * (2 + this.intensity * 4);
       particle.className = "mining-particle";
-      particle.style.left = `${46 + Math.random() * 8}%`;
-      particle.style.top = `${48 + Math.random() * 12}%`;
+      particle.style.left = `calc(var(--shaft-x) + ${Math.random() * 28 - 14}px)`;
+      particle.style.top = "var(--drill-level)";
       particle.style.setProperty("--particle-size", `${size}px`);
       particle.style.setProperty("--particle-duration", `${420 + Math.random() * 480}ms`);
       particle.style.setProperty("--particle-x", `${(Math.random() - .5) * (90 + this.intensity * 130)}px`);

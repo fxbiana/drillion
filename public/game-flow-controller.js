@@ -1,6 +1,5 @@
 import { readCssMilliseconds, prefersReducedMotion } from "./utils/motion.js";
 import { isHighestRarity, maximumRarityScore } from "./utils/rarity.js";
-import { visualPixelsPerMeter } from "./utils/visual-scale.js";
 
 const TOTAL_ROUNDS = 7;
 
@@ -9,7 +8,7 @@ const VALID_TRANSITIONS = {
   DESCENDING: ["PREVIEW"],
   PREVIEW: ["ANSWERING"],
   ANSWERING: ["SUBMITTING"],
-  SUBMITTING: ["DRILLING", "FEEDBACK"],
+  SUBMITTING: ["ANSWERING", "DRILLING", "FEEDBACK"],
   DRILLING: ["FEEDBACK"],
   FEEDBACK: ["ANSWERING", "DESCENDING", "COMPLETE"],
   COMPLETE: ["INTRO"]
@@ -63,26 +62,15 @@ export class GameFlowController {
       await this.delay(readCssMilliseconds("--duration-intro", 550), generation);
       if (!this.isCurrent(generation)) return;
     }
-    const pixelsPerMeter = visualPixelsPerMeter();
-    const restoreY = state.totalScore * 10 * pixelsPerMeter
-      + state.roundsCompleted * Math.round(window.innerHeight * .42);
-    const targetY = firstEntry
-      ? Math.max(190, restoreY + 190)
-      : this.viewport.cameraY + this.viewport.roundTravelDistance();
-
     this.transition("DESCENDING");
-    const moved = await this.viewport.moveCameraTo(
-      targetY,
-      firstEntry
-        ? readCssMilliseconds("--duration-first-drop", 1800)
-        : readCssMilliseconds("--duration-round-travel", 2200)
-    );
+    const moved = firstEntry
+      ? await this.viewport.moveCameraTo(
+        state.drillingDepthMeters,
+        readCssMilliseconds("--duration-first-drop", 1800)
+      )
+      : await this.delay(readCssMilliseconds("--duration-round-travel", 2200), generation);
     if (!moved || !this.isCurrent(generation)) return;
-    this.viewport.setQuestion(
-      state.currentQuestion,
-      Math.min(state.roundNumber, TOTAL_ROUNDS),
-      this.viewport.cameraY + this.viewport.questionAnchor
-    );
+    this.viewport.setQuestion(state.currentQuestion, Math.min(state.roundNumber, TOTAL_ROUNDS));
     await this.viewport.animateQuestionIn();
     if (!this.isCurrent(generation)) return;
     this.transition("PREVIEW");
@@ -111,6 +99,9 @@ export class GameFlowController {
         this.stopCountdown();
         this.answerDeadline = null;
         await this.handleAcceptedAnswer(result, answer, generation);
+      } else if (result.suggestedAnswer) {
+        this.transition("ANSWERING");
+        this.viewport.showAnswerSuggestion(answer, result.suggestedAnswer);
       } else {
         await this.handleRejectedAnswer(generation);
       }
@@ -143,15 +134,14 @@ export class GameFlowController {
     const metersDrilled = result.drillingDepthMeters - previousState.drillingDepthMeters;
     const highestRarity = isHighestRarity(pointsEarned);
     const intensity = Math.min(1, Math.max(.16, pointsEarned / maximumRarityScore()));
-    this.viewport.beginDrilling(answer, pointsEarned, intensity, result.metersPerPoint);
+    this.viewport.beginDrilling(answer, pointsEarned, intensity);
     this.viewport.animateScore(result, result);
 
     const startDepth = previousState.drillingDepthMeters;
     const targetDepth = result.drillingDepthMeters;
-    const visualDistance = metersDrilled * visualPixelsPerMeter();
     const duration = prefersReducedMotion() ? 0 : Math.min(2400, 700 + pointsEarned * 15);
     const moved = await this.viewport.moveCameraTo(
-      this.viewport.cameraY + visualDistance,
+      targetDepth,
       duration,
       (progress) => this.viewport.updateDescent(startDepth, targetDepth, progress)
     );
@@ -166,8 +156,8 @@ export class GameFlowController {
   async handleRejectedAnswer(generation) {
     this.transition("FEEDBACK");
     this.viewport.clearAnswer();
-    this.viewport.showFailure("NO VEIN · TRY AGAIN");
-    await this.delay(3600, generation);
+    this.viewport.showFailure();
+    await this.delay(520, generation);
     if (!this.isCurrent(generation)) return;
     this.viewport.clearAnswerMessage();
     this.transition("ANSWERING");

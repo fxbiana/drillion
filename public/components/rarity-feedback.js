@@ -1,16 +1,13 @@
 import { playMotion, prefersReducedMotion, readCssMilliseconds } from "../utils/motion.js";
-import { isHighestRarity, rarityForScore, rarityThresholds } from "../utils/rarity.js";
-import { visualPixelsPerMeter } from "../utils/visual-scale.js";
+import { isHighestRarity, rarityForScore } from "../utils/rarity.js";
 
-/** Renders the answer chip, rarity thresholds, landing banner, and next action. */
+/** Renders the answer chip, landing banner, and next action. */
 export class RarityFeedback {
-  constructor(markerLayer, chip, banner, nextWrap, nextButton) {
-    this.markerLayer = markerLayer;
+  constructor(chip, banner, nextWrap, nextButton) {
     this.chip = chip;
     this.banner = banner;
     this.nextWrap = nextWrap;
     this.nextButton = nextButton;
-    this.markers = [];
     this.nextHandler = null;
     this.onNextClick = () => this.nextHandler?.();
     this.nextButton.addEventListener("click", this.onNextClick);
@@ -21,43 +18,21 @@ export class RarityFeedback {
     return () => { this.nextHandler = null; };
   }
 
-  prepare(answerText, pointsEarned, chipWorldY, drillWorldY, metersPerPoint) {
+  prepare(answerText, pointsEarned) {
     const tier = rarityForScore(pointsEarned);
+    const highestRarity = isHighestRarity(pointsEarned);
     this.chip.textContent = `“${answerText.trim().toUpperCase()}”`;
-    this.chip.style.top = `${chipWorldY}px`;
     this.chip.style.setProperty("--rarity-color", `var(${tier.colorToken})`);
-    this.chip.classList.toggle("is-gold", isHighestRarity(pointsEarned));
+    this.chip.classList.toggle("is-gold", highestRarity);
     this.chip.hidden = false;
 
-    this.markerLayer.replaceChildren();
-    this.markers = rarityThresholds().map((threshold) => {
-      const marker = document.createElement("div");
-      const label = document.createElement("span");
-      marker.className = "mining-world__threshold is-visible";
-      const thresholdMeters = threshold.minimumScore * metersPerPoint;
-      const markerY = drillWorldY + thresholdMeters * visualPixelsPerMeter();
-      marker.style.top = `${markerY}px`;
-      marker.dataset.worldY = String(markerY);
-      label.className = "mining-world__threshold-label";
-      label.textContent = `${threshold.name} · ${thresholdMeters.toLocaleString("en-US")} m`;
-      marker.append(label);
-      this.markerLayer.append(marker);
-      return marker;
-    });
     this.banner.hidden = true;
     this.nextWrap.hidden = true;
-    return { tier, highestRarity: isHighestRarity(pointsEarned) };
+    return highestRarity;
   }
 
-  markPassed(drillWorldY) {
-    this.markers.forEach((marker) => {
-      if (drillWorldY >= Number(marker.dataset.worldY)) marker.classList.add("is-passed");
-    });
-  }
-
-  async revealBanner({ answerText, pointsEarned, metersDrilled, worldY }) {
+  async revealBanner({ answerText, pointsEarned, metersDrilled }) {
     const tier = rarityForScore(pointsEarned);
-    this.banner.style.top = `${worldY}px`;
     this.banner.style.setProperty("--rarity-color", `var(${tier.colorToken})`);
     this.banner.querySelector("#rarity-tier").textContent = tier.name;
     this.banner.querySelector("#rarity-answer").textContent = answerText.trim().toUpperCase();
@@ -102,8 +77,6 @@ export class RarityFeedback {
     this.banner.hidden = true;
     this.nextWrap.hidden = true;
     this.nextWrap.classList.remove("is-entering");
-    this.markerLayer.replaceChildren();
-    this.markers = [];
   }
 
   destroy() {

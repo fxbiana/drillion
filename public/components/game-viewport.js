@@ -2,16 +2,36 @@ import { AnswerDock } from "./answer-dock.js";
 import { CameraController } from "./camera-controller.js";
 import { DrillSprite } from "./drill-sprite.js";
 import { GameHUD } from "./game-hud.js";
+import { MAX_DEPTH, MiningScene } from "./mining-scene.js";
 import { ParticleSystem } from "./particle-system.js";
 import { QuestionCard } from "./question-card.js";
 import { RarityFeedback } from "./rarity-feedback.js";
+
+const SURFACE_VIEW_DEPTH = -100;
+
+const DIVE_RESULTS = [
+  { depth: MAX_DEPTH, headline: "YOU REACHED THE CORE",
+    encouragement: "That’s as deep as it goes." },
+  { depth: 6000, headline: "AT THE CORE’S EDGE",
+    encouragement: "You made it to the final stretch of the descent." },
+  { depth: 4100, headline: "INTO THE LOWER CRUST",
+    encouragement: "You pushed far enough to leave the upper mine behind." },
+  { depth: 2500, headline: "THROUGH SOLID BEDROCK",
+    encouragement: "You drilled through solid rock into the lower mine." },
+  { depth: 1000, headline: "INTO THE DEEP CAVERNS",
+    encouragement: "You found your way into the caverns beneath the mine." },
+  { depth: 10, headline: "BELOW THE SURFACE",
+    encouragement: "Every deep dive starts with breaking ground." },
+  { depth: 0, headline: "BACK AT BASE CAMP",
+    encouragement: "Your next dive is another chance to break ground." }
+];
 
 /** Composes gameplay rendering components within the fixed viewport. */
 export class GameViewport {
   constructor(root) {
     this.root = root;
-    this.worldElement = root.querySelector("#world-window");
-    this.camera = new CameraController(this.worldElement);
+    this.scene = new MiningScene(root.querySelector("#mining-scene"), SURFACE_VIEW_DEPTH);
+    this.camera = new CameraController((depth) => { this.scene.depth = depth; }, SURFACE_VIEW_DEPTH);
     this.question = new QuestionCard(
       root.querySelector("#question-card"),
       root.querySelector("#question-round"),
@@ -21,7 +41,6 @@ export class GameViewport {
     this.drill = new DrillSprite(root.querySelector("#drill-sprite"));
     this.particles = new ParticleSystem(root.querySelector("#particle-layer"));
     this.rarityFeedback = new RarityFeedback(
-      root.querySelector("#threshold-markers"),
       root.querySelector("#answer-chip"),
       root.querySelector("#rarity-banner"),
       root.querySelector("#next-round"),
@@ -55,12 +74,8 @@ export class GameViewport {
     this.failureTimeout = null;
   }
 
-  get cameraY() { return this.camera.position; }
-  get questionAnchor() { return Math.round(window.innerHeight * .28); }
-  roundTravelDistance() { return Math.round(window.innerHeight * .42); }
-  feedbackAnchor() { return Math.round(window.innerHeight * .44); }
-
   onAnswer(handler) { return this.answerDock.onSubmit(handler); }
+  showAnswerSuggestion(original, answer) { this.answerDock.showSuggestion(original, answer); }
   onNextRound(handler) { return this.rarityFeedback.onNext(handler); }
   onStartDive(handler) {
     this.startDiveButton.addEventListener("click", handler);
@@ -92,57 +107,32 @@ export class GameViewport {
     depthMeters = state.drillingDepthMeters,
     { updateScore = true } = {}
   ) {
+    this.startDiveButton.disabled = state.complete;
     this.hud.update(state, answerResult, { depthMeters, updateScore });
-    void depthMeters;
     this.renderHistory(state.answerHistory);
   }
 
   updateDescent(startDepth, endDepth, progress) {
     const depth = Math.round(startDepth + (endDepth - startDepth) * progress);
     this.hud.depth.update(depth);
-    void depth;
-    this.drill.setProgress(progress);
-    this.rarityFeedback.markPassed(this.cameraY + Math.round(window.innerHeight * .52));
+    this.drill.setDescent(progress);
   }
 
-  setQuestion(question, roundNumber, worldY) {
-    this.question.setQuestion(question, roundNumber, worldY);
+  setQuestion(question, roundNumber) {
+    this.question.setQuestion(question, roundNumber);
   }
 
   async animateQuestionIn() { await this.question.animateIn(); }
   async animateQuestionOut() { await this.question.animateOut(); }
 
-  moveCameraTo(worldY, duration, onProgress) {
-    void worldY;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion || duration <= 0) {
-      if (onProgress) onProgress(1, 0);
-      return Promise.resolve(true);
-    }
-
-    const startedAt = performance.now();
-    return new Promise((resolve) => {
-      const step = (now) => {
-        const progress = Math.min((now - startedAt) / duration, 1);
-        if (onProgress) onProgress(progress, progress);
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          resolve(true);
-        }
-      };
-      requestAnimationFrame(step);
-    });
+  moveCameraTo(depth, duration, onProgress) {
+    return this.camera.moveTo(depth, duration, onProgress);
   }
 
-  beginDrilling(answerText, pointsEarned, intensity, metersPerPoint) {
-    const viewportHeight = window.innerHeight;
-    const chipWorldY = this.cameraY + Math.round(viewportHeight * .28);
-    const drillWorldY = this.cameraY + Math.round(viewportHeight * .52);
-    const effects = this.rarityFeedback.prepare(answerText, pointsEarned, chipWorldY, drillWorldY, metersPerPoint);
-    this.drill.show(effects.highestRarity);
-    this.drill.start();
-    this.particles.start(intensity, effects.highestRarity);
+  beginDrilling(answerText, pointsEarned, intensity) {
+    const highestRarity = this.rarityFeedback.prepare(answerText, pointsEarned);
+    this.drill.start(highestRarity);
+    this.particles.start(intensity, highestRarity);
   }
 
   animateScore(state, answerResult) {
@@ -161,21 +151,23 @@ export class GameViewport {
     await this.rarityFeedback.revealBanner({
       answerText,
       pointsEarned,
-      metersDrilled,
-      worldY: this.cameraY + this.feedbackAnchor()
+      metersDrilled
     });
   }
 
   showNextButton(label) { this.rarityFeedback.showNext(label); }
   async exitRarityFeedback() { await this.rarityFeedback.exit(); }
-  clearAnswerEffects() { this.rarityFeedback.clear(); }
+  clearAnswerEffects() {
+    this.rarityFeedback.clear();
+    this.drill.reset();
+  }
 
   setCountdown(seconds) { this.answerDock.setCountdown(seconds); }
   clearAnswer() { this.answerDock.clearInput(); }
   setAnswerMessage(message) { this.answerDock.showMessage(message); }
   clearAnswerMessage() { this.answerDock.clearMessage(); }
 
-  showFailure(message) {
+  showFailure(message = "") {
     this.setAnswerMessage(message);
     this.screenFeedback.textContent = message;
     this.root.classList.remove("is-shaking");
@@ -195,22 +187,30 @@ export class GameViewport {
   }
 
   showComplete(state) {
+    const depth = state.drillingDepthMeters;
+    const result = DIVE_RESULTS.find(tier => depth >= tier.depth);
     this.question.hide();
-    this.completePanel.hidden = false;
     this.completePanel.querySelector(".complete-panel__eyebrow").textContent =
       state.exhausted ? "NO ELIGIBLE QUESTIONS REMAIN" : "DIVE COMPLETE";
+    this.completePanel.querySelector("h1").textContent = result.headline;
     this.completePanel.querySelector("#complete-score").textContent =
-      `${state.totalScore.toLocaleString("en-US")} POINTS Â· ${state.drillingDepthMeters.toLocaleString("en-US")} METERS DEEP`;
+      `${depth.toLocaleString("en-US")} METERS DEEP · ${state.totalScore.toLocaleString("en-US")} POINTS`;
+    this.completePanel.querySelector("#complete-outcome").textContent =
+      depth >= MAX_DEPTH ? "You reached the bottom." : "You didn’t reach the bottom.";
+    this.completePanel.querySelector("#complete-encouragement").textContent = result.encouragement;
+    this.completePanel.hidden = false;
   }
 
   resetForRestart() {
+    this.startDiveButton.disabled = true;
     this.question.hide();
-    this.rarityFeedback.clear();
-    this.drill.reset();
+    this.clearAnswerEffects();
+    if (this.failureTimeout !== null) window.clearTimeout(this.failureTimeout);
+    this.failureTimeout = null;
+    this.root.classList.remove("is-shaking");
     this.particles.stop();
     this.particles.clear();
-    void 0;
-    this.camera.setPosition(0);
+    this.camera.setPosition(SURFACE_VIEW_DEPTH);
     this.historyPanel.hidden = true;
     this.historyToggle.setAttribute("aria-expanded", "false");
     this.completePanel.hidden = true;
@@ -230,7 +230,7 @@ export class GameViewport {
     }
     answerHistory.forEach((record, index) => {
       const item = document.createElement("li");
-      item.append(`R${index + 1} Â· ${record.answerText} `);
+      item.append(`R${index + 1} · ${record.answerText} `);
       const points = document.createElement("span");
       points.className = "history-panel__points";
       points.textContent = `+${record.metersDrilled} m`;
@@ -254,6 +254,7 @@ export class GameViewport {
     this.question.hide();
     this.hud.destroy();
     this.camera.destroy();
+    this.scene.destroy();
     this.particles.destroy();
   }
 }

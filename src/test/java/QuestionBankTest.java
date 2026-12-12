@@ -94,7 +94,7 @@ public class QuestionBankTest {
     }
 
     @Test
-    public void questionBankLooksUpScoresAndWholePhraseMatches() {
+    public void questionBankLooksUpScoresAndWordMatches() {
         QuestionBank bank = makeBank();
 
         assertEquals("Choose a route", bank.getQuestion(1).getText());
@@ -102,11 +102,47 @@ public class QuestionBankTest {
         assertFalse(bank.isAcceptedAnswer(1, "unknown"));
         assertFalse(bank.isAcceptedAnswer(99, "branch a"));
         assertEquals(10, bank.getRarityScore(1, "Branch A"));
-        assertEquals(Set.of(2), bank.getMatchingQuestionIds("branch a"));
+        assertEquals(Set.of(1, 2), bank.getMatchingQuestionIds("branch a"));
         assertThrows(UnsupportedOperationException.class,
                 () -> bank.getMatchingQuestionIds("branch a").clear());
         assertEquals(11, bank.getRarityScore(2, "Continue"));
         assertEquals(12, bank.getRarityScore(3, "Continue"));
+    }
+
+    @Test
+    public void questionBankMatchesEitherWordAndCountsSharedPromptsOnce() {
+        Map<Integer, QuestionNode> questions = sevenRoundQuestions();
+        questions.put(1, new QuestionNode(1, "Name an aquatic sport.",
+                Map.of("Water Polo", answer("Water Polo", 20))));
+        for (int id = 2; id <= 5; id++) {
+            String prompt = switch (id) {
+                case 2 -> "Name a player who competed in water polo.";
+                case 3 -> "Name a body of water in Europe.";
+                case 4 -> "Name a piece of equipment used in horseback polo.";
+                default -> "Name a waterproof item with a polonaise pattern.";
+            };
+            String accepted = switch (id) {
+                case 2 -> "Water Polo athlete";
+                case 3 -> "Water buffalo";
+                case 4 -> "Polo saddle";
+                default -> "Waterproof polonaise";
+            };
+            questions.put(id, new QuestionNode(id, prompt,
+                    Map.of(accepted, answer(accepted, 10))));
+        }
+
+        QuestionBank bank = new QuestionBank(questions);
+        assertEquals(Set.of(1, 2, 3, 4), bank.getMatchingQuestionIds(" WATER POLO "));
+        assertFalse(bank.isAcceptedAnswer(1, "water"));
+    }
+
+    @Test
+    public void branchKeywordsKeepInternalApostrophes() {
+        assertEquals(Set.of("women's", "art", "movement"),
+                QuestionBank.branchKeywords("Women's Art Movement"));
+        assertEquals(Set.of("women's", "art", "movement"),
+                QuestionBank.branchKeywords("Women\u2019s Art Movement"));
+        assertEquals(Set.of("women"), QuestionBank.branchKeywords("'Women'"));
     }
 
     @Test
@@ -153,35 +189,89 @@ public class QuestionBankTest {
     @Test
     public void defaultCatalogPreservesAuthoredScoresAndMatches() throws IOException {
         QuestionBank bank = QuestionBankLoader.loadDefault();
-        assertEquals(45, bank.getRarityScore(2, "Subaru"));
-        assertEquals(90, bank.getRarityScore(6, "Scott Joplin"));
-        assertTrue(bank.getMatchingQuestionIds(" JAPAN ").containsAll(Set.of(2, 8, 19)));
-        bank.validateMinimumMatches(1);
-        assertFalse(bank.isAcceptedAnswer(2, "Japan"));
+        assertEquals(15, bank.getRarityScore(101, "Subaru"));
+        assertEquals(60, bank.getRarityScore(11, "Scott Joplin"));
+        assertTrue(bank.getMatchingQuestionIds(" SCIENCE FICTION ").contains(21));
+        assertTrue(bank.isAcceptedAnswer(101, "Toyota"));
+        assertFalse(bank.isAcceptedAnswer(101, "Japan"));
+    }
+
+    @Test
+    public void bundledCatalogAcceptsCommonAnswersAcrossSubjects() throws IOException {
+        QuestionBank bank = QuestionBankLoader.loadDefault();
+        assertTrue(bank.isAcceptedAnswer(18, "  RAP "));
+        assertEquals(bank.getRarityScore(18, "Hip hop"), bank.getRarityScore(18, "Hip-hop"));
+        assertEquals(bank.getRarityScore(18, "R&B"), bank.getRarityScore(18, "Rhythm and blues"));
+        assertTrue(bank.isAcceptedAnswer(9, "Toy Story"));
+        assertTrue(bank.isAcceptedAnswer(43, "Pickleball"));
+        assertTrue(bank.isAcceptedAnswer(47, "Basketball"));
+        assertTrue(bank.isAcceptedAnswer(52, "Dolphin"));
+        assertTrue(bank.isAcceptedAnswer(90, "Red Sea"));
+        assertFalse(bank.isAcceptedAnswer(1, "By subject"));
+    }
+
+    @Test
+    public void bundledQuestionsAreStandaloneAndExcludeUnMemberPrompts() throws IOException {
+        QuestionBank bank = QuestionBankLoader.loadDefault();
+        assertEquals(120, bank.getQuestionIds().size());
+        assertEquals(bank.getQuestionIds(), bank.getFallbackQuestionIds());
+        Map<String, Integer> categories = new HashMap<>();
+        for (int id = 1; id <= 120; id++) {
+            assertTrue(bank.getQuestionIds().contains(id));
+        }
+        for (int id : bank.getQuestionIds()) {
+            QuestionNode question = bank.getQuestion(id);
+            categories.merge(question.getGroup(), 1, Integer::sum);
+            for (String answer : question.getAcceptedAnswers()) {
+                assertTrue(bank.getQuestionIds().containsAll(
+                        question.getAnswer(answer).getFollowUpQuestionIds()));
+            }
+        }
+        assertEquals(Set.of("film-tv", "music", "books-theater", "food-cooking", "sports-games",
+                "animals-nature", "space", "history-mythology", "geography", "art-design",
+                "technology-transport", "language"), categories.keySet());
+        for (int count : categories.values()) {
+            assertEquals(10, count);
+        }
+        for (int id : bank.getQuestionIds()) {
+            QuestionNode question = bank.getQuestion(id);
+            assertTrue(question.getText().startsWith("Name "));
+            assertFalse(question.getText().contains("ignoring accents"));
+            assertFalse(question.getText().contains("whose name contains"));
+            assertFalse(question.getText().startsWith("Name a UN member country"));
+            assertFalse(question.getText().startsWith("Name a United Nations member country"));
+            assertFalse(question.getGroup().startsWith("number-"));
+            assertFalse(question.getGroup().startsWith("calendar-"));
+        }
+    }
+
+    @Test
+    public void answerLinksRejectUnknownAndSelfTargets() {
+        Map<Integer, QuestionNode> questions = sevenRoundQuestions();
+        for (int invalidTarget : new int[]{1, 99}) {
+            questions.put(1, new QuestionNode(1, "Name an answer.",
+                    Map.of("Example", new AnswerNode("Example", 10, Set.of(invalidTarget)))));
+            assertThrows(IllegalArgumentException.class, () -> new QuestionBank(questions));
+        }
     }
 
     @Test
     public void defaultQuestionDataIncludesDifferentRarityChoices() throws IOException {
         QuestionBank bank = QuestionBankLoader.loadDefault();
 
-        assertEquals(85, bank.getRarityScore(1, "Tuvalu"));
-        assertEquals(10, bank.getRarityScore(2, "Toyota"));
-        assertEquals(90, bank.getRarityScore(3, "Reticulum"));
+        assertEquals(10, bank.getRarityScore(101, "Toyota"));
+        assertEquals(85, bank.getRarityScore(61, "Reticulum"));
     }
 
     @Test
-    public void geographyPilotUsesMembershipAndPerQuestionRarity() throws IOException {
+    public void languageNamesAndAliasesHaveTheSameScore() throws IOException {
         QuestionBank bank = QuestionBankLoader.loadDefault();
 
-        assertEquals(193, bank.getQuestion(1).getAcceptedAnswers().size());
-        assertEquals(100, bank.getRarityScore(1, "Sao Tome and Principe"));
-        assertEquals(85, bank.getRarityScore(11, "Sao Tome and Principe"));
-        assertFalse(bank.isAcceptedAnswer(19, "Japan"));
-        assertTrue(bank.isAcceptedAnswer(19, "South Korea"));
-        assertTrue(bank.isAcceptedAnswer(14, "Mexico"));
-        assertFalse(bank.isAcceptedAnswer(14, "Canada"));
-        assertTrue(bank.isAcceptedAnswer(27, "Tuvalu"));
-        assertFalse(bank.isAcceptedAnswer(27, "Australia"));
+        QuestionNode languages = bank.getQuestion(111);
+        AnswerNode spanish = languages.getAnswer("Spanish");
+        AnswerNode alternate = languages.getAnswer("Espa\u00f1ol");
+        assertEquals(spanish.getRarityScore(), alternate.getRarityScore());
+        assertEquals(spanish.getFollowUpQuestionIds(), alternate.getFollowUpQuestionIds());
     }
 
     @Test
@@ -205,7 +295,7 @@ public class QuestionBankTest {
         Map<Integer, QuestionNode> questions = new HashMap<>();
         questions.put(1, question(1,
                 answer("Branch A", 10), answer("Branch B", 30)));
-        questions.put(2, question(2, answer("Continue", 11)));
+        questions.put(2, question(2, answer("Continue", 11), answer("Branch Line", 16)));
         questions.put(3, question(3, answer("Continue", 12)));
         questions.put(4, question(4, answer("Continue", 14)));
         questions.put(5, question(5, answer("Continue", 15)));
@@ -224,7 +314,7 @@ public class QuestionBankTest {
         String prompt = switch (id) {
             case 1 -> "Choose a route";
             case 2 -> "What follows Branch A?";
-            case 3 -> "What follows Branch AB?";
+            case 3 -> "What follows Branching AB?";
             default -> "Question " + id;
         };
         return new QuestionNode(id, prompt, answerMap);

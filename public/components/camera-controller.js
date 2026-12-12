@@ -1,27 +1,21 @@
 import { prefersReducedMotion } from "../utils/motion.js";
 
-/** Moves the underground world upward while the camera advances downward. */
+/** Interpolates the camera depth in meters. */
 export class CameraController {
-  constructor(worldElement) {
-    this.worldElement = worldElement;
-    this.worldY = 0;
+  constructor(renderDepth, surfaceViewDepth) {
+    this.renderDepth = renderDepth;
+    this.depth = surfaceViewDepth;
     this.activeMove = null;
-    this.applyTransform();
+    this.renderDepth(this.depth);
   }
 
-  get position() { return this.worldY; }
-
-  moveBy(distance, duration, onProgress = () => {}) {
-    return this.moveTo(this.worldY + distance, duration, onProgress);
-  }
-
-  moveTo(targetY, duration, onProgress = () => {}) {
+  moveTo(targetDepth, duration, onProgress = () => {}) {
     this.cancel();
-    const startY = this.worldY;
-    if (prefersReducedMotion() || duration <= 0 || targetY === startY) {
-      this.worldY = targetY;
-      this.applyTransform();
-      onProgress(1, this.worldY);
+    const startDepth = this.depth;
+    if (prefersReducedMotion() || duration <= 0 || targetDepth === startDepth) {
+      this.depth = targetDepth;
+      this.renderDepth(this.depth);
+      onProgress(1);
       return Promise.resolve(true);
     }
 
@@ -33,9 +27,9 @@ export class CameraController {
         if (this.activeMove !== move) return;
         const progress = Math.min((now - startedAt) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        this.worldY = startY + (targetY - startY) * eased;
-        this.applyTransform();
-        onProgress(progress, this.worldY);
+        this.depth = startDepth + (targetDepth - startDepth) * eased;
+        this.renderDepth(this.depth);
+        onProgress(eased);
         if (progress < 1) {
           move.frameId = requestAnimationFrame(step);
         } else {
@@ -47,14 +41,10 @@ export class CameraController {
     });
   }
 
-  setPosition(worldY) {
+  setPosition(depth) {
     this.cancel();
-    this.worldY = worldY;
-    this.applyTransform();
-  }
-
-  applyTransform() {
-    this.worldElement.style.transform = `translate3d(0, ${-this.worldY}px, 0)`;
+    this.depth = depth;
+    this.renderDepth(this.depth);
   }
 
   cancel() {

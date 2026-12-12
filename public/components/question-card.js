@@ -1,6 +1,6 @@
 import { playMotion, prefersReducedMotion, readCssMilliseconds } from "../utils/motion.js";
 
-/** Owns the one active question card rendered in the moving underground world. */
+/** Owns the one active question card shown over the mining scene. */
 export class QuestionCard {
   constructor(root, roundElement, promptElement) {
     this.root = root;
@@ -9,11 +9,10 @@ export class QuestionCard {
     this.animationToken = 0;
   }
 
-  setQuestion(question, roundNumber, worldY) {
+  setQuestion(question, roundNumber) {
     this.cancelMotion();
     this.animationToken += 1;
     this.root.hidden = false;
-    void worldY;
     this.roundElement.textContent = `ROUND ${roundNumber} OF 7`;
     this.promptElement.textContent = question.text;
   }

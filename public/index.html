@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#120B08">
   <title>Drillion</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/components/game-hud.css">
   <link rel="stylesheet" href="/components/depth-counter.css">
@@ -23,34 +20,36 @@
 </head>
 <body>
   <div class="game-viewport" id="game-viewport" data-phase="INTRO">
-    <header class="game-header" aria-label="Drillion controls">
+    <header class="game-header">
       <a class="game-header__wordmark" href="/" aria-label="Drillion home">DRILLION</a>
-      <div class="game-header__actions">
-        <button class="game-header__button" id="history-toggle" type="button"
-                aria-expanded="false" aria-controls="answer-history">LOG</button>
-        <button class="game-header__button" id="restart-button" type="button">RESTART</button>
-      </div>
     </header>
 
     <section class="game-hud" id="game-hud" aria-label="Game status" aria-hidden="true">
-      <div class="game-hud__panel game-hud__depth" aria-label="Drilling depth">
+      <div class="hud-panel game-hud__panel game-hud__depth" aria-label="Drilling depth">
         <span class="game-hud__panel-label">DEPTH</span>
         <div class="depth-counter__reading">
           <span id="hud-depth-value">0</span><span class="depth-counter__unit">m</span>
         </div>
       </div>
-      <div class="progress-indicator" aria-label="Round progress">
-        <ol class="progress-indicator__squares" id="hud-progress-squares"></ol>
-        <p class="progress-indicator__prompt" id="hud-prompt-label">ROUND 1 OF 7</p>
+      <div class="game-hud__round">
+        <button class="game-hud__button" id="history-toggle" type="button"
+                aria-expanded="false" aria-controls="answer-history">LOG</button>
+        <div class="progress-indicator" aria-label="Round progress">
+          <ol class="progress-indicator__squares" id="hud-progress-squares"></ol>
+          <p class="progress-indicator__prompt" id="hud-prompt-label">ROUND 1 OF 7</p>
+        </div>
+        <button class="game-hud__button" id="restart-button" type="button">RESTART</button>
       </div>
-      <div class="game-hud__panel game-hud__score" aria-label="Total score">
+      <div class="hud-panel game-hud__panel game-hud__score" aria-label="Total score">
         <span class="game-hud__panel-label">SCORE</span>
         <span class="score-counter__value" id="hud-score-value">0</span>
       </div>
     </section>
 
-    <div class="world-window" id="world-window" aria-hidden="true"></div>
-    <article class="question-card" id="question-card" aria-live="polite" hidden>
+    <div class="world-window" aria-hidden="true">
+      <canvas class="mining-scene" id="mining-scene"></canvas>
+    </div>
+    <article class="hud-panel question-card" id="question-card" aria-live="polite" hidden>
       <p class="question-card__round" id="question-round">ROUND 1 OF 7</p>
       <h1 class="question-card__prompt" id="question-text"></h1>
       <p class="question-card__hint">FIND THE DEEP CUT</p>
@@ -62,28 +61,37 @@
       <p class="rarity-banner__stats" id="rarity-stats"></p>
       <p class="rarity-banner__description" id="rarity-description"></p>
     </section>
-    <div id="threshold-markers" aria-hidden="true"></div>
 
     <div class="drill-sprite" id="drill-sprite" aria-hidden="true">
       <span class="drill-sprite__body"></span>
-      <span class="drill-sprite__bit"></span>
+      <span class="drill-sprite__effect"></span>
     </div>
     <div class="particle-layer" id="particle-layer" aria-hidden="true"></div>
 
     <div class="intro-panel" id="intro-panel" aria-live="polite">
-      <h1>DRILLION</h1>
-      <p>THE UNDERGROUND TRIVIA EXPEDITION</p>
-      <button class="intro-panel__button" id="start-dive-button" type="button">▶ START DRILLING ◀</button>
-      <p class="intro-panel__eyebrow">CLASSIC GOLD RUSH</p>
+      <div class="intro-panel__title">
+        <h1>DRILLION</h1>
+        <p>THE UNDERGROUND TRIVIA EXPEDITION</p>
+      </div>
+      <div class="intro-panel__actions">
+        <button class="intro-panel__button" id="start-dive-button" type="button" disabled>
+          START DRILLING<span aria-hidden="true">▼</span>
+        </button>
+        <p class="intro-panel__eyebrow">CLASSIC GOLD RUSH</p>
+      </div>
     </div>
 
     <div class="screen-feedback" id="screen-feedback" role="status" aria-live="polite"></div>
 
     <form class="answer-dock" id="answer-form" autocomplete="off">
-      <div class="answer-dock__inner">
+      <div class="hud-panel answer-dock__inner">
         <label class="answer-dock__label" for="answer-input">
           YOUR ANSWER <span class="answer-dock__timer" id="answer-timer">25</span>
         </label>
+        <div class="answer-dock__suggestion" id="answer-suggestion" role="status" hidden>
+          <span id="suggested-answer"></span>
+          <small>submit again to confirm · or edit</small>
+        </div>
         <div class="answer-dock__row">
           <input class="answer-dock__input" id="answer-input" name="answer" type="text"
                  maxlength="100" placeholder="Type an answer" required disabled>
@@ -104,8 +112,12 @@
 
     <section class="complete-panel" id="complete-panel" aria-live="polite" hidden>
       <p class="complete-panel__eyebrow">DIVE COMPLETE</p>
-      <h1>YOU REACHED THE BOTTOM</h1>
+      <h1></h1>
       <p class="complete-panel__score" id="complete-score"></p>
+      <div class="complete-panel__message">
+        <p id="complete-outcome"></p>
+        <p id="complete-encouragement"></p>
+      </div>
       <button class="next-round__button" id="play-again-button" type="button">DRILL AGAIN</button>
     </section>
   </div>

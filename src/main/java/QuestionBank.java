@@ -2,7 +2,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.HashSet;
-import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -10,29 +9,39 @@ import java.util.regex.Pattern;
 /**
  * An immutable bank of questions and their accepted answers.
  *
+ * <p>Abstract state: a catalog of categorized trivia questions, their answers,
+ * rarity scores, follow-up links, and eligible opening and fallback questions.
+ *
  * <p>AF: questions maps IDs to prompts and answers, fallbackQuestionIds lists
- * generic opening and fallback prompts, and matches indexes prompts by keyword.
+ * generic opening and fallback prompts, and matches maps each accepted answer
+ * to questions with an accepted answer containing any of its words.
+ * groupFollowUps indexes prompts by source group.
  * RI: The bank has at least seven questions, all IDs match their questions,
  * the fallback pool is nonempty and all its IDs exist, and the index contains
- * only matching question IDs.
+ * only valid question IDs. Group links refer to known groups and direct answer
+ * links refer to another question in the bank.
  * Representation exposure: The constructor copies its map. Its values and
  * the sets returned by this class are immutable.
  */
 public final class QuestionBank {
 
-    /** Number of correct answers in a complete game. */
+    /** Number of rounds in a complete game. */
     public static final int GAME_LENGTH = 7;
 
     /** All questions, indexed by their IDs. */
     private final Map<Integer, QuestionNode> questions;
 
     private static final String WORD = "[\\p{L}\\p{M}\\p{N}_]";
-    private static final Pattern TOKEN = Pattern.compile(WORD + "+|[^\\s]");
+    private static final Pattern WHOLE_WORD = Pattern.compile(WORD + "+(?:'" + WORD + "+)*");
+    private static final Set<String> COMMON_WORDS = Set.of(
+            "a", "an", "and", "as", "at", "by", "for", "from", "i", "in",
+            "into", "of", "on", "or", "the", "to", "with");
     private final Map<String, Set<Integer>> matches;
     private final Set<Integer> fallbackQuestionIds;
+    private final Map<String, Set<Integer>> groupFollowUps;
 
     /**
-     * Creates a bank whose questions are all eligible as fallback prompts.
+     * Creates a bank whose questions are eligible as fallback prompts.
      *
      * @param questions map from question IDs to immutable questions
      * @throws IllegalArgumentException if the bank has fewer than seven
@@ -78,7 +87,17 @@ public final class QuestionBank {
         this.fallbackQuestionIds = Set.copyOf(fallbackQuestionIds);
         this.questions = Collections.unmodifiableMap(copiedQuestions);
 
+        for (QuestionNode question : this.questions.values()) {
+            for (String answer : question.getAcceptedAnswers()) {
+                Set<Integer> targets = question.getAnswer(answer).getFollowUpQuestionIds();
+                if (targets.contains(question.getId()) || !this.questions.keySet().containsAll(targets)) {
+                    throw new IllegalArgumentException("invalid follow-up for question "
+                            + question.getId() + " and answer " + answer);
+                }
+            }
+        }
         matches = indexMatches();
+        groupFollowUps = indexGroupFollowUps();
         checkRep();
     }
 
@@ -90,6 +109,7 @@ public final class QuestionBank {
      * @throws IllegalArgumentException if the ID is not in this bank
      */
     public QuestionNode getQuestion(int questionId) {
+        checkRep();
         QuestionNode question = questions.get(questionId);
         if (question == null) {
             throw new IllegalArgumentException("unknown question ID: " + questionId);
@@ -99,7 +119,7 @@ public final class QuestionBank {
 
     /**
      * Reports whether the given question accepts the submitted answer.
-     * Answer matching trims surrounding whitespace and ignores capitalization.
+     * Answer matching trims whitespace and ignores capitalization and Latin accents.
      *
      * @param questionId ID of the question
      * @param answer submitted answer text
@@ -107,6 +127,7 @@ public final class QuestionBank {
      *         unknown question ID or an unrecognized, null, or blank answer
      */
     public boolean isAcceptedAnswer(int questionId, String answer) {
+        checkRep();
         QuestionNode question = questions.get(questionId);
         return question != null && question.accepts(answer);
     }
@@ -130,6 +151,7 @@ public final class QuestionBank {
      * @return the immutable set of IDs
      */
     public Set<Integer> getQuestionIds() {
+        checkRep();
         return questions.keySet();
     }
 
@@ -139,17 +161,56 @@ public final class QuestionBank {
      * @return an immutable set of fallback question IDs
      */
     public Set<Integer> getFallbackQuestionIds() {
+        checkRep();
         return fallbackQuestionIds;
     }
 
     /**
-     * Returns the IDs of prompts containing a whole accepted word or phrase.
+     * Returns questions whose answer pools share a whole word with the accepted answer,
+     * excluding common words.
      *
      * @param keyword accepted answer text, ignoring case and surrounding whitespace
      * @return immutable matching IDs, or an empty set if none match
      */
     public Set<Integer> getMatchingQuestionIds(String keyword) {
+        checkRep();
         return keyword == null ? Set.of() : matches.getOrDefault(normalize(keyword), Set.of());
+    }
+
+    /**
+     * Returns direct follow-ups and candidates linked by group or answer words.
+     *
+     * @param questionId ID of the source question
+     * @param answer accepted answer to that question
+     * @return immutable candidate question IDs
+     * @throws IllegalArgumentException if the question ID is unknown
+     */
+    public Set<Integer> getFollowUpQuestionIds(int questionId, String answer) {
+        QuestionNode question = getQuestion(questionId);
+        if (!question.accepts(answer)) {
+            return Set.of();
+        }
+        Set<Integer> candidates = new HashSet<>(getMatchingQuestionIds(answer));
+        candidates.addAll(question.getAnswer(answer).getFollowUpQuestionIds());
+        candidates.addAll(groupFollowUps.getOrDefault(question.getGroup(), Set.of()));
+        return Set.copyOf(candidates);
+    }
+
+    /** Indexes follow-up prompts by the groups that can lead to them. */
+    private Map<String, Set<Integer>> indexGroupFollowUps() {
+        Set<String> groups = new HashSet<>();
+        questions.values().forEach(question -> groups.add(question.getGroup()));
+        Map<String, Set<Integer>> byGroup = new HashMap<>();
+        for (QuestionNode question : questions.values()) {
+            for (String source : question.getSourceGroups()) {
+                if (!groups.contains(source)) {
+                    throw new IllegalArgumentException("unknown source group: " + source);
+                }
+                byGroup.computeIfAbsent(source, ignored -> new HashSet<>()).add(question.getId());
+            }
+        }
+        byGroup.replaceAll((source, ids) -> Set.copyOf(ids));
+        return Map.copyOf(byGroup);
     }
 
     /**
@@ -159,12 +220,13 @@ public final class QuestionBank {
      * @throws IllegalArgumentException if the minimum is below one or any answer falls short
      */
     public void validateMinimumMatches(int minimum) {
+        checkRep();
         if (minimum < 1) {
             throw new IllegalArgumentException("minimumMatchingPrompts must be positive");
         }
         for (QuestionNode question : questions.values()) {
             for (String keyword : question.getAcceptedAnswers()) {
-                Set<Integer> ids = getMatchingQuestionIds(keyword);
+                Set<Integer> ids = getFollowUpQuestionIds(question.getId(), keyword);
                 int followUps = ids.size() - (ids.contains(question.getId()) ? 1 : 0);
                 if (followUps < minimum) {
                     throw new IllegalArgumentException("answer '" + keyword + "' on question "
@@ -175,52 +237,55 @@ public final class QuestionBank {
         }
     }
 
-    /** Indexes matches by looking up only keywords whose first token occurs in a prompt. */
+    /** Builds each answer's follow-ups from whole-word matches. */
     private Map<String, Set<Integer>> indexMatches() {
-        Map<String, Set<String>> byFirstToken = new HashMap<>();
-        Map<String, Pattern> patterns = new HashMap<>();
+        Map<String, Set<String>> keywordsByAnswer = new HashMap<>();
         for (QuestionNode question : questions.values()) {
             for (String answer : question.getAcceptedAnswers()) {
-                String keyword = normalize(answer);
-                if (patterns.containsKey(keyword)) {
-                    continue;
-                }
-                Matcher first = TOKEN.matcher(keyword);
-                if (first.find()) {
-                    byFirstToken.computeIfAbsent(first.group(), ignored -> new HashSet<>()).add(keyword);
-                    patterns.put(keyword, Pattern.compile("(?<!" + WORD + ")"
-                            + Pattern.quote(keyword) + "(?!" + WORD + ")"));
-                }
+                keywordsByAnswer.computeIfAbsent(normalize(answer), QuestionBank::branchKeywords);
             }
         }
+
         Map<String, Set<Integer>> index = new HashMap<>();
         for (QuestionNode question : questions.values()) {
-            String prompt = normalize(question.getText());
-            Matcher token = TOKEN.matcher(prompt);
-            Set<String> candidates = new HashSet<>();
-            while (token.find()) {
-                candidates.addAll(byFirstToken.getOrDefault(token.group(), Set.of()));
-            }
-            for (String keyword : candidates) {
-                if (patterns.get(keyword).matcher(prompt).find()) {
-                    index.computeIfAbsent(keyword, ignored -> new HashSet<>()).add(question.getId());
+            for (String answer : question.getAcceptedAnswers()) {
+                for (String word : keywordsByAnswer.get(answer)) {
+                    index.computeIfAbsent(word, ignored -> new HashSet<>()).add(question.getId());
                 }
             }
         }
-        index.replaceAll((keyword, ids) -> Set.copyOf(ids));
-        return Map.copyOf(index);
+
+        Map<String, Set<Integer>> matchesByAnswer = new HashMap<>();
+        keywordsByAnswer.forEach((answer, keywords) -> {
+            Set<Integer> ids = new HashSet<>();
+            for (String keyword : keywords) {
+                ids.addAll(index.getOrDefault(keyword, Set.of()));
+            }
+            matchesByAnswer.put(answer, Set.copyOf(ids));
+        });
+        return Map.copyOf(matchesByAnswer);
+    }
+
+    /** Returns the distinct words in a normalized answer. */
+    static Set<String> branchKeywords(String answer) {
+        Set<String> keywords = new HashSet<>();
+        Matcher word = WHOLE_WORD.matcher(normalize(answer).replace('\u2019', '\''));
+        while (word.find()) {
+            if (!COMMON_WORDS.contains(word.group())) {
+                keywords.add(word.group());
+            }
+        }
+        return keywords;
     }
 
     private static String normalize(String text) {
-        return text.trim().toLowerCase(Locale.ROOT);
+        return QuestionNode.normalizeAnswer(text);
     }
 
-    /** Checks the representation invariant. */
+    /** Checks structural invariants. The constructor validates all immutable links. */
     private void checkRep() {
-        assert questions.size() >= GAME_LENGTH;
-        assert !fallbackQuestionIds.isEmpty() && questions.keySet().containsAll(fallbackQuestionIds);
-        for (Set<Integer> ids : matches.values()) {
-            assert questions.keySet().containsAll(ids);
-        }
+        assert questions != null && questions.size() >= GAME_LENGTH;
+        assert fallbackQuestionIds != null && !fallbackQuestionIds.isEmpty();
+        assert matches != null && groupFollowUps != null;
     }
 }

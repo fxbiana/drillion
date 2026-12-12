@@ -1,296 +1,121 @@
-question_id,prompt,fallback
-1,Name a United Nations member country.,false
-2,Name a car manufacturer headquartered in Japan.,false
-3,Name a constellation.,true
-4,Name someone from Greek mythology.,true
-5,Name an aviation pioneer.,true
-6,Name a Texas-born musician.,true
-7,Name a piece of ragtime music.,true
-8,Name a car manufacturer headquartered outside Japan.,false
-9,"Besides Egypt, name a country in North Africa.",false
-10,"Besides Kenya and Ethiopia, name a country in East Africa.",false
-11,"Besides Cameroon and the Democratic Republic of the Congo, name a country in Central Africa.",false
-12,"Besides South Africa, name a country in Southern Africa.",false
-13,"Besides Nigeria and Ghana, name a country in West Africa.",false
-14,"Besides Canada and the United States, name a country in the Americas.",false
-15,"Besides Mexico and Costa Rica, name a country in Central America.",false
-16,"Besides Cuba and Jamaica, name a country in the Caribbean.",false
-17,"Besides Brazil and Argentina, name a country in South America.",false
-18,"Besides Kazakhstan, name a country in Central Asia.",false
-19,"Besides Japan, name a country in East Asia.",false
-20,"Besides Thailand and Vietnam, name a country in Southeast Asia.",false
-21,"Besides India and Pakistan, name a country in South Asia.",false
-22,"Besides Saudi Arabia and Turkey, name a country in West Asia.",false
-23,"Besides Russia and Poland, name a country in Eastern Europe.",false
-24,"Besides the United Kingdom and Ireland, name a country in Northern Europe.",false
-25,"Besides Italy and Spain, name a country in Southern Europe.",false
-26,"Besides France and Germany, name a country in Western Europe.",false
-27,"Besides Australia and New Zealand, name a country in Oceania.",false
-28,Name a country in Melanesia.,true
-29,"Besides the Federated States of Micronesia, name a country in Micronesia.",false
-30,Name a country in Polynesia.,true
-31,"Besides Egypt, Kenya, Nigeria, South Africa, and Morocco, name a country in Africa.",false
-32,"Besides China, India, Thailand, Saudi Arabia, and Kazakhstan, name a country in Asia.",false
-33,"Besides France, Italy, Poland, the United Kingdom, and Germany, name a country in Europe.",false
-34,Name one of the eight planets.,true
-35,Name a 31-day month.,true
-36,Name a type of chess piece.,true
-37,Name an instrument used in a string quartet.,true
-38,"Other than Egypt, name a country in North Africa.",false
-39,"Other than Morocco, name a country in North Africa.",false
-40,"Other than Algeria, name a country in North Africa.",false
-41,"Other than Tunisia, name a country in North Africa.",false
-42,"Other than Libya, name a country in North Africa.",false
-43,"Other than Sudan, name a country in North Africa.",false
-44,"Other than Kenya, name a country in East Africa.",false
-45,"Other than Ethiopia, name a country in East Africa.",false
-46,"Other than Tanzania, name a country in East Africa.",false
-47,"Other than Uganda, name a country in East Africa.",false
-48,"Other than Madagascar, name a country in East Africa.",false
-49,"Other than Zimbabwe, name a country in East Africa.",false
-50,"Other than Rwanda, name a country in East Africa.",false
-51,"Other than Somalia, name a country in East Africa.",false
-52,"Other than Mozambique, name a country in East Africa.",false
-53,"Other than Zambia, name a country in East Africa.",false
-54,"Other than Malawi, name a country in East Africa.",false
-55,"Other than South Sudan, name a country in East Africa.",false
-56,"Other than Eritrea, name a country in East Africa.",false
-57,"Other than Burundi, name a country in East Africa.",false
-58,"Other than Mauritius, name a country in East Africa.",false
-59,"Other than Seychelles, name a country in East Africa.",false
-60,"Other than Djibouti, name a country in East Africa.",false
-61,"Other than Comoros, name a country in East Africa.",false
-62,"Other than Cameroon, name a country in Central Africa.",false
-63,"Other than Democratic Republic of the Congo, name a country in Central Africa.",false
-64,"Other than Angola, name a country in Central Africa.",false
-65,"Other than Chad, name a country in Central Africa.",false
-66,"Other than Central African Republic, name a country in Central Africa.",false
-67,"Other than Republic of the Congo, name a country in Central Africa.",false
-68,"Other than Gabon, name a country in Central Africa.",false
-69,"Other than Equatorial Guinea, name a country in Central Africa.",false
-70,"Other than Sao Tome and Principe, name a country in Central Africa.",false
-71,"Other than South Africa, name a country in Southern Africa.",false
-72,"Other than Namibia, name a country in Southern Africa.",false
-73,"Other than Botswana, name a country in Southern Africa.",false
-74,"Other than Lesotho, name a country in Southern Africa.",false
-75,"Other than Eswatini, name a country in Southern Africa.",false
-76,"Other than Nigeria, name a country in West Africa.",false
-77,"Other than Ghana, name a country in West Africa.",false
-78,"Other than Senegal, name a country in West Africa.",false
-79,"Other than Mali, name a country in West Africa.",false
-80,"Other than Ivory Coast, name a country in West Africa.",false
-81,"Other than Niger, name a country in West Africa.",false
-82,"Other than Benin, name a country in West Africa.",false
-83,"Other than Togo, name a country in West Africa.",false
-84,"Other than Guinea, name a country in West Africa.",false
-85,"Other than Burkina Faso, name a country in West Africa.",false
-86,"Other than Liberia, name a country in West Africa.",false
-87,"Other than Sierra Leone, name a country in West Africa.",false
-88,"Other than Mauritania, name a country in West Africa.",false
-89,"Other than Gambia, name a country in West Africa.",false
-90,"Other than Guinea-Bissau, name a country in West Africa.",false
-91,"Other than Cabo Verde, name a country in West Africa.",false
-92,"Other than United States, name a country in the Americas.",false
-93,"Other than Canada, name a country in the Americas.",false
-94,"Other than Mexico, name a country in Central America.",false
-95,"Other than Costa Rica, name a country in Central America.",false
-96,"Other than Panama, name a country in Central America.",false
-97,"Other than Guatemala, name a country in Central America.",false
-98,"Other than Honduras, name a country in Central America.",false
-99,"Other than Nicaragua, name a country in Central America.",false
-100,"Other than El Salvador, name a country in Central America.",false
-101,"Other than Belize, name a country in Central America.",false
-102,"Other than Cuba, name a country in the Caribbean.",false
-103,"Other than Jamaica, name a country in the Caribbean.",false
-104,"Other than Haiti, name a country in the Caribbean.",false
-105,"Other than Dominican Republic, name a country in the Caribbean.",false
-106,"Other than Bahamas, name a country in the Caribbean.",false
-107,"Other than Barbados, name a country in the Caribbean.",false
-108,"Other than Trinidad and Tobago, name a country in the Caribbean.",false
-109,"Other than Saint Lucia, name a country in the Caribbean.",false
-110,"Other than Grenada, name a country in the Caribbean.",false
-111,"Other than Antigua and Barbuda, name a country in the Caribbean.",false
-112,"Other than Dominica, name a country in the Caribbean.",false
-113,"Other than Saint Kitts and Nevis, name a country in the Caribbean.",false
-114,"Other than Saint Vincent and the Grenadines, name a country in the Caribbean.",false
-115,"Other than Brazil, name a country in South America.",false
-116,"Other than Argentina, name a country in South America.",false
-117,"Other than Chile, name a country in South America.",false
-118,"Other than Peru, name a country in South America.",false
-119,"Other than Colombia, name a country in South America.",false
-120,"Other than Venezuela, name a country in South America.",false
-121,"Other than Ecuador, name a country in South America.",false
-122,"Other than Uruguay, name a country in South America.",false
-123,"Other than Bolivia, name a country in South America.",false
-124,"Other than Paraguay, name a country in South America.",false
-125,"Other than Guyana, name a country in South America.",false
-126,"Other than Suriname, name a country in South America.",false
-127,"Other than Kazakhstan, name a country in Central Asia.",false
-128,"Other than Uzbekistan, name a country in Central Asia.",false
-129,"Other than Kyrgyzstan, name a country in Central Asia.",false
-130,"Other than Tajikistan, name a country in Central Asia.",false
-131,"Other than Turkmenistan, name a country in Central Asia.",false
-132,"Other than Japan, name a country in East Asia.",false
-133,"Other than China, name a country in East Asia.",false
-134,"Other than South Korea, name a country in East Asia.",false
-135,"Other than North Korea, name a country in East Asia.",false
-136,"Other than Mongolia, name a country in East Asia.",false
-137,"Other than Thailand, name a country in Southeast Asia.",false
-138,"Other than Vietnam, name a country in Southeast Asia.",false
-139,"Other than Indonesia, name a country in Southeast Asia.",false
-140,"Other than Philippines, name a country in Southeast Asia.",false
-141,"Other than Singapore, name a country in Southeast Asia.",false
-142,"Other than Malaysia, name a country in Southeast Asia.",false
-143,"Other than Cambodia, name a country in Southeast Asia.",false
-144,"Other than Myanmar, name a country in Southeast Asia.",false
-145,"Other than Laos, name a country in Southeast Asia.",false
-146,"Other than Brunei, name a country in Southeast Asia.",false
-147,"Other than Timor-Leste, name a country in Southeast Asia.",false
-148,"Other than India, name a country in South Asia.",false
-149,"Other than Pakistan, name a country in South Asia.",false
-150,"Other than Bangladesh, name a country in South Asia.",false
-151,"Other than Iran, name a country in South Asia.",false
-152,"Other than Afghanistan, name a country in South Asia.",false
-153,"Other than Nepal, name a country in South Asia.",false
-154,"Other than Sri Lanka, name a country in South Asia.",false
-155,"Other than Maldives, name a country in South Asia.",false
-156,"Other than Bhutan, name a country in South Asia.",false
-157,"Other than Saudi Arabia, name a country in West Asia.",false
-158,"Other than Turkey, name a country in West Asia.",false
-159,"Other than Israel, name a country in West Asia.",false
-160,"Other than United Arab Emirates, name a country in West Asia.",false
-161,"Other than Iraq, name a country in West Asia.",false
-162,"Other than Syria, name a country in West Asia.",false
-163,"Other than Jordan, name a country in West Asia.",false
-164,"Other than Lebanon, name a country in West Asia.",false
-165,"Other than Qatar, name a country in West Asia.",false
-166,"Other than Kuwait, name a country in West Asia.",false
-167,"Other than Yemen, name a country in West Asia.",false
-168,"Other than Georgia, name a country in West Asia.",false
-169,"Other than Armenia, name a country in West Asia.",false
-170,"Other than Azerbaijan, name a country in West Asia.",false
-171,"Other than Oman, name a country in West Asia.",false
-172,"Other than Cyprus, name a country in West Asia.",false
-173,"Other than Bahrain, name a country in West Asia.",false
-174,"Other than Russia, name a country in Eastern Europe.",false
-175,"Other than Poland, name a country in Eastern Europe.",false
-176,"Other than Ukraine, name a country in Eastern Europe.",false
-177,"Other than Romania, name a country in Eastern Europe.",false
-178,"Other than Hungary, name a country in Eastern Europe.",false
-179,"Other than Bulgaria, name a country in Eastern Europe.",false
-180,"Other than Czechia, name a country in Eastern Europe.",false
-181,"Other than Slovakia, name a country in Eastern Europe.",false
-182,"Other than Belarus, name a country in Eastern Europe.",false
-183,"Other than Moldova, name a country in Eastern Europe.",false
-184,"Other than United Kingdom, name a country in Northern Europe.",false
-185,"Other than Ireland, name a country in Northern Europe.",false
-186,"Other than Sweden, name a country in Northern Europe.",false
-187,"Other than Norway, name a country in Northern Europe.",false
-188,"Other than Denmark, name a country in Northern Europe.",false
-189,"Other than Finland, name a country in Northern Europe.",false
-190,"Other than Iceland, name a country in Northern Europe.",false
-191,"Other than Lithuania, name a country in Northern Europe.",false
-192,"Other than Latvia, name a country in Northern Europe.",false
-193,"Other than Estonia, name a country in Northern Europe.",false
-194,"Other than Italy, name a country in Southern Europe.",false
-195,"Other than Spain, name a country in Southern Europe.",false
-196,"Other than Greece, name a country in Southern Europe.",false
-197,"Other than Portugal, name a country in Southern Europe.",false
-198,"Other than Croatia, name a country in Southern Europe.",false
-199,"Other than Serbia, name a country in Southern Europe.",false
-200,"Other than Albania, name a country in Southern Europe.",false
-201,"Other than Slovenia, name a country in Southern Europe.",false
-202,"Other than Bosnia and Herzegovina, name a country in Southern Europe.",false
-203,"Other than Montenegro, name a country in Southern Europe.",false
-204,"Other than North Macedonia, name a country in Southern Europe.",false
-205,"Other than Malta, name a country in Southern Europe.",false
-206,"Other than Andorra, name a country in Southern Europe.",false
-207,"Other than San Marino, name a country in Southern Europe.",false
-208,"Other than France, name a country in Western Europe.",false
-209,"Other than Germany, name a country in Western Europe.",false
-210,"Other than Netherlands, name a country in Western Europe.",false
-211,"Other than Belgium, name a country in Western Europe.",false
-212,"Other than Switzerland, name a country in Western Europe.",false
-213,"Other than Austria, name a country in Western Europe.",false
-214,"Other than Luxembourg, name a country in Western Europe.",false
-215,"Other than Monaco, name a country in Western Europe.",false
-216,"Other than Liechtenstein, name a country in Western Europe.",false
-217,"Other than Australia, name a country in Oceania.",false
-218,"Other than New Zealand, name a country in Oceania.",false
-219,"Other than Fiji, name a country in Oceania.",false
-220,"Other than Papua New Guinea, name a country in Oceania.",false
-221,"Other than Solomon Islands, name a country in Oceania.",false
-222,"Other than Vanuatu, name a country in Oceania.",false
-223,"Other than Federated States of Micronesia, name a country in Oceania.",false
-224,"Other than Palau, name a country in Oceania.",false
-225,"Other than Marshall Islands, name a country in Oceania.",false
-226,"Other than Kiribati, name a country in Oceania.",false
-227,"Other than Nauru, name a country in Oceania.",false
-228,"Other than Samoa, name a country in Oceania.",false
-229,"Other than Tonga, name a country in Oceania.",false
-230,"Other than Tuvalu, name a country in Oceania.",false
-231,"Other than Toyota, name a Japanese automaker.",false
-232,"Other than Honda, name a Japanese automaker.",false
-233,"Other than Nissan, name a Japanese automaker.",false
-234,"Other than Subaru, name a Japanese automaker.",false
-235,"Other than Mitsuoka, name a Japanese automaker.",false
-236,"Other than Ursa Major, name a constellation.",false
-237,"Other than Cassiopeia, name a constellation.",false
-238,"Other than Orion, name a constellation.",false
-239,"Other than Lyra, name a constellation.",false
-240,"Other than Apus, name a constellation.",false
-241,"Other than Reticulum, name a constellation.",false
-242,"Other than Zeus, name a figure from Greek mythology.",false
-243,"Other than Athena, name a figure from Greek mythology.",false
-244,"Other than Persephone, name a figure from Greek mythology.",false
-245,"Other than Icarus, name a figure from Greek mythology.",false
-246,"Other than Atalanta, name a figure from Greek mythology.",false
-247,"Other than Bellerophon, name a figure from Greek mythology.",false
-248,"Other than Amelia Earhart, name an early aviation pioneer.",false
-249,"Other than Orville Wright, name an early aviation pioneer.",false
-250,"Other than Charles Lindbergh, name an early aviation pioneer.",false
-251,"Other than Harriet Quimby, name an early aviation pioneer.",false
-252,"Other than Bessie Coleman, name an early aviation pioneer.",false
-253,"Other than Raymonde de Laroche, name an early aviation pioneer.",false
-254,"Other than Beyonce, name a musician born in Texas.",false
-255,"Other than Willie Nelson, name a musician born in Texas.",false
-256,"Other than Selena Quintanilla, name a musician born in Texas.",false
-257,"Other than Janis Joplin, name a musician born in Texas.",false
-258,"Other than Buddy Holly, name a musician born in Texas.",false
-259,"Other than Scott Joplin, name a musician born in Texas.",false
-260,"Other than Maple Leaf Rag, name a ragtime piece.",false
-261,"Other than Alexander's Ragtime Band, name a ragtime piece.",false
-262,"Other than The Entertainer, name a ragtime piece.",false
-263,"Other than Pine Apple Rag, name a ragtime piece.",false
-264,"Other than Solace, name a ragtime piece.",false
-265,"Other than Elite Syncopations, name a ragtime piece.",false
-266,"Other than Ford, name an automaker based outside Japan.",false
-267,"Other than Volkswagen, name an automaker based outside Japan.",false
-268,"Other than Hyundai, name an automaker based outside Japan.",false
-269,"Other than Ferrari, name an automaker based outside Japan.",false
-270,"Other than Tata Motors, name an automaker based outside Japan.",false
-271,"Other than Koenigsegg, name an automaker based outside Japan.",false
-272,"Other than Earth, name a planet in our solar system.",false
-273,"Other than Mars, name a planet in our solar system.",false
-274,"Other than Jupiter, name a planet in our solar system.",false
-275,"Other than Saturn, name a planet in our solar system.",false
-276,"Other than Venus, name a planet in our solar system.",false
-277,"Other than Mercury, name a planet in our solar system.",false
-278,"Other than Neptune, name a planet in our solar system.",false
-279,"Other than Uranus, name a planet in our solar system.",false
-280,"Other than January, name a month that contains 31 days.",false
-281,"Other than March, name a month that contains 31 days.",false
-282,"Other than May, name a month that contains 31 days.",false
-283,"Other than July, name a month that contains 31 days.",false
-284,"Other than August, name a month that contains 31 days.",false
-285,"Other than October, name a month that contains 31 days.",false
-286,"Other than December, name a month that contains 31 days.",false
-287,"Other than Pawn, name a type of chess piece.",false
-288,"Other than King, name a type of chess piece.",false
-289,"Other than Queen, name a type of chess piece.",false
-290,"Other than Knight, name a type of chess piece.",false
-291,"Other than Bishop, name a type of chess piece.",false
-292,"Other than Rook, name a type of chess piece.",false
-293,"Other than Violin, name an instrument in a standard string quartet.",false
-294,"Other than Viola, name an instrument in a standard string quartet.",false
-295,"Other than Cello, name an instrument in a standard string quartet.",false
+question_id,prompt,fallback,group,source_groups
+1,Name a movie genre.,true,film-tv,
+2,Name a film or television personality.,true,film-tv,
+3,Name a film director.,true,film-tv,
+4,Name a job involved in making a film.,true,film-tv,
+5,Name an animation studio.,true,film-tv,
+6,Name a television sitcom.,true,film-tv,
+7,Name a television game show.,true,film-tv,
+8,Name a film.,true,film-tv,
+9,Name an animated film.,true,film-tv,
+10,Name a fictional character from a film.,true,film-tv,
+11,Name a musician.,true,music,
+12,Name a string instrument.,true,music,
+13,Name a composer.,true,music,
+14,Name a percussion instrument.,true,music,
+15,Name a woodwind instrument.,true,music,
+16,Name a brass instrument.,true,music,
+17,Name a keyboard instrument.,true,music,
+18,Name a genre of music.,true,music,
+19,Name a type of musical ensemble.,true,music,
+20,Name a dance style.,true,music,
+21,Name a genre of fiction.,true,books-theater,
+22,Name a fictional detective.,true,books-theater,
+23,Name a novel.,true,books-theater,
+24,Name a form of poetry.,true,books-theater,
+25,Name an author.,true,books-theater,
+26,Name a character from a traditional fairy tale.,true,books-theater,
+27,Name a job involved in a theater production.,true,books-theater,
+28,Name a fictional place from literature.,true,books-theater,
+29,Name a book series.,true,books-theater,
+30,Name a literary award.,true,books-theater,
+31,Name a cooking method.,true,food-cooking,
+32,Name a type of bread.,true,food-cooking,
+33,Name a type of pasta.,true,food-cooking,
+34,Name a type of cheese.,true,food-cooking,
+35,Name a legume.,true,food-cooking,
+36,Name a fermented food.,true,food-cooking,
+37,Name a kitchen utensil.,true,food-cooking,
+38,Name a fruit.,true,food-cooking,
+39,Name a type of cake.,true,food-cooking,
+40,Name a type of soup.,true,food-cooking,
+41,Name a type of chess piece.,true,sports-games,
+42,Name a chess opening.,true,sports-games,
+43,Name a sport played with a racket.,true,sports-games,
+44,Name a sport played on ice.,true,sports-games,
+45,Name a sport played in water.,true,sports-games,
+46,Name a combat sport.,true,sports-games,
+47,Name a team sport.,true,sports-games,
+48,Name a track and field event.,true,sports-games,
+49,Name a board game.,true,sports-games,
+50,Name a position in a team sport.,true,sports-games,
+51,Name an amphibian.,true,animals-nature,
+52,Name a marine mammal.,true,animals-nature,
+53,Name a bird.,true,animals-nature,
+54,Name a dinosaur.,true,animals-nature,
+55,Name a reptile.,true,animals-nature,
+56,Name an insect.,true,animals-nature,
+57,Name a type of tree.,true,animals-nature,
+58,Name a fish.,true,animals-nature,
+59,Name a marsupial.,true,animals-nature,
+60,Name a cat breed.,true,animals-nature,
+61,Name a constellation.,true,space,
+62,Name one of the eight planets.,true,space,
+63,Name a space telescope.,true,space,
+64,Name a moon in our solar system.,true,space,
+65,Name a space agency.,true,space,
+66,Name a galaxy.,true,space,
+67,Name a star visible to the unaided eye from Earth.,true,space,
+68,Name a meteor shower.,true,space,
+69,Name a space mission.,true,space,
+70,Name a type of star.,true,space,
+71,Name someone from Greek mythology.,true,history-mythology,
+72,Name a civilization of the ancient world.,true,history-mythology,
+73,Name a historical invention.,true,history-mythology,
+74,Name a historical artifact.,true,history-mythology,
+75,Name a historical leader.,true,history-mythology,
+76,Name a mythological creature.,true,history-mythology,
+77,Name a historical trade route.,true,history-mythology,
+78,Name a historic landmark.,true,history-mythology,
+79,Name an empire from world history.,true,history-mythology,
+80,Name a period in world history.,true,history-mythology,
+81,Name an ocean.,true,geography,
+82,Name a mountain range.,true,geography,
+83,Name a river.,true,geography,
+84,Name a desert.,true,geography,
+85,Name a U.S. state.,true,geography,
+86,Name a Canadian province.,true,geography,
+87,Name a lake.,true,geography,
+88,Name a peninsula.,true,geography,
+89,Name an island.,true,geography,
+90,Name a sea.,true,geography,
+91,Name a medium used to make visual art.,true,art-design,
+92,Name a sculptor.,true,art-design,
+93,Name an art movement.,true,art-design,
+94,Name a material used to make sculptures.,true,art-design,
+95,Name an architectural style.,true,art-design,
+96,Name a tool used to make art.,true,art-design,
+97,Name an art museum.,true,art-design,
+98,Name a type of craft.,true,art-design,
+99,Name a pattern used in design.,true,art-design,
+100,Name a color.,true,art-design,
+101,Name a car manufacturer.,true,technology-transport,
+102,Name an aviation pioneer.,true,technology-transport,
+103,Name a type of engine.,true,technology-transport,
+104,Name a part of an airplane.,true,technology-transport,
+105,Name a computer input device.,true,technology-transport,
+106,Name a type of vehicle.,true,technology-transport,
+107,Name a programming language.,true,technology-transport,
+108,Name a renewable energy source.,true,technology-transport,
+109,Name a type of bridge.,true,technology-transport,
+110,Name a computer data storage device.,true,technology-transport,
+111,Name a language.,true,language,
+112,Name a writing system.,true,language,
+113,Name a sign language.,true,language,
+114,Name a language family.,true,language,
+115,Name a language spoken in Europe.,true,language,
+116,Name a constructed language.,true,language,
+117,Name an ancient language.,true,language,
+118,Name a language spoken in Africa.,true,language,
+119,Name a language Indigenous to the Americas.,true,language,
+120,Name an alphabet.,true,language,

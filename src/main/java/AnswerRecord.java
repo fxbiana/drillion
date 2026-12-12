@@ -65,6 +65,7 @@ public final class AnswerRecord {
      * @return the positive question ID
      */
     public int getQuestionId() {
+        checkRep();
         return questionId;
     }
 
@@ -74,6 +75,7 @@ public final class AnswerRecord {
      * @return the answer text without surrounding whitespace
      */
     public String getAnswerText() {
+        checkRep();
         return answerText;
     }
 
@@ -83,6 +85,7 @@ public final class AnswerRecord {
      * @return a score from 0 through 100 inclusive
      */
     public int getPointsEarned() {
+        checkRep();
         return pointsEarned;
     }
 
