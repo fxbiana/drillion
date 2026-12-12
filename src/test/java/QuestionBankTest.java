@@ -5,7 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
@@ -30,6 +32,37 @@ public class QuestionBankTest {
                 () -> new AnswerNode("Answer", 0));
         assertThrows(IllegalArgumentException.class,
                 () -> new AnswerNode("Answer", 101));
+    }
+
+    @Test
+    public void answerNodeCopiesFollowUpIdsAndRejectsInvalidTargets() {
+        Set<Integer> targets = new HashSet<>(Set.of(2, 3));
+        AnswerNode answer = new AnswerNode("Example", 100, targets);
+        targets.clear();
+
+        assertEquals(Set.of(2, 3), answer.getFollowUpQuestionIds());
+        assertThrows(UnsupportedOperationException.class,
+                () -> answer.getFollowUpQuestionIds().clear());
+        assertThrows(IllegalArgumentException.class,
+                () -> new AnswerNode("Example", 10, null));
+        assertThrows(IllegalArgumentException.class,
+                () -> new AnswerNode("Example", 10, Set.of(0)));
+        targets.add(null);
+        assertThrows(IllegalArgumentException.class,
+                () -> new AnswerNode("Example", 10, targets));
+    }
+
+    @Test
+    public void suggestsOnlyUniqueMatchesAndLeavesExactAnswersAlone() {
+        QuestionNode mountain = question(1, answer("Mount Rainier", 20),
+                answer("Mount Baker", 30));
+
+        assertEquals(Optional.empty(), mountain.suggestAnswer(null));
+        assertEquals(Optional.empty(), mountain.suggestAnswer("mount"));
+        assertEquals(Optional.empty(), mountain.suggestAnswer("  MOUNT RAINIER "));
+        assertEquals(Optional.empty(), mountain.suggestAnswer("ount"));
+        assertEquals(Optional.of("Mount Rainier"), mountain.suggestAnswer("rain"));
+        assertEquals(Optional.of("Mount Baker"), mountain.suggestAnswer("mount bakre"));
     }
 
     @Test
@@ -94,6 +127,62 @@ public class QuestionBankTest {
     }
 
     @Test
+    public void questionNodeRejectsNullFieldsAndInvalidSourceGroups() {
+        Map<String, AnswerNode> answers = Map.of("Yes", answer("Yes", 1));
+        assertThrows(IllegalArgumentException.class, () -> new QuestionNode(1, null, answers));
+        assertThrows(IllegalArgumentException.class,
+                () -> new QuestionNode(1, "Prompt", null, answers));
+        assertThrows(IllegalArgumentException.class,
+                () -> new QuestionNode(1, "Prompt", " ", answers));
+        assertThrows(IllegalArgumentException.class,
+                () -> new QuestionNode(1, "Prompt", "group", answers, null));
+        assertThrows(IllegalArgumentException.class,
+                () -> new QuestionNode(1, "Prompt", "group", answers, Set.of(" ")));
+        Set<String> sourceGroups = new HashSet<>();
+        sourceGroups.add(null);
+        assertThrows(IllegalArgumentException.class,
+                () -> new QuestionNode(1, "Prompt", "group", answers, sourceGroups));
+    }
+
+    @Test
+    public void questionNodeRejectsNullAndBlankAnswerEntries() {
+        Map<String, AnswerNode> answers = new HashMap<>();
+        answers.put(null, answer("Yes", 1));
+        assertThrows(IllegalArgumentException.class, () -> new QuestionNode(1, "Prompt", answers));
+        answers.clear();
+        answers.put(" ", answer("Yes", 1));
+        assertThrows(IllegalArgumentException.class, () -> new QuestionNode(1, "Prompt", answers));
+        answers.clear();
+        answers.put("Yes", null);
+        assertThrows(IllegalArgumentException.class, () -> new QuestionNode(1, "Prompt", answers));
+    }
+
+    @Test
+    public void questionBankRejectsNullAndInvalidMapEntries() {
+        assertThrows(IllegalArgumentException.class, () -> new QuestionBank(null));
+        Map<Integer, QuestionNode> questions = sevenRoundQuestions();
+        QuestionNode validQuestion = questions.get(1);
+        questions.put(null, validQuestion);
+        assertThrows(IllegalArgumentException.class, () -> new QuestionBank(questions));
+        questions.remove(null);
+        questions.put(0, validQuestion);
+        assertThrows(IllegalArgumentException.class, () -> new QuestionBank(questions));
+        questions.remove(0);
+        questions.put(1, null);
+        assertThrows(IllegalArgumentException.class, () -> new QuestionBank(questions));
+    }
+
+    @Test
+    public void questionBankRejectsMissingFallbacksAndUnknownSourceGroups() {
+        Map<Integer, QuestionNode> questions = sevenRoundQuestions();
+        assertThrows(IllegalArgumentException.class, () -> new QuestionBank(questions, null));
+        assertThrows(IllegalArgumentException.class, () -> new QuestionBank(questions, Set.of()));
+        questions.put(1, new QuestionNode(1, "Prompt", "first",
+                Map.of("Yes", answer("Yes", 1)), Set.of("missing")));
+        assertThrows(IllegalArgumentException.class, () -> new QuestionBank(questions));
+    }
+
+    @Test
     public void questionBankLooksUpScoresAndWordMatches() {
         QuestionBank bank = makeBank();
 
@@ -101,6 +190,8 @@ public class QuestionBankTest {
         assertTrue(bank.isAcceptedAnswer(1, " BRANCH A "));
         assertFalse(bank.isAcceptedAnswer(1, "unknown"));
         assertFalse(bank.isAcceptedAnswer(99, "branch a"));
+        assertEquals(Set.of(), bank.getMatchingQuestionIds(null));
+        assertEquals(Set.of(), bank.getFollowUpQuestionIds(1, "unknown"));
         assertEquals(10, bank.getRarityScore(1, "Branch A"));
         assertEquals(Set.of(1, 2), bank.getMatchingQuestionIds("branch a"));
         assertThrows(UnsupportedOperationException.class,

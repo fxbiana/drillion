@@ -1,5 +1,6 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
@@ -39,6 +40,11 @@ public class DrillionWebAppTest {
     }
 
     @Test
+    public void rejectsNullQuestionBank() {
+        assertThrows(IllegalArgumentException.class, () -> new DrillionWebApp(0, null));
+    }
+
+    @Test
     public void servesTheFrontendFromTheBundledPublicDirectory() throws Exception {
         HttpResponse<String> page = get("/");
         HttpResponse<String> style = get("/style.css");
@@ -50,6 +56,32 @@ public class DrillionWebAppTest {
                 .firstValue("Content-Type").orElse(""));
         assertEquals(200, style.statusCode());
         assertEquals(200, script.statusCode());
+    }
+
+    @Test
+    public void servesMiningSceneAssetsWithBrowserContentTypes() throws Exception {
+        HttpResponse<String> scene = get("/components/mining-scene.js");
+        assertEquals(200, scene.statusCode());
+        assertEquals("text/javascript; charset=utf-8",
+                scene.headers().firstValue("Content-Type").orElse(""));
+
+        HttpResponse<String> drill = get("/assets/drill-art.js");
+        assertEquals(200, drill.statusCode());
+        assertTrue(drill.body().contains("data:image/png;base64,"));
+
+        HttpResponse<String> font = get("/assets/vt323.css");
+        assertEquals(200, font.statusCode());
+        assertEquals("text/css; charset=utf-8",
+                font.headers().firstValue("Content-Type").orElse(""));
+
+        HttpRequest imageRequest = HttpRequest.newBuilder(
+                baseUri.resolve("/assets/continuous-mine.png")).GET().build();
+        HttpResponse<byte[]> image = client.send(imageRequest,
+                HttpResponse.BodyHandlers.ofByteArray());
+        assertEquals(200, image.statusCode());
+        assertEquals("image/png", image.headers().firstValue("Content-Type").orElse(""));
+        assertTrue(image.body().length > 8);
+        assertEquals("PNG", new String(image.body(), 1, 3, StandardCharsets.US_ASCII));
     }
 
     @Test
@@ -174,6 +206,8 @@ public class DrillionWebAppTest {
     public void malformedAnswersAndUnsupportedMethodsLeaveTheSessionUnchanged() throws Exception {
         JsonObject initial = getJson("/api/state");
         assertEquals(400, post("/api/answer", "[]").statusCode());
+        assertEquals(400, post("/api/answer", "{}").statusCode());
+        assertEquals(400, post("/api/answer", "{\"answer\":null}").statusCode());
         assertEquals(400, post("/api/answer", "{\"answer\":7}").statusCode());
         assertEquals(400, post("/api/answer", "{").statusCode());
         for (String endpoint : new String[]{"/api/answer", "/api/timeout", "/api/restart"}) {
@@ -181,6 +215,39 @@ public class DrillionWebAppTest {
         }
         assertEquals(405, post("/api/state", "").statusCode());
         assertEquals(initial, getJson("/api/state"));
+    }
+
+    @Test
+    public void sevenTimeoutsFinishTheDiveAndRestartClearsTheLog() throws Exception {
+        Set<Integer> questions = new java.util.HashSet<>();
+        for (int round = 1; round <= 7; round++) {
+            JsonObject before = getJson("/api/state");
+            int questionId = before.getAsJsonObject("currentQuestion").get("id").getAsInt();
+            assertTrue(questions.add(questionId), "Each round should have a new question");
+
+            HttpResponse<String> response = post("/api/timeout", "");
+            assertEquals(200, response.statusCode());
+            JsonObject state = JsonParser.parseString(response.body()).getAsJsonObject();
+            assertEquals(round, state.get("roundsCompleted").getAsInt());
+            assertEquals(round == 7, state.get("complete").getAsBoolean());
+            assertEquals(0, state.get("totalScore").getAsInt());
+            assertEquals(0, state.get("drillingDepthMeters").getAsInt());
+            assertEquals(round, state.getAsJsonArray("answerHistory").size());
+            JsonObject entry = state.getAsJsonArray("answerHistory").get(round - 1)
+                    .getAsJsonObject();
+            assertEquals(questionId, entry.get("questionId").getAsInt());
+            assertEquals(0, entry.get("pointsEarned").getAsInt());
+        }
+
+        JsonObject finished = getJson("/api/state");
+        assertEquals(409, post("/api/timeout", "").statusCode());
+        assertEquals(finished, getJson("/api/state"));
+
+        JsonObject restarted = postJson("/api/restart", "");
+        assertFalse(restarted.get("complete").getAsBoolean());
+        assertEquals(0, restarted.get("roundsCompleted").getAsInt());
+        assertEquals(0, restarted.getAsJsonArray("answerHistory").size());
+        assertEquals(restarted, getJson("/api/state"));
     }
 
     @Test

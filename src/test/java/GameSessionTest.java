@@ -24,6 +24,8 @@ public class GameSessionTest {
     @Test
     public void answerRecordRejectsInvalidValues() {
         assertThrows(IllegalArgumentException.class,
+                () -> new AnswerRecord(1, null, 10));
+        assertThrows(IllegalArgumentException.class,
                 () -> new AnswerRecord(0, "Answer", 10));
         assertThrows(IllegalArgumentException.class,
                 () -> new AnswerRecord(1, "  ", 10));
@@ -153,6 +155,29 @@ public class GameSessionTest {
         assertFalse(session.isComplete());
         assertTrue(session.submitAnswer("Continue"));
         assertFalse(session.isExhausted());
+    }
+
+    @Test
+    public void restartClearsBranchRestrictionsAndAllowsTheSameRouteAgain() {
+        GameSession session = new GameSession(makeBank(Set.of(1)));
+        assertTrue(session.submitAnswer("Branch A"));
+        assertEquals(2, session.getCurrentQuestion().getId());
+        assertTrue(session.usesBlockedWord("Branch Line"));
+        assertFalse(session.usesBlockedWord(null));
+        assertFalse(session.submitAnswer(null));
+        assertFalse(session.submitAnswer(" "));
+        assertEquals(1, session.getRoundsCompleted());
+
+        session.restart();
+
+        assertEquals(1, session.getCurrentQuestion().getId());
+        assertFalse(session.usesBlockedWord("Branch Line"));
+        assertEquals(0, session.getRoundsCompleted());
+        assertEquals(0, session.getTotalScore());
+        assertTrue(session.getAnswerHistory().isEmpty());
+        assertTrue(session.submitAnswer("Branch A"));
+        assertEquals(2, session.getCurrentQuestion().getId());
+        assertEquals(10, session.getTotalScore());
     }
 
     @Test
